@@ -4,7 +4,9 @@
 // Every badge pairs an icon with text, so the meaning never relies on color alone.
 
 import { Ban, CircleCheck, Clock, Users } from 'lucide-react';
+import type { ShiftData } from '@/components/events/event-types';
 import { Badge } from '@/components/ui/badge';
+import { hasShiftStarted, shiftSpotsLeft } from '@/lib/event-status';
 import { cn } from '@/lib/utils';
 
 export const LOW_SPOTS = 5;
@@ -15,6 +17,14 @@ export type EventBadgeStatus =
   | { kind: 'full' }
   | { kind: 'signed-up' }
   | { kind: 'spots'; count: number };
+
+/** The badge for one shift: ended, already started, full, or spots left. */
+export function shiftBadgeStatus(shift: ShiftData, now: number): EventBadgeStatus {
+  if (new Date(shift.end).getTime() <= now) return { kind: 'ended' };
+  if (hasShiftStarted(shift, now)) return { kind: 'started' };
+  const spots = shiftSpotsLeft(shift);
+  return spots === 0 ? { kind: 'full' } : { kind: 'spots', count: spots };
+}
 
 export function EventStatusBadge({ status }: { status: EventBadgeStatus }) {
   const base = 'gap-1.5 px-3 py-1.5 text-base';

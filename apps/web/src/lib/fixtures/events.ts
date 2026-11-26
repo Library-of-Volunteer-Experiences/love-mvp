@@ -11,6 +11,9 @@
 //
 // When Convex is ready, replace loadEventPage() in the page with a query and
 // delete this file.
+//
+// videoUrl: two events borrow the landing page's /hero.mp4 as a stand-in, so the
+// video hero can be previewed; the rest show the cover fallback.
 
 import type {
   EventFullData,
@@ -28,6 +31,7 @@ const pantryRestocking: EventFullData = {
   id: 'pantry-restocking',
   name: 'Pantry restocking',
   coverUrl: null,
+  videoUrl: '/hero.mp4',
   nonprofit: { slug: 'example-food-pantry', name: 'Example Food Pantry', logoUrl: null },
   town: 'Exampleville',
   address: '100 Example Street, Exampleville, GA',
@@ -105,6 +109,7 @@ const bookDrive: EventFullData = {
   id: 'book-drive',
   name: 'Book drive',
   coverUrl: null,
+  videoUrl: null,
   nonprofit: { slug: 'sample-literacy-project', name: 'Sample Literacy Project', logoUrl: null },
   town: 'Testburg',
   address: '200 Sample Avenue, Testburg, GA',
@@ -138,6 +143,7 @@ const animalShelterCleanup: EventFullData = {
   id: 'animal-shelter-cleanup',
   name: 'Animal shelter cleanup',
   coverUrl: null,
+  videoUrl: null,
   nonprofit: { slug: 'test-animal-rescue', name: 'Test Animal Rescue', logoUrl: null },
   town: 'Sampletown',
   address: '300 Test Road, Sampletown, GA',
@@ -188,6 +194,7 @@ const harvestFestival: EventFullData = {
   id: 'harvest-festival',
   name: 'Harvest festival',
   coverUrl: null,
+  videoUrl: null,
   nonprofit: { slug: 'sample-garden-club', name: 'Sample Garden Club', logoUrl: null },
   town: 'Exampleville',
   address: '400 Example Park Road, Exampleville, GA',
@@ -220,6 +227,7 @@ const seniorLunch: EventFullData = {
   id: 'senior-lunch',
   name: 'Community lunch for seniors',
   coverUrl: null,
+  videoUrl: '/hero.mp4',
   nonprofit: { slug: 'example-senior-center', name: 'Example Senior Center', logoUrl: null },
   town: 'Testburg',
   address: '500 Sample Lane, Testburg, GA',
