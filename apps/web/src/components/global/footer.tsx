@@ -40,7 +40,7 @@ export function Footer() {
         </nav>
 
         <div>
-          <h2 className="font-semibold">Need help or found a problem?</h2>
+          <h2 className="font-medium">Need help or found a problem?</h2>
           <p className="mt-2 text-muted-foreground">Email us and a person will get back to you.</p>
           <a
             href={`mailto:${SUPPORT_EMAIL}`}

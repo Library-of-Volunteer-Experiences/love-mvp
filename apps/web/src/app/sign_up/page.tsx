@@ -23,7 +23,7 @@ export default function SignUpPage() {
               <HeartHandshake className="size-6" aria-hidden="true" />
             </div>
             <div>
-              <p className="text-sm font-semibold tracking-[0.18em] text-primary uppercase">
+              <p className="text-sm font-medium tracking-[0.18em] text-primary uppercase">
                 {APP_NAME}
               </p>
               <CardTitle className="mt-3 text-3xl">Start volunteering with confidence</CardTitle>
@@ -159,7 +159,7 @@ export default function SignUpPage() {
               Already have an account?{' '}
               <Link
                 href="/log_in"
-                className="font-semibold text-primary underline-offset-4 hover:underline"
+                className="font-medium text-primary underline-offset-4 hover:underline"
               >
                 Sign in
               </Link>

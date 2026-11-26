@@ -8,7 +8,8 @@
  * - Animations disabled for `prefers-reduced-motion: reduce`.
  */
 
-@import url('https://fonts.googleapis.com/css2?family=Anek+Latin:wght@400;500;600;700&display=swap');
+/* Anek Latin: regular (400) and medium (500) only. The site never uses its semibold or bold. */
+@import url('https://fonts.googleapis.com/css2?family=Anek+Latin:wght@400;500&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap');
 
 @import 'tailwindcss';
@@ -195,6 +196,14 @@
   body {
     @apply bg-background text-foreground;
     font-family: var(--font-sans);
+    /* Never fake a bold: emphasis is medium (500) at most. */
+    font-synthesis-weight: none;
+  }
+  /* Browsers make these bold by default; keep them at medium like the rest of the site. */
+  b,
+  strong,
+  th {
+    font-weight: 500;
   }
 }
 

@@ -31,7 +31,7 @@ const steps: { title: string; description: string; screen: ComponentType }[] = [
 
 function StatusBar() {
   return (
-    <div className="flex items-center justify-between px-6 pt-3 pb-2 text-xs font-semibold">
+    <div className="flex items-center justify-between px-6 pt-3 pb-2 text-xs font-medium">
       <span>9:41</span>
       <span className="flex items-center gap-1">
         <Signal className="size-3.5" />
@@ -78,7 +78,7 @@ function HomeScreen() {
         <div className="flex items-start justify-between gap-2">
           <div>
             <p className="text-[10px] font-medium text-muted-foreground">Featured opportunity</p>
-            <p className="text-sm font-semibold">Community Meals</p>
+            <p className="text-sm font-medium">Community Meals</p>
           </div>
           <span className="rounded-full bg-primary/10 px-2 py-0.5 text-[10px] font-medium text-primary">
             3 spots left
@@ -100,10 +100,10 @@ function HomeScreen() {
       </div>
 
       <div className="space-y-2">
-        <p className="text-xs font-semibold">Popular causes</p>
+        <p className="text-xs font-medium">Popular causes</p>
         {steps.map(({ title, description }) => (
           <div key={title} className="rounded-xl border border-border bg-card p-2.5">
-            <p className="text-xs font-semibold">{title}</p>
+            <p className="text-xs font-medium">{title}</p>
             <p className="line-clamp-1 text-[10px] text-muted-foreground">{description}</p>
           </div>
         ))}
@@ -120,7 +120,7 @@ function DetailScreen() {
         <HeartHandshake className="size-10 text-primary" />
       </div>
       <div>
-        <p className="text-base font-bold">Community Meals</p>
+        <p className="text-base font-medium">Community Meals</p>
         <p className="text-[11px] text-muted-foreground">Fannin County Food Pantry</p>
       </div>
       <div className="space-y-1.5 text-[11px] text-muted-foreground">
@@ -150,7 +150,7 @@ function ShiftScreen() {
   return (
     <div className="space-y-3 px-4 pt-2">
       <ChevronLeft className="size-5 text-muted-foreground" />
-      <p className="text-base font-bold">Choose a time</p>
+      <p className="text-base font-medium">Choose a time</p>
       {shifts.map((day, i) => (
         <div
           key={day}
@@ -160,7 +160,7 @@ function ShiftScreen() {
           )}
         >
           <div>
-            <p className="text-xs font-semibold">{day}</p>
+            <p className="text-xs font-medium">{day}</p>
             <p className="text-[10px] text-muted-foreground">9:00 AM – 1:00 PM</p>
           </div>
           {i === 0 && <CircleCheck className="size-4 text-primary" />}
@@ -177,7 +177,7 @@ function ConfirmScreen() {
   return (
     <div className="flex h-full flex-col items-center justify-center gap-3 px-6 pb-12 text-center">
       <CircleCheck className="size-14 text-primary" />
-      <p className="text-lg font-bold">You&apos;re signed up!</p>
+      <p className="text-lg font-medium">You&apos;re signed up!</p>
       <p className="text-xs text-muted-foreground">Community Meals · Sat, Oct 25</p>
       <p className="text-[11px] text-muted-foreground">
         We&apos;ll send you a reminder the day before.
@@ -209,7 +209,7 @@ export function MobilePreview() {
 
   return (
     <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
-      <h2 className="text-center text-3xl font-bold tracking-tight md:text-4xl">
+      <h2 className="text-center text-3xl font-medium tracking-tight md:text-4xl">
         Signing up takes four taps
       </h2>
 
@@ -227,10 +227,10 @@ export function MobilePreview() {
               )}
             >
               <div className="lg:col-start-1 lg:text-right">
-                <p className="text-sm font-semibold tracking-[0.2em] text-primary uppercase">
+                <p className="text-sm font-medium tracking-[0.2em] text-primary uppercase">
                   Step {i + 1}
                 </p>
-                <h3 className="mt-2 text-2xl font-bold">{title}</h3>
+                <h3 className="mt-2 text-2xl font-medium">{title}</h3>
               </div>
               <p className="mt-3 text-lg text-muted-foreground lg:col-start-3 lg:mt-0">
                 {description}

@@ -23,7 +23,7 @@ export default function LogInPage() {
               <ShieldCheck className="size-7" aria-hidden="true" />
             </div>
             <div>
-              <p className="text-sm font-semibold tracking-[0.18em] text-primary uppercase">
+              <p className="text-sm font-medium tracking-[0.18em] text-primary uppercase">
                 {APP_NAME}
               </p>
               <CardTitle className="mt-2 text-3xl">Welcome back</CardTitle>
@@ -91,7 +91,7 @@ export default function LogInPage() {
               New to {APP_NAME}?{' '}
               <Link
                 href="/sign_up"
-                className="font-semibold text-primary underline-offset-4 hover:underline"
+                className="font-medium text-primary underline-offset-4 hover:underline"
               >
                 Create an account
               </Link>
