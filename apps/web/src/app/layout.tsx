@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import { connection } from 'next/server';
 import type { ReactNode } from 'react';
 import { APP_CLIENT, APP_FULL_NAME, APP_NAME } from '@love/shared';
+import { Footer } from '@/components/global/footer';
 import { Providers } from './providers';
 import './globals.css';
 
@@ -30,14 +31,19 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
 
   return (
     <html lang="en">
-      <body className="min-h-dvh font-sans">
+      <body className="flex min-h-dvh flex-col font-sans">
         <a
           href="#main-content"
           className="sr-only rounded-md bg-primary px-4 py-3 text-primary-foreground focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50"
         >
           Skip to main content
         </a>
-        <Providers>{children}</Providers>
+        {/* flex-1 keeps the footer at the bottom of the screen on short pages */}
+        <div className="flex-1">
+          <Providers>{children}</Providers>
+        </div>
+        {/* Site-wide footer: pages don't add their own */}
+        <Footer />
       </body>
     </html>
   );

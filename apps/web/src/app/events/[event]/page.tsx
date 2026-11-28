@@ -16,7 +16,6 @@ import { LimitedEventNotice } from '@/components/events/limited-event-notice';
 import { RoleCard } from '@/components/events/role-card';
 import { AppNavbar } from '@/components/global/app-navbar';
 import { Breadcrumbs } from '@/components/global/breadcrumbs';
-import { Footer } from '@/components/global/footer';
 import { loadEventPage } from '@/lib/fixtures/events';
 
 export async function generateMetadata({
@@ -99,7 +98,6 @@ export default async function EventPage({ params }: PageProps<'/events/[event]'>
           </div>
         </div>
       </main>
-      <Footer />
     </>
   );
 }
