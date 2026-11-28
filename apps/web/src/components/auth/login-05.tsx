@@ -40,7 +40,7 @@ function Login05({
             >
               <GalleryVerticalEnd className="size-6" />
             </div>
-            <h1 className="text-xl font-bold">Welcome to {brandName}</h1>
+            <h1 className="text-xl font-medium">Welcome to {brandName}</h1>
             {signUpHref ? (
               <p className="text-center text-base text-muted-foreground">
                 Don&apos;t have an account?{' '}

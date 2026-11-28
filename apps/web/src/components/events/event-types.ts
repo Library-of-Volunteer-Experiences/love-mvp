@@ -35,6 +35,8 @@ export type EventPublicData = {
   id: string;
   name: string;
   coverUrl: string | null;
+  // Short muted, looping video for the top of the event page. Falls back to the cover.
+  videoUrl: string | null;
   nonprofit: NonprofitSummary;
   town: string;
   description: string;

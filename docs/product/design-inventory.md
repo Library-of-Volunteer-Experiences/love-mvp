@@ -64,10 +64,18 @@ These affect everything below.
   (`SUPPORT_EMAIL` in `@love/shared` is a **placeholder** to replace before launch).
 - **Confirm dialogs:** destructive buttons are red and say exactly what happens ("Yes, cancel");
   the safe choice ("Keep my spot") is focused first.
-- **Event page:** contained, rounded cover; "Open in Google Maps" link instead of a map image;
-  shifts are listed only in the role popup; role and sign-up popups are centered dialogs; the shift
-  picker uses large radio cards (full shifts greyed and unpickable); after signing up the popup
-  closes and focus moves to the green "You're signed up" box at the top of the Roles section.
+- **Event page:** breadcrumb trail (Home › Nonprofit › Event) under the navbar; a full-width
+  hero with a muted, looping event video (pause button; hidden with reduced motion), or the cover
+  photo, with the name, nonprofit, date and town over a dark gradient. Below it, details sit on the
+  left and a sticky "When / Where / Hosted by / coordinator" card on the right on wide screens; on
+  phones that card comes right after the hero. "Open in Google Maps" link instead of a map image.
+  Shifts are listed on each role block, and "Learn more" opens the full role description. Role and
+  sign-up popups are centered dialogs; the shift picker uses large radio cards (full shifts greyed
+  and unpickable); after signing up the popup closes and focus moves to the green "You're signed
+  up" box at the top of the Roles section. Events don't have their own video upload yet (fixtures
+  borrow `/hero.mp4`).
+- **Type weight:** Anek Latin is used at regular (400) and medium (500) only; no semibold or bold.
+- **Navbar profile button:** labeled "Account", not icon-only.
 - **Follow button:** "Follow" / "Following ✓", with no hover swap to "Unfollow".
 
 ---

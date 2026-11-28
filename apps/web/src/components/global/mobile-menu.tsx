@@ -38,7 +38,7 @@ export function MobileMenu() {
                       aria-current={current ? 'page' : undefined}
                       className={cn(
                         'flex min-h-12 items-center rounded-md px-3 text-lg hover:bg-accent',
-                        current && 'bg-accent font-semibold'
+                        current && 'bg-accent font-medium'
                       )}
                     >
                       {link.label}

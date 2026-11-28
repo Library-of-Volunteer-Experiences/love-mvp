@@ -11,6 +11,9 @@ export const metadata: Metadata = {
     template: `%s | ${APP_NAME}`,
   },
   description: `Connect with volunteer opportunities in ${APP_CLIENT}.`,
+  // The icon lives in public/, not src/app/: in dev, Next 16 counts app/favicon.ico as a route
+  // handler and generates unused type imports for it, which fails type-check (noUnusedLocals).
+  icons: { icon: '/favicon.ico' },
 };
 
 export const viewport: Viewport = {

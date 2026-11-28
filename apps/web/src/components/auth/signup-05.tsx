@@ -23,7 +23,7 @@ export function SignupForm({ className, ...props }: React.ComponentProps<'div'>)
               </div>
               <span className="sr-only">Acme Inc.</span>
             </a>
-            <h1 className="text-xl font-bold">Welcome to Acme Inc.</h1>
+            <h1 className="text-xl font-medium">Welcome to Acme Inc.</h1>
             <FieldDescription>
               Already have an account? <a href="/log_in">Log in</a>
             </FieldDescription>
