@@ -102,7 +102,7 @@ export function EventSignupSection({
         id="roles-heading"
         ref={headingRef}
         tabIndex={-1}
-        className="text-2xl font-semibold outline-none"
+        className="scroll-mt-6 text-2xl font-medium outline-none"
       >
         Roles
       </h2>
@@ -125,6 +125,11 @@ export function EventSignupSection({
               now={now}
               signedUpHere={signedUp?.role.id === role.id}
               onLearnMore={() => setDetailsRoleId(role.id)}
+              onSignUp={
+                blockedReason === null && role.shifts.some((shift) => isShiftOpen(shift, now))
+                  ? () => openSignup(role.id)
+                  : undefined
+              }
             />
           </li>
         ))}

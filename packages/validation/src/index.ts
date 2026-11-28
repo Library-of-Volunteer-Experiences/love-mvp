@@ -143,7 +143,7 @@ const eventBaseSchema = z
   .object({
     name: z.string().trim().min(2, 'Name must be at least 2 characters').max(200),
     description: z.string().trim().min(10, 'Description must be at least 10 characters').max(5000),
-    location: z.string().trim().min(1, 'Location is required').max(300),
+    location: z.string().trim().min(1, 'Address is required').max(300),
     city: z.string().trim().min(1, 'City is required').max(100),
     zipCode: zipCodeSchema,
     startTime: z.iso.datetime({ offset: true, error: 'Invalid date/time' }),
@@ -168,6 +168,55 @@ export const updateEventSchema = eventBaseSchema
   .omit({ nonprofitId: true })
   .partial()
   .refine(endAfterStart, endAfterStartIssue);
+
+export const eventShiftFormSchema = z
+  .object({
+    date: z.iso.date('Use YYYY-MM-DD format'),
+    startTime: timeOfDaySchema,
+    endTime: timeOfDaySchema,
+    spots: z.number().int().min(1, 'Add at least 1 spot').max(1000),
+  })
+  .strict()
+  .refine((s) => s.endTime > s.startTime, {
+    message: 'End time must be after start time',
+    path: ['endTime'],
+  });
+
+export const eventRoleFormSchema = z
+  .object({
+    name: z.string().trim().min(1, 'Role name is required').max(100),
+    description: z.string().trim().max(1000),
+    desiredSkills: z.array(z.string().trim().min(1).max(200)).max(50),
+    requiredSkills: z.array(z.string().trim().min(1).max(200)).max(50),
+    shifts: z.array(eventShiftFormSchema).min(1, 'Add at least one shift').max(100),
+  })
+  .strict()
+  .refine((r) => !r.desiredSkills.some((skill) => r.requiredSkills.includes(skill)), {
+    message: "A skill can't both be required and desired",
+    path: ['desiredSkills'],
+  });
+
+export const eventFormSchema = z
+  .object({
+    name: z.string().trim().min(2, 'Name must be at least 2 characters').max(200),
+    description: z.string().trim().min(10, 'Description must be at least 10 characters').max(5000),
+    address: z.string().trim().min(1, 'Location is required').max(300),
+    city: z.string().trim().min(1, 'City is required').max(100),
+    causeTags: z.array(z.string().trim().min(1).max(100)).max(50),
+    coordinator: z
+      .object({
+        name: z.string().trim().max(100),
+        email: z.union([z.literal(''), emailSchema]),
+        phone: z.union([z.literal(''), phoneSchema]),
+      })
+      .strict()
+      .refine((c) => c.name !== '' || (c.email === '' && c.phone === ''), {
+        message: "Add the contact person's name",
+        path: ['name'],
+      }),
+    roles: z.array(eventRoleFormSchema).min(1, 'Add at least one role'),
+  })
+  .strict();
 
 // ─────────────────────────────────────────────────────────────
 // Shift sign-up (the event page's sign-up popup)
@@ -237,6 +286,7 @@ export const mfaCodeSchema = z
 // Type exports (inferred from schemas)
 // ─────────────────────────────────────────────────────────────
 
+export type EventFormValues = z.infer<typeof eventFormSchema>;
 export type CreateVolunteerInput = z.infer<typeof createVolunteerSchema>;
 export type UpdateVolunteerInput = z.infer<typeof updateVolunteerSchema>;
 export type CreateNonprofitInput = z.infer<typeof createNonprofitSchema>;

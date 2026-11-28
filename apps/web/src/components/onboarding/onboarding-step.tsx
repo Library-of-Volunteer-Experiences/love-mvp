@@ -57,7 +57,7 @@ export function OnboardingStep({
           id="onboarding-step-title"
           ref={headingRef}
           tabIndex={-1}
-          className="text-3xl font-semibold text-foreground outline-none"
+          className="text-3xl font-medium text-foreground outline-none"
         >
           {title}
         </h1>

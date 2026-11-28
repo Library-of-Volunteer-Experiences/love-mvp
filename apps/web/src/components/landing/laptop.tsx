@@ -45,7 +45,7 @@ function SearchScreen() {
     <div className="flex h-full gap-4 p-4">
       {/* Filter sidebar */}
       <div className="w-1/4 space-y-2 text-[10px]">
-        <p className="font-semibold">Causes</p>
+        <p className="font-medium">Causes</p>
         {['Senior support', 'Food access', 'Youth programs'].map((cause, i) => (
           <p key={cause} className="flex items-center gap-1.5 text-muted-foreground">
             <span
@@ -73,7 +73,7 @@ function SearchScreen() {
               )}
             >
               <div className="mb-1.5 h-8 rounded bg-primary/10" />
-              <p className="text-[10px] font-semibold">{name}</p>
+              <p className="text-[10px] font-medium">{name}</p>
               <p className="text-[9px] text-muted-foreground">
                 {place} · {time}
               </p>
@@ -92,7 +92,7 @@ function DetailsScreen() {
         <div className="flex h-20 items-center justify-center rounded-lg bg-primary/10">
           <HeartHandshake className="size-8 text-primary" />
         </div>
-        <p className="text-sm font-bold">Community Meals</p>
+        <p className="text-sm font-medium">Community Meals</p>
         <p className="text-[10px] leading-relaxed text-muted-foreground">
           Help prepare and serve a hot meal for neighbors. No experience needed.
         </p>
@@ -120,7 +120,7 @@ const shifts = ['Sat, Oct 25', 'Sat, Nov 1', 'Sat, Nov 8', 'Sat, Nov 15'];
 function ShiftScreen() {
   return (
     <div className="space-y-3 p-4">
-      <p className="text-sm font-bold">Choose a time · Community Meals</p>
+      <p className="text-sm font-medium">Choose a time · Community Meals</p>
       <div className="grid grid-cols-2 gap-2">
         {shifts.map((day, i) => (
           <div
@@ -131,7 +131,7 @@ function ShiftScreen() {
             )}
           >
             <div>
-              <p className="text-[10px] font-semibold">{day}</p>
+              <p className="text-[10px] font-medium">{day}</p>
               <p className="text-[9px] text-muted-foreground">9:00 AM – 1:00 PM</p>
             </div>
             {i === 0 && <CircleCheck className="size-3.5 text-primary" />}
@@ -149,7 +149,7 @@ function ConfirmScreen() {
   return (
     <div className="flex h-full flex-col items-center justify-center gap-2 text-center">
       <CircleCheck className="size-10 text-primary" />
-      <p className="text-base font-bold">You&apos;re signed up!</p>
+      <p className="text-base font-medium">You&apos;re signed up!</p>
       <p className="text-[10px] text-muted-foreground">Community Meals · Sat, Oct 25 · 9 AM</p>
       <div className="mt-1 flex gap-2 text-[10px]">
         <span className="rounded-full border border-border px-3 py-1">Add to calendar</span>
@@ -215,7 +215,7 @@ export function LaptopPreview() {
 
   return (
     <section className="mx-auto hidden max-w-7xl px-8 py-24 lg:block">
-      <h2 className="text-center text-3xl font-bold tracking-tight md:text-4xl">
+      <h2 className="text-center text-3xl font-medium tracking-tight md:text-4xl">
         Prefer a bigger screen?
       </h2>
 
@@ -232,10 +232,10 @@ export function LaptopPreview() {
                 i === activeStep ? 'opacity-100' : 'opacity-30'
               )}
             >
-              <p className="text-sm font-semibold tracking-[0.2em] text-primary uppercase">
+              <p className="text-sm font-medium tracking-[0.2em] text-primary uppercase">
                 Step {i + 1}
               </p>
-              <h3 className="mt-2 text-2xl font-bold">{title}</h3>
+              <h3 className="mt-2 text-2xl font-medium">{title}</h3>
               <p className="mt-3 text-lg text-muted-foreground">{description}</p>
             </li>
           ))}

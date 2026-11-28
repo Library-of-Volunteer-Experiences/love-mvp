@@ -34,7 +34,7 @@ export function EmptyState({
       <span className="flex size-16 items-center justify-center rounded-full bg-accent text-primary">
         <Icon aria-hidden="true" className="size-8" />
       </span>
-      <Heading className="mt-4 text-2xl font-semibold">{title}</Heading>
+      <Heading className="mt-4 text-2xl font-medium">{title}</Heading>
       {description && <p className="mt-2 max-w-prose text-muted-foreground">{description}</p>}
       {action && <div className="mt-6">{action}</div>}
     </div>

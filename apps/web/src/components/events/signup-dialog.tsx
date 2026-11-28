@@ -110,7 +110,7 @@ function SignupForm({
   return (
     <form onSubmit={onSubmit} noValidate className="grid gap-6">
       <fieldset className="grid gap-3">
-        <legend id="shift-legend" className="mb-3 text-lg font-semibold">
+        <legend id="shift-legend" className="mb-3 text-lg font-medium">
           Which shift?
         </legend>
         <Controller
@@ -152,9 +152,9 @@ function SignupForm({
                           className="mt-0.5"
                         />
                         <span className="grid gap-0.5">
-                          <span className="font-semibold">{role.name}</span>
+                          <span className="font-medium">{role.name}</span>
                           <span>{formatShift(shift.start, shift.end)}</span>
-                          <span className={open ? 'text-muted-foreground' : 'font-semibold'}>
+                          <span className={open ? 'text-muted-foreground' : 'font-medium'}>
                             {open ? `${spots} ${spots === 1 ? 'spot' : 'spots'} left` : 'Full'}
                           </span>
                         </span>
@@ -173,7 +173,7 @@ function SignupForm({
       </fieldset>
 
       <div className="grid gap-2">
-        <label htmlFor="signup-notes" className="font-semibold">
+        <label htmlFor="signup-notes" className="font-medium">
           Anything the organizers should know? <span className="font-normal">(optional)</span>
         </label>
         <Textarea
@@ -205,7 +205,7 @@ function SignupForm({
                 className="mt-0.5"
               />
               <span>
-                <span className="font-semibold">Share my phone number with {nonprofitName}</span>
+                <span className="font-medium">Share my phone number with {nonprofitName}</span>
                 <span id="share-phone-hint" className="block text-muted-foreground">
                   They’ll only use it to reach you about this event.
                 </span>
@@ -216,7 +216,7 @@ function SignupForm({
 
         {askForPhone && (
           <div className="grid gap-2 pl-9">
-            <label htmlFor="signup-phone" className="font-semibold">
+            <label htmlFor="signup-phone" className="font-medium">
               Your phone number
             </label>
             <p id="signup-phone-hint" className="text-muted-foreground">
@@ -244,7 +244,7 @@ function SignupForm({
       {submitError && (
         <p
           role="alert"
-          className="rounded-lg border-2 border-destructive p-4 font-semibold text-destructive"
+          className="rounded-lg border-2 border-destructive p-4 font-medium text-destructive"
         >
           {submitError}
         </p>

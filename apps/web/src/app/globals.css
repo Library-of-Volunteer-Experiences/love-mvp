@@ -8,7 +8,8 @@
  * - Animations disabled for `prefers-reduced-motion: reduce`.
  */
 
-@import url('https://fonts.googleapis.com/css2?family=Anek+Latin:wght@400;500;600;700&display=swap');
+/* Anek Latin: regular (400) and medium (500) only. The site never uses its semibold or bold. */
+@import url('https://fonts.googleapis.com/css2?family=Anek+Latin:wght@400;500&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap');
 
 @import 'tailwindcss';
@@ -36,6 +37,9 @@
   /* Success (e.g. "You're signed up"): text/border on --success-soft is ~7:1. Light mode only (G5). */
   --success: oklch(0.42 0.11 150);
   --success-soft: oklch(0.96 0.035 150);
+  /* Warm cream surface for feed "post" cards; foreground and muted text stay ≥7:1 on it. Light mode only (G5). */
+  --card-warm: oklch(0.98 0.01 12);
+  --card-warm-border: oklch(0.9 0.025 12);
   --border: oklch(0.8015 0 0);
   --input: oklch(0.5999 0 0);
   --ring: oklch(0.4495 0.1602 11.8977);
@@ -94,6 +98,8 @@
   --accent-foreground: oklch(0.9702 0 0);
   --destructive: oklch(0.701 0.1903 21.9422);
   --destructive-foreground: oklch(1 0 0);
+  --card-warm: oklch(0.209 0.012 13);
+  --card-warm-border: oklch(0.35 0.02 13);
   --border: oklch(1 0 0);
   --input: oklch(1 0 0);
   --ring: oklch(0.8007 0.1003 11.7831);
@@ -152,6 +158,8 @@
   --color-destructive-foreground: var(--destructive-foreground);
   --color-success: var(--success);
   --color-success-soft: var(--success-soft);
+  --color-card-warm: var(--card-warm);
+  --color-card-warm-border: var(--card-warm-border);
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
@@ -195,6 +203,14 @@
   body {
     @apply bg-background text-foreground;
     font-family: var(--font-sans);
+    /* Never fake a bold: emphasis is medium (500) at most. */
+    font-synthesis-weight: none;
+  }
+  /* Browsers make these bold by default; keep them at medium like the rest of the site. */
+  b,
+  strong,
+  th {
+    font-weight: 500;
   }
 }
 

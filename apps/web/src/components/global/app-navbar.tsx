@@ -45,9 +45,10 @@ export function AppNavbar({ signedIn = true }: { signedIn?: boolean }) {
                 {ADD_NONPROFIT_LINK.label}
               </Link>
             </Button>
-            <Button size="icon" className="hidden rounded-full md:inline-flex" asChild>
-              <Link href="/settings" aria-label="Your profile and settings">
+            <Button variant="outline" asChild className="hidden md:inline-flex">
+              <Link href="/settings">
                 <User aria-hidden="true" />
+                Account
               </Link>
             </Button>
             <MobileMenu />

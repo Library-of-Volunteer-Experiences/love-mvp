@@ -27,7 +27,7 @@ export function NonprofitAvatar({ name, logoUrl, className }: NonprofitAvatarPro
     <span
       aria-hidden="true"
       className={cn(
-        'relative inline-flex size-11 shrink-0 items-center justify-center overflow-hidden rounded-full bg-secondary font-semibold text-secondary-foreground',
+        'relative inline-flex size-11 shrink-0 items-center justify-center overflow-hidden rounded-full bg-secondary font-medium text-secondary-foreground',
         className
       )}
     >

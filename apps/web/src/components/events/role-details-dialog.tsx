@@ -7,7 +7,7 @@
 
 import { Clock } from 'lucide-react';
 import type { RoleData } from '@/components/events/event-types';
-import { EventStatusBadge } from '@/components/events/event-status-badge';
+import { EventStatusBadge, shiftBadgeStatus } from '@/components/events/event-status-badge';
 import { TagChip } from '@/components/global/tag-chip';
 import { Button } from '@/components/ui/button';
 import {
@@ -18,7 +18,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from '@/components/ui/dialog';
-import { hasShiftStarted, isShiftOpen, shiftSpotsLeft } from '@/lib/event-status';
+import { isShiftOpen } from '@/lib/event-status';
 import { formatShift } from '@/lib/format-shift';
 import { skillLabel } from '@/lib/tags';
 
@@ -60,38 +60,23 @@ export function RoleDetailsDialog({
             )}
 
             <div>
-              <h3 className="font-semibold">Shifts</h3>
+              <h3 className="font-medium">Shifts</h3>
               <ul className="mt-2 divide-y divide-border rounded-lg border border-border">
-                {role.shifts.map((shift) => {
-                  const ended = new Date(shift.end).getTime() <= now;
-                  const started = hasShiftStarted(shift, now);
-                  const spots = shiftSpotsLeft(shift);
-                  return (
-                    <li
-                      key={shift.id}
-                      className="flex flex-wrap items-center justify-between gap-2 px-4 py-3"
-                    >
-                      <time dateTime={shift.start}>{formatShift(shift.start, shift.end)}</time>
-                      <EventStatusBadge
-                        status={
-                          ended
-                            ? { kind: 'ended' }
-                            : started
-                              ? { kind: 'started' }
-                              : spots === 0
-                                ? { kind: 'full' }
-                                : { kind: 'spots', count: spots }
-                        }
-                      />
-                    </li>
-                  );
-                })}
+                {role.shifts.map((shift) => (
+                  <li
+                    key={shift.id}
+                    className="flex flex-wrap items-center justify-between gap-2 px-4 py-3"
+                  >
+                    <time dateTime={shift.start}>{formatShift(shift.start, shift.end)}</time>
+                    <EventStatusBadge status={shiftBadgeStatus(shift, now)} />
+                  </li>
+                ))}
               </ul>
             </div>
 
             {role.skillTags.length > 0 && (
               <div>
-                <h3 className="font-semibold">Helpful skills</h3>
+                <h3 className="font-medium">Helpful skills</h3>
                 <ul className="mt-2 flex flex-wrap gap-2">
                   {role.skillTags.map((skill) => (
                     <li key={skill}>
