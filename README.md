@@ -1,4 +1,4 @@
-# LOVE — Library of Volunteer Experiences
+# LOVE — Library of Volunteer Engagement
 
 **LOVE** is a platform for **Fannin County, Georgia**. It connects volunteers with verified
 nonprofits by matching volunteers' interests, skills, and availability with volunteer

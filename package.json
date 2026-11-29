@@ -2,7 +2,7 @@
   "name": "love-app",
   "version": "0.1.0",
   "private": true,
-  "description": "LOVE - Library of Volunteer Experiences | Fannin County, Georgia",
+  "description": "LOVE - Library of Volunteer Engagement | Fannin County, Georgia",
   "license": "UNLICENSED",
   "workspaces": [
     "apps/*",
