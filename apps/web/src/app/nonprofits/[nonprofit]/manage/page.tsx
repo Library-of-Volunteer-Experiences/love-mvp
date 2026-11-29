@@ -3,7 +3,6 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { AppNavbar } from '@/components/global/app-navbar';
-import { Footer } from '@/components/global/footer';
 import { NonprofitDashboard } from '@/components/nonprofits/nonprofit-dashboard';
 import { Button } from '@/components/ui/button';
 import { loadNonprofitDashboard } from '@/lib/fixtures/nonprofit-dashboard';
@@ -35,7 +34,6 @@ export default async function ManageNonprofitPage({
           <NonprofitDashboard key={nonprofit} {...loaded.dashboard} />
         )}
       </main>
-      <Footer />
     </>
   );
 }
