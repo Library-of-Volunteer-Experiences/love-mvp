@@ -17,8 +17,9 @@ export function AppNavbar({ signedIn = true }: { signedIn?: boolean }) {
     <header
       className={`flex h-16 items-center justify-between border-b border-border px-4 sm:px-6 lg:grid lg:px-0 ${HOME_GRID_COLUMNS}`}
     >
-      {/* Column 1: lines up with the "Your nonprofits" sidebar */}
-      <div className="flex h-full items-center lg:border-r lg:border-border lg:bg-muted/40 lg:px-6">
+      {/* Column 1: the logo, its left edge lined up with the sidebar's text below. No tinted
+          box behind it: it belongs to the navbar, not to the sidebar. */}
+      <div className="flex h-full items-center lg:px-6">
         <Link href={signedIn ? '/homepage' : '/'} className="font-wordmark text-3xl text-primary">
           {APP_NAME}
           <span className="sr-only"> home</span>
@@ -29,7 +30,7 @@ export function AppNavbar({ signedIn = true }: { signedIn?: boolean }) {
         <>
           {/* Column 2: lines up with the feed */}
           <div className="hidden md:block lg:col-start-2 lg:row-start-1 lg:px-10">
-            <div className="mx-auto w-full max-w-3xl">
+            <div className="mx-auto w-full max-w-4xl">
               <DesktopNav />
             </div>
           </div>

@@ -98,15 +98,7 @@ export default function HomepagePage() {
   return (
     <div>
       <AppNavbar />
-      {/*
-        --feed-top: the space above the feed and the rail, equal to the gap between the
-        nonprofit sidebar and the centered feed. That gap is (feed column width - 48rem) / 2, and
-        the feed column is the window minus the sidebar (18rem) and the rail (20rem on xl, 22rem
-        on 2xl). Never less than 2rem.
-      */}
-      <div
-        className={`grid min-h-[calc(100dvh-4rem)] grid-cols-1 [--feed-top:2rem] lg:[--feed-top:max(2rem,calc((100vw_-_66rem)/2))] xl:[--feed-top:max(2rem,calc((100vw_-_86rem)/2))] 2xl:[--feed-top:max(2rem,calc((100vw_-_88rem)/2))] ${HOME_GRID_COLUMNS}`}
-      >
+      <div className={`grid min-h-[calc(100dvh-4rem)] grid-cols-1 ${HOME_GRID_COLUMNS}`}>
         {/* Left: full-height panel with a visible divider */}
         <nav
           aria-label="Your nonprofits"
@@ -118,10 +110,10 @@ export default function HomepagePage() {
         </nav>
 
         {/* Middle: the feed */}
-        <main id="main-content" className="px-4 pt-(--feed-top) pb-8 sm:px-6 lg:px-10">
-          {/* Centered in its column, so spare width becomes even margin on both sides.
+        <main id="main-content" className="px-4 py-8 sm:px-6 lg:px-10">
+          {/* Centered in its column; wide enough that the margins beside it stay small.
               One even gap between every block. */}
-          <div className="mx-auto flex w-full max-w-3xl flex-col gap-8">
+          <div className="mx-auto flex w-full max-w-4xl flex-col gap-8">
             <FeedGreeting firstName={viewerFirstName} now={new Date()} />
             {nextShift && <NextShiftCard event={nextShift} className="xl:hidden" />}
             <FeedVideoBand />
@@ -132,7 +124,7 @@ export default function HomepagePage() {
         {/* Right: no border, separated only by the gap */}
         <aside
           aria-label="Important events"
-          className="px-4 pb-8 sm:px-6 lg:col-start-2 lg:px-10 xl:col-start-auto xl:px-0 xl:pt-(--feed-top) xl:pr-10 xl:pb-8 xl:pl-0"
+          className="px-4 pb-8 sm:px-6 lg:col-start-2 lg:px-10 xl:col-start-auto xl:px-0 xl:py-8 xl:pr-10 xl:pl-0"
         >
           {/* Stays in view beside the feed on xl, so the column never sits empty. */}
           <div className="mx-auto w-full max-w-2xl xl:sticky xl:top-8 xl:max-w-none">

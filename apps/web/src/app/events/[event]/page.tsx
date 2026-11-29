@@ -16,7 +16,6 @@ import { EventSuggestionCard } from '@/components/events/event-suggestion-card';
 import { LimitedEventNotice } from '@/components/events/limited-event-notice';
 import { RoleCard } from '@/components/events/role-card';
 import { AppNavbar } from '@/components/global/app-navbar';
-import { Breadcrumbs } from '@/components/global/breadcrumbs';
 import { loadEventPage, loadNearbyEvents } from '@/lib/fixtures/events';
 
 export async function generateMetadata({
@@ -40,15 +39,6 @@ export default async function EventPage({ params }: PageProps<'/events/[event]'>
   return (
     <>
       <AppNavbar signedIn={signedIn} />
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <Breadcrumbs
-          items={[
-            { label: 'Home', href: signedIn ? '/homepage' : '/' },
-            { label: event.nonprofit.name, href: `/nonprofits/${event.nonprofit.slug}` },
-            { label: event.name },
-          ]}
-        />
-      </div>
 
       <main id="main-content">
         <EventHero event={event} viewer={signedIn ? view.viewer : null} />

@@ -50,7 +50,7 @@ function NonprofitGroup({
       {items.length === 0 ? (
         <p className="text-muted-foreground">{emptyText}</p>
       ) : (
-        <ul className="space-y-1">
+        <ul className="-mx-3 space-y-1">
           {items.map(({ slug, name }) => (
             <li key={slug}>
               <Link

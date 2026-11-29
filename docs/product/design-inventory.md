@@ -65,7 +65,8 @@ These affect everything below.
   (`SUPPORT_EMAIL` in `@love/shared` is a **placeholder** to replace before launch).
 - **Confirm dialogs:** destructive buttons are red and say exactly what happens ("Yes, cancel");
   the safe choice ("Keep my spot") is focused first.
-- **Event page:** breadcrumb trail (Home › Nonprofit › Event) under the navbar; a full-width
+- **Event page:** no breadcrumb trail (the navbar covers Home, and the hero links the
+  nonprofit, so it was redundant); a full-width
   hero with a muted, looping event video (pause button; hidden with reduced motion), or the cover
   photo, with the name, nonprofit, date and town over a dark gradient. Below it, details sit on the
   left and a sticky "When / Where / Hosted by / coordinator" card on the right on wide screens; on
@@ -114,6 +115,8 @@ These affect everything below.
   state is a filled bookmark in the brand teal. The data fields are still named `loveCount` / `lovedByMe` until the
   Convex schema is renamed.
 - **Navbar profile button:** labeled "Account", not icon-only.
+- **Navbar logo:** sits on the navbar itself, no tinted box behind it, its left edge lined up with
+  the feed sidebar's text. On the feed, the sidebar, feed and rail share one top line.
 - **Follow button:** "Follow" / "Following ✓", with no hover swap to "Unfollow".
 
 ---
