@@ -81,7 +81,9 @@ These affect everything below.
   (`#FAF9F6`), warm ink text (`#2A2420`), river-teal pill buttons (`#22625C`; never black),
   off-white panel cards (`#F3F0EA`) with no visible border, thin hairline rules, mostly square
   corners on photos and cards, and flat (almost no shadows). The same teal (`--brand`) marks small
-  states like "Saved"; blue (`#1F5FCC`) is the fallback if teal ever feels heavy. Hedvig Letters Serif for headings and the "love"
+  states like "Saved". The accent is one switch in `globals.css`: `--brand`, `--brand-hover`
+  and `--brand-soft` point at a named palette (teal, pine, slate, clay or blue), and everything
+  reads `--brand`. `<html data-accent="pine">` previews another palette without editing the file. Hedvig Letters Serif for headings and the "love"
   logo (upright: it has no italic), Geist for body text, Geist Mono for small labels. Events show a
   photo only when the nonprofit provides one; cards without a photo lead with the date. Cards have
   no border and no shadow. Outline buttons use a soft `--control` outline (form fields keep the

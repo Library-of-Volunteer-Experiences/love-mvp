@@ -38,9 +38,9 @@
   --popover: #ffffff;
   --popover-foreground: #2a2420;
 
-  /* Actions are river teal, never black. Off-white text on it is 6.7:1. */
-  --primary: #22625c;
-  --primary-foreground: #faf9f6;
+  /* Actions use the brand accent (set once, below), never black. */
+  --primary: var(--brand);
+  --primary-foreground: var(--brand-foreground);
   --secondary: #eae5dd; /* chips and quiet fills; ink on it is 12:1 */
   --secondary-foreground: #2a2420;
   --muted: #f3f0ea;
@@ -49,13 +49,36 @@
   --accent-foreground: #2a2420;
 
   /*
-   * Brand accent for small states (Saved, spots-left dots, map markers). Same teal as the
-   * buttons; swap these three for blue (#1f5fcc / #ffffff / #e8effb) if teal ever feels heavy.
-   * As text it is 6.7:1 on the page and 5.6:1 on --brand-soft.
+   * ACCENT PALETTES. Each has a main color (buttons, links, focus, Saved), a darker hover, and
+   * a soft tint. Every main color passes 5.9:1 or better with off-white text on it.
    */
-  --brand: #22625c;
+  --teal: #22625c; /* 6.7:1 */
+  --teal-hover: #184a45;
+  --teal-soft: #dce9e6;
+  --pine: #2f5d4a; /* 7.2:1 */
+  --pine-hover: #244a3b;
+  --pine-soft: #dde8e2;
+  --slate: #3a5a78; /* 6.9:1 */
+  --slate-hover: #2d4760;
+  --slate-soft: #dfe7ef;
+  --clay: #9a4a2e; /* 5.9:1 */
+  --clay-hover: #7d3b24;
+  --clay-soft: #f2e1d8;
+  --blue: #1f5fcc; /* 5.6:1 */
+  --blue-hover: #1849a3;
+  --blue-soft: #e8effb;
+
+  /*
+   * THE ACCENT SWITCH. To change the site's accent, point these three at another palette
+   * (for example var(--pine), var(--pine-hover), var(--pine-soft)). Everything that uses the
+   * accent (buttons, links, focus rings, Saved, charts, sidebar) reads --brand, so nothing else
+   * changes. To try one without editing this file, set data-accent="pine" (or slate, clay,
+   * blue, teal) on <html>; see the rules after :root.
+   */
+  --brand: var(--teal);
+  --brand-hover: var(--teal-hover);
+  --brand-soft: var(--teal-soft);
   --brand-foreground: #faf9f6;
-  --brand-soft: #dce9e6;
 
   --destructive: oklch(0.5112 0.2098 29.2339);
   --destructive-foreground: oklch(1 0 0);
@@ -78,7 +101,7 @@
   --hairline: #ece7e1; /* the lighter grid line */
   --control: #cfc7bd;
   --input: #7a6e64;
-  --ring: #22625c;
+  --ring: var(--brand);
 
   /* Glass: only for controls laid over photos and video. Mostly opaque so text stays readable. */
   --glass: rgb(255 255 255 / 0.72);
@@ -86,19 +109,19 @@
   --glass-edge: rgb(255 255 255 / 0.8);
   --glass-blur: blur(14px) saturate(150%);
 
-  --chart-1: #22625c;
+  --chart-1: var(--brand);
   --chart-2: #5c4033;
   --chart-3: #7a6e64;
   --chart-4: #9dbdb5;
   --chart-5: #d8c5b1;
   --sidebar: #f3f0ea;
   --sidebar-foreground: #2a2420;
-  --sidebar-primary: #22625c;
-  --sidebar-primary-foreground: #faf9f6;
+  --sidebar-primary: var(--brand);
+  --sidebar-primary-foreground: var(--brand-foreground);
   --sidebar-accent: #eae5dd;
   --sidebar-accent-foreground: #2a2420;
   --sidebar-border: #e4ded6;
-  --sidebar-ring: #22625c;
+  --sidebar-ring: var(--brand);
 
   --font-sans-default: 'Geist', ui-sans-serif, system-ui, sans-serif;
   --font-serif-default: 'Hedvig Letters Serif', Georgia, serif;
@@ -136,6 +159,33 @@
   --tracking-normal: 0em;
   --tracking-heading: -0.05em;
   --spacing: 0.25rem;
+}
+
+/* Accent previews: <html data-accent="pine"> swaps the whole accent without touching :root. */
+[data-accent='teal'] {
+  --brand: var(--teal);
+  --brand-hover: var(--teal-hover);
+  --brand-soft: var(--teal-soft);
+}
+[data-accent='pine'] {
+  --brand: var(--pine);
+  --brand-hover: var(--pine-hover);
+  --brand-soft: var(--pine-soft);
+}
+[data-accent='slate'] {
+  --brand: var(--slate);
+  --brand-hover: var(--slate-hover);
+  --brand-soft: var(--slate-soft);
+}
+[data-accent='clay'] {
+  --brand: var(--clay);
+  --brand-hover: var(--clay-hover);
+  --brand-soft: var(--clay-soft);
+}
+[data-accent='blue'] {
+  --brand: var(--blue);
+  --brand-hover: var(--blue-hover);
+  --brand-soft: var(--blue-soft);
 }
 
 /* Stronger text and lines, and no translucency, when the person asks for more contrast. */
@@ -244,6 +294,7 @@
   --color-brand: var(--brand);
   --color-brand-foreground: var(--brand-foreground);
   --color-brand-soft: var(--brand-soft);
+  --color-brand-hover: var(--brand-hover);
   --color-destructive: var(--destructive);
   --color-destructive-foreground: var(--destructive-foreground);
   --color-success: var(--success);
