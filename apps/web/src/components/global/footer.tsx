@@ -1,5 +1,5 @@
 // Footer: site-wide footer
-// Used on: every page
+// Used on: every page, rendered once by app/layout.tsx
 // Spec: docs/product/design-inventory.md, "Footer"
 // Decided: "Built for Fannin County" line, main page links, and a help contact.
 
@@ -15,7 +15,7 @@ const FOOTER_LINKS = [
 
 export function Footer() {
   return (
-    <footer className="mt-16 border-t border-border bg-muted/40">
+    <footer className="border-t border-border bg-muted/40">
       <div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 sm:px-6 md:grid-cols-3 lg:px-8">
         <div>
           <p className="font-serif text-3xl tracking-tight text-primary italic">{APP_NAME}</p>
