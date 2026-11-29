@@ -52,8 +52,8 @@ These affect everything below.
 - **G1–G3, G6:** 18px base text and Lucide icons everywhere. (Colors and fonts were later
   replaced by the calm theme below.)
 - **G4:** the word "love" in Hedvig Letters Serif (upright) is the logo for now.
-- **G5:** light mode only for the MVP. A green `--success` / `--success-soft` token pair was added
-  for "You're signed up."
+- **G5:** light mode only for the MVP. A green `--success` / `--success-soft` token pair still exists
+  but is no longer used for "You're signed up" (see below).
 - **G8:** on phones the signed-in navbar shows a labeled **Menu** button that opens a side sheet of
   large links (`components/global/mobile-menu.tsx`).
 - **G9:** no cover → a soft block with the event's first cause icon
@@ -72,7 +72,7 @@ These affect everything below.
   phones that card comes right after the hero. "Open in Google Maps" link instead of a map image.
   Shifts are listed on each role block, and "Learn more" opens the full role description. Role and
   sign-up popups are centered dialogs; the shift picker uses large radio cards (full shifts greyed
-  and unpickable); after signing up the popup closes and focus moves to the green "You're signed
+  and unpickable); after signing up the popup closes and focus moves to the "You're signed
   up" box at the top of the Roles section. Events don't have their own video upload yet (fixtures
   borrow `/hero.mp4`).
 - **Type weight:** regular (400) and medium (500) only; no semibold or bold.
@@ -381,7 +381,9 @@ Draft versions already exist: `login-05`, `signup-05`.
 
 - **Used on:** the event page.
 - **Contains:** role, shift, **Cancel my sign-up**.
-- **Decisions needed:** color and placement (top of the page? next to the roles?)
+- **Decided:** at the top of the Roles section, as a soft accent panel (`bg-brand-soft`) with a
+  check icon in the accent color and an ink heading. The earlier bright green box felt alarming
+  next to the calm theme. The "You're signed up" badge uses the same soft accent.
 
 ### Status badges
 

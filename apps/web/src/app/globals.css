@@ -152,12 +152,13 @@
   --shadow-2xl: 0 32px 72px -24px rgb(42 36 32 / 0.28);
   --shadow-glass: var(--shadow-md);
   /*
-   * Tracking. Serif headings and the logo are set tight (= Tailwind's tracking-tighter) by the
-   * base rule below, so components don't add their own. Body text stays normal: tighter body
-   * text is harder to read. Small uppercase labels use tracking-label.
+   * Tracking. Serif headings and the logo get it from the base rule below, so components don't
+   * add their own. It scales with size: about -0.02em at text-xl, tightening to -0.05em
+   * (Tailwind's tracking-tighter) from text-5xl up, so small headings don't feel cramped. Body
+   * text stays normal: tighter body text is harder to read. Uppercase labels use tracking-label.
    */
   --tracking-normal: 0em;
-  --tracking-heading: -0.05em;
+  --tracking-heading: clamp(-0.05em, calc(0.06rem - 0.07em), -0.01em);
   --spacing: 0.25rem;
 }
 
