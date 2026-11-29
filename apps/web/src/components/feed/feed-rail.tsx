@@ -10,7 +10,7 @@ export function FeedRail({ events }: { events: EventCardData[] }) {
     <section aria-labelledby="coming-up-heading">
       <h2
         id="coming-up-heading"
-        className="mb-4 font-serif text-4xl leading-none sm:text-5xl xl:mb-8 xl:flex xl:h-12 xl:items-end"
+        className="mb-3 font-mono text-sm tracking-label text-muted-foreground uppercase"
       >
         Coming up
       </h2>

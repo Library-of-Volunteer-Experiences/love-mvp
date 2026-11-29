@@ -44,7 +44,9 @@ function NonprofitGroup({
 }) {
   return (
     <section>
-      <h2 className="mb-3 text-base font-semibold">{heading}</h2>
+      <h2 className="mb-3 font-mono text-sm tracking-label text-muted-foreground uppercase">
+        {heading}
+      </h2>
       {items.length === 0 ? (
         <p className="text-muted-foreground">{emptyText}</p>
       ) : (
