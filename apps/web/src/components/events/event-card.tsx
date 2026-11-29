@@ -43,7 +43,7 @@ export function EventCard({ event }: { event: EventCardData }) {
         {event.nonprofit.name}
       </Link>
 
-      <h2 className="text-xl font-semibold">
+      <h2 className="font-serif text-xl font-normal">
         <Link href={`/events/${event.id}`} className="after:absolute after:inset-0">
           {event.name}
         </Link>

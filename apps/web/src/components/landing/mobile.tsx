@@ -209,7 +209,7 @@ export function MobilePreview() {
 
   return (
     <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
-      <h2 className="text-center text-3xl font-medium tracking-tight md:text-4xl">
+      <h2 className="text-center font-serif text-3xl font-normal tracking-tight md:text-4xl">
         Signing up takes four taps
       </h2>
 
@@ -230,7 +230,7 @@ export function MobilePreview() {
                 <p className="text-sm font-medium tracking-[0.2em] text-primary uppercase">
                   Step {i + 1}
                 </p>
-                <h3 className="mt-2 text-2xl font-medium">{title}</h3>
+                <h3 className="mt-2 font-serif text-2xl font-normal">{title}</h3>
               </div>
               <p className="mt-3 text-lg text-muted-foreground lg:col-start-3 lg:mt-0">
                 {description}

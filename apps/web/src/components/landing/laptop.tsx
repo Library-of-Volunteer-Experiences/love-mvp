@@ -215,7 +215,7 @@ export function LaptopPreview() {
 
   return (
     <section className="mx-auto hidden max-w-7xl px-8 py-24 lg:block">
-      <h2 className="text-center text-3xl font-medium tracking-tight md:text-4xl">
+      <h2 className="text-center font-serif text-3xl font-normal tracking-tight md:text-4xl">
         Prefer a bigger screen?
       </h2>
 
@@ -235,7 +235,7 @@ export function LaptopPreview() {
               <p className="text-sm font-medium tracking-[0.2em] text-primary uppercase">
                 Step {i + 1}
               </p>
-              <h3 className="mt-2 text-2xl font-medium">{title}</h3>
+              <h3 className="mt-2 font-serif text-2xl font-normal">{title}</h3>
               <p className="mt-3 text-lg text-muted-foreground">{description}</p>
             </li>
           ))}

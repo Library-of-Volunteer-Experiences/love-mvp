@@ -30,7 +30,7 @@ export function SignedUpBanner({ roleName, shift, canCancel, onCancel, ref }: Si
       <div className="flex items-start gap-3">
         <CircleCheck aria-hidden="true" className="mt-0.5 size-7 shrink-0 text-success" />
         <div>
-          <p className="text-xl font-medium text-success">You’re signed up!</p>
+          <p className="font-serif text-xl font-normal text-success">You’re signed up!</p>
           <p className="mt-1">
             {roleName}, <time dateTime={shift.start}>{formatShift(shift.start, shift.end)}</time>
           </p>

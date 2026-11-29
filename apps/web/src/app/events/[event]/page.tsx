@@ -83,7 +83,7 @@ export default async function EventPage({ params }: PageProps<'/events/[event]'>
               />
             ) : (
               <section aria-labelledby="roles-heading" className="space-y-4">
-                <h2 id="roles-heading" className="scroll-mt-6 text-2xl font-medium">
+                <h2 id="roles-heading" className="scroll-mt-6 font-serif text-2xl font-normal">
                   Roles
                 </h2>
                 <ul className="space-y-4">

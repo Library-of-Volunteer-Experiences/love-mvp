@@ -57,7 +57,7 @@ export function NonprofitDashboard({
   if (closed) {
     return (
       <div className="space-y-5">
-        <h1 ref={closedHeadingRef} tabIndex={-1} className="text-3xl font-semibold">
+        <h1 ref={closedHeadingRef} tabIndex={-1} className="font-serif text-3xl font-normal">
           {closed}
         </h1>
         <p className="text-muted-foreground">
@@ -96,7 +96,7 @@ export function NonprofitDashboard({
 
       <section aria-labelledby="dashboard-events-heading" className="space-y-5">
         <div className="flex flex-wrap items-center justify-between gap-4">
-          <h2 id="dashboard-events-heading" className="text-2xl font-semibold">
+          <h2 id="dashboard-events-heading" className="font-serif text-2xl font-normal">
             Events
           </h2>
           <Button asChild>
@@ -110,7 +110,7 @@ export function NonprofitDashboard({
       </section>
 
       <section aria-labelledby="dashboard-members-heading" className="space-y-5">
-        <h2 id="dashboard-members-heading" className="text-2xl font-semibold">
+        <h2 id="dashboard-members-heading" className="font-serif text-2xl font-normal">
           Members
         </h2>
         <p className="text-muted-foreground">
@@ -134,7 +134,7 @@ export function NonprofitDashboard({
           aria-labelledby="delete-nonprofit-heading"
           className="space-y-4 border-t border-border pt-6"
         >
-          <h2 id="delete-nonprofit-heading" className="text-2xl font-semibold">
+          <h2 id="delete-nonprofit-heading" className="font-serif text-2xl font-normal">
             Delete nonprofit
           </h2>
           <p className="text-muted-foreground">

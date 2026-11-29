@@ -104,7 +104,7 @@ export default async function NonprofitPage({
                 Verified nonprofit
               </div>
               <div>
-                <CardTitle className="text-4xl">{nonprofitRecord.name}</CardTitle>
+                <CardTitle className="font-serif text-4xl">{nonprofitRecord.name}</CardTitle>
                 <CardDescription className="mt-2 text-base">
                   {nonprofitRecord.description}
                 </CardDescription>

@@ -26,7 +26,9 @@ export default function SignUpPage() {
               <p className="text-sm font-medium tracking-[0.18em] text-primary uppercase">
                 {APP_NAME}
               </p>
-              <CardTitle className="mt-3 text-3xl">Start volunteering with confidence</CardTitle>
+              <CardTitle className="mt-3 font-serif text-3xl">
+                Start volunteering with confidence
+              </CardTitle>
             </div>
           </CardHeader>
           <CardContent className="space-y-5">
@@ -56,7 +58,7 @@ export default function SignUpPage() {
               <UserRound className="size-7" aria-hidden="true" />
             </div>
             <div>
-              <CardTitle className="text-3xl">Create your account</CardTitle>
+              <CardTitle className="font-serif text-3xl">Create your account</CardTitle>
               <CardDescription>
                 Tell us a little about yourself so we can match you with the right opportunities.
               </CardDescription>

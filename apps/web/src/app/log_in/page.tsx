@@ -26,7 +26,7 @@ export default function LogInPage() {
               <p className="text-sm font-medium tracking-[0.18em] text-primary uppercase">
                 {APP_NAME}
               </p>
-              <CardTitle className="mt-2 text-3xl">Welcome back</CardTitle>
+              <CardTitle className="mt-2 font-serif text-3xl">Welcome back</CardTitle>
               <CardDescription>
                 Sign in to manage your volunteer matches and opportunities.
               </CardDescription>

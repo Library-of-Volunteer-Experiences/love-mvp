@@ -17,7 +17,7 @@ export function LimitedEventNotice() {
       <div className="flex items-start gap-3">
         <LockKeyhole aria-hidden="true" className="mt-1 size-6 shrink-0 text-primary" />
         <div>
-          <h2 id="limited-notice-heading" className="text-xl font-medium">
+          <h2 id="limited-notice-heading" className="font-serif text-xl font-normal">
             Want to help?
           </h2>
           <p className="mt-1">Sign up or log in to see the full address and volunteer.</p>

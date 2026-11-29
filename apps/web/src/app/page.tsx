@@ -58,7 +58,7 @@ export default function HomePage() {
       <section className="mx-auto grid max-w-6xl gap-20 px-4 py-16 sm:px-6 lg:grid-cols-[1.2fr_0.8fr] lg:px-8 lg:py-24">
         <div className="space-y-8">
           <div className="space-y-5">
-            <h1 className="max-w-xl text-4xl font-medium tracking-tight text-foreground md:text-5xl lg:text-6xl">
+            <h1 className="max-w-xl font-serif text-4xl font-normal tracking-tight text-foreground md:text-5xl lg:text-6xl">
               Give your time where it matters most.
             </h1>
             <p className="max-w-xl text-lg text-muted-foreground">
@@ -82,15 +82,15 @@ export default function HomePage() {
           <dl className="grid max-w-xl gap-4 sm:grid-cols-3">
             <div>
               <dt className="text-sm text-muted-foreground">Local groups</dt>
-              <dd className="mt-1 text-3xl font-medium">24+</dd>
+              <dd className="mt-1 font-serif text-3xl font-normal">24+</dd>
             </div>
             <div>
               <dt className="text-sm text-muted-foreground">Open roles</dt>
-              <dd className="mt-1 text-3xl font-medium">86</dd>
+              <dd className="mt-1 font-serif text-3xl font-normal">86</dd>
             </div>
             <div>
               <dt className="text-sm text-muted-foreground">Volunteer hours</dt>
-              <dd className="mt-1 text-3xl font-medium">1.2k</dd>
+              <dd className="mt-1 font-serif text-3xl font-normal">1.2k</dd>
             </div>
           </dl>
         </div>
@@ -99,7 +99,7 @@ export default function HomePage() {
           <div className="flex items-center justify-between pb-4">
             <div>
               <p className="text-sm font-medium text-muted-foreground">Featured opportunity</p>
-              <h2 className="text-2xl font-medium">Community Meals</h2>
+              <h2 className="font-serif text-2xl font-normal">Community Meals</h2>
             </div>
             <span className="rounded-full bg-primary/10 px-3 py-1 text-sm font-medium text-primary">
               3 spots left
@@ -135,7 +135,9 @@ export default function HomePage() {
           <p className="text-sm font-medium tracking-[0.2em] text-primary uppercase">
             How it works
           </p>
-          <h2 className="mt-3 text-3xl font-medium tracking-tight">Simple steps to get started</h2>
+          <h2 className="mt-3 font-serif text-3xl font-normal tracking-tight">
+            Simple steps to get started
+          </h2>
         </div>
 
         <div className="grid gap-6 md:grid-cols-3">
@@ -161,7 +163,7 @@ export default function HomePage() {
             <p className="text-sm font-medium tracking-[0.2em] text-primary uppercase">
               Popular causes
             </p>
-            <h2 className="mt-3 text-3xl font-medium tracking-tight">
+            <h2 className="mt-3 font-serif text-3xl font-normal tracking-tight">
               Opportunities your neighbors care about
             </h2>
           </div>
