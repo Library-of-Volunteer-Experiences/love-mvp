@@ -125,7 +125,8 @@ export default function HomepagePage() {
           aria-label="Important events"
           className="px-4 pb-8 sm:px-6 lg:col-start-2 lg:px-10 xl:col-start-auto xl:px-0 xl:py-8 xl:pr-10 xl:pl-0"
         >
-          <div className="mx-auto w-full max-w-2xl xl:max-w-none">
+          {/* Stays in view beside the feed on xl, so the column never sits empty. */}
+          <div className="mx-auto w-full max-w-2xl xl:sticky xl:top-8 xl:max-w-none">
             <FeedRail events={feedEvents} />
           </div>
         </aside>
