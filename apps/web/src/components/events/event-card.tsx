@@ -1,10 +1,10 @@
-// EventCard: event card for signed-in users (nonprofit name on top, love button)
+// EventCard: event card for signed-in users (nonprofit name on top, save button)
 // Used on: / (feed), /search, /nonprofits/[nonprofit]
 // Spec: docs/product/design-inventory.md, "Event card (logged in)"
 
 import Link from 'next/link';
 import { CalendarDays, MapPin } from 'lucide-react';
-import { LoveButton } from '@/components/events/love-button';
+import { SaveButton } from '@/components/events/save-button';
 import { TagChip } from '@/components/global/tag-chip';
 import { formatShift } from '@/lib/format-shift';
 
@@ -94,10 +94,9 @@ export function EventCard({ event }: { event: EventCardData }) {
 
       <div className="mt-4 flex items-center justify-between">
         <SpotsLeft count={event.spotsLeft} />
-        <LoveButton
+        <SaveButton
           eventName={event.name}
-          initialCount={event.loveCount}
-          initialLoved={event.lovedByMe}
+          initialSaved={event.lovedByMe}
           className="relative z-10"
         />
       </div>
@@ -106,10 +105,10 @@ export function EventCard({ event }: { event: EventCardData }) {
 }
 
 function SpotsLeft({ count }: { count: number }) {
-  if (count === 0) return <p className="font-semibold">Full</p>;
+  if (count === 0) return <p className="font-medium">Full</p>;
   const low = count <= LOW_SPOTS;
   return (
-    <p className={low ? 'font-semibold text-destructive' : 'text-muted-foreground'}>
+    <p className={low ? 'font-medium text-destructive' : 'text-muted-foreground'}>
       {count} {count === 1 ? 'spot' : 'spots'} left
     </p>
   );

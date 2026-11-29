@@ -74,7 +74,7 @@ function HomeScreen() {
         <span>Search opportunities</span>
       </div>
 
-      <div className="rounded-lg border border-border bg-card p-3 shadow-sm">
+      <div className="rounded-lg bg-card p-3">
         <div className="flex items-start justify-between gap-2">
           <div>
             <p className="text-[10px] font-medium text-muted-foreground">Featured opportunity</p>

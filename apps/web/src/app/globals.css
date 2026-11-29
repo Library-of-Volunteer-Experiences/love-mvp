@@ -2,7 +2,7 @@
  * LOVE — Design tokens and base styles (Tailwind CSS v4 + shadcn/ui)
  *
  * Look ("calm + immersive", the Round 5 mockup): a calm warm off-white page, near-black ink text
- * and pill buttons, off-white panel cards, thin hairline rules in a geometric frame, square
+ * and pill buttons, off-white panel cards (no border, no shadow), thin hairline rules in a geometric frame, square
  * corners on photos and cards, and one small blue accent for states like "Saved". Photos and
  * video carry the color. Light mode only (G5).
  *
@@ -11,7 +11,8 @@
  *
  * Accessibility targets (see docs/architecture/accessibility.md):
  * - WCAG 2.2 AA minimum; body and muted text tokens are ~7:1 or better on page and panel.
- * - Hairlines (--border, --hairline) are decorative. Form controls use --input (4.6:1).
+ * - Hairlines (--border, --hairline) are decorative; outline buttons use the soft --control.
+ *   Form fields use --input (4.6:1). High-contrast mode darkens both.
  * - High-contrast mode via `prefers-contrast: more` and the `.high-contrast` class.
  * - Glass turns solid for `prefers-reduced-transparency: reduce` and in high-contrast mode.
  * - Animations disabled for `prefers-reduced-motion: reduce`.
@@ -67,10 +68,15 @@
   --card-warm: #f7f6f4;
   --card-warm-border: #efeeec;
 
-  /* Lines. --border and --hairline are decorative rules; --input outlines form controls. */
+  /*
+   * Lines. --border and --hairline are decorative rules. --control is the soft outline on
+   * outline buttons (their text label identifies them). --input outlines form fields, which
+   * need a visible edge (4.6:1).
+   */
   --border: #e9e7e4;
   --hairline: #efeeec; /* the lighter grid line */
-  --input: #78716c; /* 4.6:1 on background */
+  --control: #d6d3d1;
+  --input: #78716c;
   --ring: #1f5fcc;
 
   /* Glass: only for controls laid over photos and video. Mostly opaque so text stays readable. */
@@ -132,6 +138,7 @@
     --border: #78716c;
     --hairline: #78716c;
     --card-warm-border: #78716c;
+    --control: #57534d;
     --input: #3f3a36;
     --card: #ffffff;
     --card-warm: #ffffff;
@@ -147,6 +154,7 @@
   --border: #78716c;
   --hairline: #78716c;
   --card-warm-border: #78716c;
+  --control: #57534d;
   --input: #3f3a36;
   --card: #ffffff;
   --card-warm: #ffffff;
@@ -190,6 +198,7 @@
   --card-warm-border: #44403c;
   --border: #44403c;
   --hairline: #3a3532;
+  --control: #57534d;
   --input: #a8a29e;
   --ring: #8fb0ea;
   --glass: rgb(41 37 36 / 0.8);
@@ -236,6 +245,7 @@
   --color-card-warm-border: var(--card-warm-border);
   --color-border: var(--border);
   --color-hairline: var(--hairline);
+  --color-control: var(--control);
   --color-input: var(--input);
   --color-ring: var(--ring);
   --color-glass: var(--glass);

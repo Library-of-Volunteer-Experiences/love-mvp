@@ -95,7 +95,7 @@ export default function HomePage() {
           </dl>
         </div>
 
-        <div className="rounded-lg border border-border bg-card p-6 shadow-sm">
+        <div className="rounded-lg bg-card p-6">
           <div className="flex items-center justify-between pb-4">
             <div>
               <p className="text-sm font-medium text-muted-foreground">Featured opportunity</p>

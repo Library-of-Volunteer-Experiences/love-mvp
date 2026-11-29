@@ -49,15 +49,16 @@ These affect everything below.
 
 **Decided (2026-11-10):**
 
-- **G1–G3, G6:** keep the rose primary, Anek Latin + Instrument Serif (what `globals.css` loads),
-  18px base text, and Lucide icons everywhere.
-- **G4:** the italic serif "love" wordmark is the logo for now.
+- **G1–G3, G6:** 18px base text and Lucide icons everywhere. (Colors and fonts were later
+  replaced by the calm theme below.)
+- **G4:** the word "love" in Hedvig Letters Serif (upright) is the logo for now.
 - **G5:** light mode only for the MVP. A green `--success` / `--success-soft` token pair was added
   for "You're signed up."
 - **G8:** on phones the signed-in navbar shows a labeled **Menu** button that opens a side sheet of
   large links (`components/global/mobile-menu.tsx`).
-- **G9:** no cover → a soft rose block with the event's first cause icon
-  (`components/global/cover-image.tsx`).
+- **G9:** no cover → a soft block with the event's first cause icon
+  (`components/global/cover-image.tsx`). With the calm theme, cards without a cover lead with the
+  date instead; the block may go away.
 - **G10:** no logo → a circle with the nonprofit's initials
   (`components/global/nonprofit-avatar.tsx`).
 - **Footer:** "Built for Fannin County" line, main page links, and a help email
@@ -81,7 +82,13 @@ These affect everything below.
   mostly square corners on photos and cards, flat (almost no shadows), and one blue (`--brand`,
   `#1F5FCC`) kept to small states like "Saved". Hedvig Letters Serif for headings and the "love"
   logo (upright: it has no italic), Geist for body text, Geist Mono for small labels. Events show a
-  photo only when the nonprofit provides one; cards without a photo lead with the date.
+  photo only when the nonprofit provides one; cards without a photo lead with the date. Cards have
+  no border and no shadow. Outline buttons use a soft `--control` outline (form fields keep the
+  stronger `--input`).
+- **Save, not love (2026-11-29):** the heart "love" button is replaced by a **Save** button with a
+  bookmark (`components/events/save-button.tsx`). Saving is private: no public count. Saved
+  state uses the brand blue. The data fields are still named `loveCount` / `lovedByMe` until the
+  Convex schema is renamed.
 - **Navbar profile button:** labeled "Account", not icon-only.
 - **Follow button:** "Follow" / "Following ✓", with no hover swap to "Unfollow".
 
@@ -295,7 +302,7 @@ Draft versions already exist: `login-05`, `signup-05`.
   - location
   - cause tags
   - spots left
-  - **❤️ love button with count**
+  - **Save button** (bookmark)
 - **Decisions needed:**
   - **Cover photo** size and shape.
   - Is the nonprofit logo shown next to its name?
@@ -307,8 +314,8 @@ Draft versions already exist: `login-05`, `signup-05`.
 ### Event preview card (logged out)
 
 - **Used on:** the landing page.
-- **Contains:** the same as above, but **city only** (no address), and the love count is shown
-  but tapping it prompts sign-up.
+- **Contains:** the same as above, but **city only** (no address), and tapping Save prompts
+  sign-up.
 - **Decisions needed:**
   - Should it look identical to the logged-in card, or simpler?
   - City only, or city + ZIP?
@@ -318,18 +325,17 @@ Draft versions already exist: `login-05`, `signup-05`.
 - **Used on:** nonprofit page (past events), My sign-ups (past).
 - **Decisions needed:** how "greyed out" looks, and whether an "Ended" badge is shown.
 
-### Love button ❤️
+### Save button
 
 - **Used on:** event cards, the event page.
-- **Decisions needed:**
-  - Icon style when loved vs. not.
-  - An animation on tap? (Keep it subtle; respect reduced-motion settings.)
-  - Where the count sits.
+- **Decided:** outline pill with a bookmark and "Save"; once saved it turns brand blue and
+  reads "Saved" (`aria-pressed`). No public count. Signed-out visitors don't see it on the
+  event page.
 
 ### Event page header
 
 - **Used on:** `/events/[event]`.
-- **Contains:** cover photo, name, nonprofit (link + Follow), date, address, love button.
+- **Contains:** cover photo, name, nonprofit (link + Follow), date, address, Save button.
 - **Decisions needed:**
   - Is the cover a full-width banner or a contained image?
   - Should there be a map? (Static map images may cost money, so maybe just an "Open in Google
@@ -564,7 +570,7 @@ Draft versions already exist: `login-05`, `signup-05`.
 
 - **"Skip this step →"** on onboarding: light grey, at the bottom, with an arrow.
 - **Event cards:** the nonprofit name is at the top and links to the nonprofit page. Each card has
-  a love button with a public count.
+  a Save button (private, no count).
 - **Events** can have a cover photo; **nonprofits** can have a logo.
 - **Past events:** sign-up buttons are greyed out.
-- **Logged-out cards** don't show the exact address, but do show the love count.
+- **Logged-out cards** don't show the exact address.
