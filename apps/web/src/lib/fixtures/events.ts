@@ -15,6 +15,7 @@
 // videoUrl: two events borrow the landing page's /hero.mp4 as a stand-in, so the
 // video hero can be previewed; the rest show the cover fallback.
 
+import type { EventSuggestion } from '@/components/events/event-suggestion-card';
 import type {
   EventFullData,
   EventPageView,
@@ -226,7 +227,8 @@ const harvestFestival: EventFullData = {
 const seniorLunch: EventFullData = {
   id: 'senior-lunch',
   name: 'Community lunch for seniors',
-  coverUrl: null,
+  // A still from /hero.mp4 (fixtures only). Real covers come from the nonprofit's upload.
+  coverUrl: '/fixtures/senior-lunch-hands.jpg',
   videoUrl: '/hero.mp4',
   nonprofit: { slug: 'example-senior-center', name: 'Example Senior Center', logoUrl: null },
   town: 'Testburg',
@@ -322,6 +324,40 @@ const views: Record<string, EventPageView> = {
  * Stand-in for the future Convex query. Returns `now` alongside the data so
  * the page and its client components agree on what "past" means.
  */
+/**
+ * Stand-in for a future "nearby events" query: up to three other upcoming events, soonest
+ * first, shaped for EventSuggestionCard. Uses only public fields.
+ */
+export function loadNearbyEvents(excludeId: string, now: number): EventSuggestion[] {
+  const all = [pantryRestocking, bookDrive, animalShelterCleanup, harvestFestival, seniorLunch];
+  return all
+    .filter((event) => event.id !== excludeId)
+    .map((event) => {
+      const upcoming = event.roles
+        .flatMap((role) => role.shifts)
+        .filter((shift) => new Date(shift.start).getTime() > now)
+        .sort((a, b) => a.start.localeCompare(b.start));
+      const first = upcoming[0];
+      if (!first) return null;
+      return {
+        id: event.id,
+        name: event.name,
+        nonprofitName: event.nonprofit.name,
+        coverUrl: event.coverUrl,
+        town: event.town,
+        start: first.start,
+        end: first.end,
+        spotsLeft: upcoming.reduce(
+          (total, shift) => total + Math.max(0, shift.spotsTotal - shift.spotsTaken),
+          0
+        ),
+      };
+    })
+    .filter((event): event is EventSuggestion => event !== null)
+    .sort((a, b) => a.start.localeCompare(b.start))
+    .slice(0, 3);
+}
+
 export function loadEventPage(id: string): { view: EventPageView; now: number } | null {
   const view = views[id];
   return view ? { view, now: Date.now() } : null;

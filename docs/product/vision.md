@@ -1,6 +1,6 @@
 # LOVE: Product Vision
 
-> **LOVE (Library of Volunteer Experiences)** is a social platform where volunteers discover, love, and
+> **LOVE (Library of Volunteer Engagement)** is a social platform where volunteers discover, love, and
 > sign up for events posted by verified nonprofits, and where nonprofits find the help they need,
 > including on short notice.
 

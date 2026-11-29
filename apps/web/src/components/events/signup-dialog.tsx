@@ -37,6 +37,7 @@ type SignupDialogProps = {
   roles: RoleData[];
   now: number;
   preselectRoleId: string | null;
+  preselectShiftId?: string | null; // from a time tile: that exact shift is picked
   nonprofitName: string;
   hasPhone: boolean;
   onConfirm: (values: ShiftSignupInput) => Promise<SignupResult>;
@@ -74,6 +75,7 @@ function SignupForm({
   roles,
   now,
   preselectRoleId,
+  preselectShiftId = null,
   nonprofitName,
   hasPhone,
   onConfirm,
@@ -81,9 +83,11 @@ function SignupForm({
 }: SignupFormProps) {
   const [submitError, setSubmitError] = useState<string | null>(null);
 
-  const preselected = roles
-    .find((role) => role.id === preselectRoleId)
-    ?.shifts.find((shift) => isShiftOpen(shift, now));
+  const preselectedRole = roles.find((role) => role.id === preselectRoleId);
+  const preselected =
+    preselectedRole?.shifts.find(
+      (shift) => shift.id === preselectShiftId && isShiftOpen(shift, now)
+    ) ?? preselectedRole?.shifts.find((shift) => isShiftOpen(shift, now));
 
   const form = useZodForm(shiftSignupSchema, {
     defaultValues: { shiftId: preselected?.id ?? '', notes: '', sharePhone: false, newPhone: '' },

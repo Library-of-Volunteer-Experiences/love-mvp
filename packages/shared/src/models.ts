@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────────────────────
-// LOVE — Library of Volunteer Experiences
+// LOVE — Library of Volunteer Engagement
 // Shared Data Models
 // ─────────────────────────────────────────────────────────────
 // These TypeScript interfaces represent the future data models
