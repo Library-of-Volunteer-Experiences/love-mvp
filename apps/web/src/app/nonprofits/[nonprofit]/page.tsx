@@ -121,7 +121,7 @@ export default async function NonprofitPage({
               </div>
 
               <div>
-                <p className="mb-2 text-sm font-medium tracking-[0.15em] text-primary uppercase">
+                <p className="mb-2 text-sm font-medium tracking-label text-primary uppercase">
                   Areas of focus
                 </p>
                 <div className="flex flex-wrap gap-2">

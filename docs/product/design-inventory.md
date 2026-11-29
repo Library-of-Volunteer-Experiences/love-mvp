@@ -36,10 +36,10 @@ These affect everything below.
 
 | #   | Decision                   | Notes                                                                                            |
 | --- | -------------------------- | ------------------------------------------------------------------------------------------------ |
-| G1  | **Colors / brand**         | The repo already has a rose/red primary and neutral greys in `globals.css`. Keep it or redo it?  |
-| G2  | **Fonts**                  | Currently Anek Latin (sans) + Source Serif 4 (serif). Keep?                                      |
+| G1  | **Colors / brand**         | Decided: the calm theme (see "Theme" below).                                                     |
+| G2  | **Fonts**                  | Decided: Hedvig Letters Serif + Geist + Geist Mono (see "Theme" below).                          |
 | G3  | **Base text size**         | Current standard: 18px minimum, for older users. Keep?                                           |
-| G4  | **Logo**                   | Is there a LOVE logo, or just the word "LOVE"? A heart?                                          |
+| G4  | **Logo**                   | Decided: the word "love" in Hedvig Letters Serif.                                                |
 | G5  | **Dark mode**              | Tokens exist. Support it in the MVP or light only?                                               |
 | G6  | **Icons**                  | Lucide icons are installed. Use those everywhere?                                                |
 | G7  | **Overall feel**           | Social-app feel (like Instagram/Facebook cards) vs. clean "civic" feel.                          |
@@ -77,17 +77,17 @@ These affect everything below.
   borrow `/hero.mp4`).
 - **Type weight:** regular (400) and medium (500) only; no semibold or bold.
 - **Theme (2026-11-29, replaces G1–G2 and G4 above):** the "calm + immersive" look from the Round 5
-  mockup on the LOVE Blue Directions canvas. Calm off-white page (`#FCFCFB`), near-black ink text
-  and pill buttons, off-white panel cards (`#F7F6F4`) with no visible border, thin hairline rules,
-  mostly square corners on photos and cards, flat (almost no shadows), and one blue (`--brand`,
-  `#1F5FCC`) kept to small states like "Saved". Hedvig Letters Serif for headings and the "love"
+  mockup on the LOVE Blue Directions canvas, made a little earthier. Warm off-white page
+  (`#FAF9F6`), warm ink text (`#2A2420`), river-teal pill buttons (`#22625C`; never black),
+  off-white panel cards (`#F3F0EA`) with no visible border, thin hairline rules, mostly square
+  corners on photos and cards, and flat (almost no shadows). The same teal (`--brand`) marks small
+  states like "Saved"; blue (`#1F5FCC`) is the fallback if teal ever feels heavy. Hedvig Letters Serif for headings and the "love"
   logo (upright: it has no italic), Geist for body text, Geist Mono for small labels. Events show a
   photo only when the nonprofit provides one; cards without a photo lead with the date. Cards have
   no border and no shadow. Outline buttons use a soft `--control` outline (form fields keep the
   stronger `--input`).
-- **Save, not love (2026-11-29):** the heart "love" button is replaced by a **Save** button with a
-  bookmark (`components/events/save-button.tsx`). Saving is private: no public count. Saved
-  state uses the brand blue. The data fields are still named `loveCount` / `lovedByMe` until the
+- **Save, not love (2026-11-29):** the heart "love" button is replaced by a **bookmark icon** button (`components/events/save-button.tsx`). Saving is private: no public count. Saved
+  state is a filled bookmark in the brand teal. The data fields are still named `loveCount` / `lovedByMe` until the
   Convex schema is renamed.
 - **Navbar profile button:** labeled "Account", not icon-only.
 - **Follow button:** "Follow" / "Following ✓", with no hover swap to "Unfollow".
@@ -328,9 +328,9 @@ Draft versions already exist: `login-05`, `signup-05`.
 ### Save button
 
 - **Used on:** event cards, the event page.
-- **Decided:** outline pill with a bookmark and "Save"; once saved it turns brand blue and
-  reads "Saved" (`aria-pressed`). No public count. Signed-out visitors don't see it on the
-  event page.
+- **Decided:** a bookmark icon (no text, no outline). It is still a real button: 44px target,
+  `aria-label` "Save <event>", and `aria-pressed`. Saved = filled icon in the brand teal. No
+  public count. Signed-out visitors don't see it on the event page.
 
 ### Event page header
 

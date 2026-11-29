@@ -54,7 +54,7 @@ export function buildContentSecurityPolicy(options: {
     ],
     // Tailwind emits a stylesheet; inline styles are only needed by some
     // Radix primitives for positioning. Google Fonts are explicitly allowed
-    // so the Anek Latin and Source Serif design tokens can load safely.
+    // so the Geist, Geist Mono and Hedvig Letters Serif fonts can load.
     'style-src': ["'self'", "'unsafe-inline'", 'https://fonts.googleapis.com'],
     'img-src': ["'self'", 'blob:', 'data:'],
     'font-src': ["'self'", 'https://fonts.gstatic.com', 'data:'],

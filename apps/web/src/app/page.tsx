@@ -58,7 +58,7 @@ export default function HomePage() {
       <section className="mx-auto grid max-w-6xl gap-20 px-4 py-16 sm:px-6 lg:grid-cols-[1.2fr_0.8fr] lg:px-8 lg:py-24">
         <div className="space-y-8">
           <div className="space-y-5">
-            <h1 className="max-w-xl font-serif text-4xl font-normal tracking-tight text-foreground md:text-5xl lg:text-6xl">
+            <h1 className="max-w-xl font-serif text-4xl font-normal text-foreground md:text-5xl lg:text-6xl">
               Give your time where it matters most.
             </h1>
             <p className="max-w-xl text-lg text-muted-foreground">
@@ -132,12 +132,8 @@ export default function HomePage() {
 
       <section className="mx-auto max-w-6xl px-4 pb-8 sm:px-6 lg:px-8">
         <div className="mb-8 text-center">
-          <p className="text-sm font-medium tracking-[0.2em] text-primary uppercase">
-            How it works
-          </p>
-          <h2 className="mt-3 font-serif text-3xl font-normal tracking-tight">
-            Simple steps to get started
-          </h2>
+          <p className="text-sm font-medium tracking-label text-primary uppercase">How it works</p>
+          <h2 className="mt-3 font-serif text-3xl font-normal">Simple steps to get started</h2>
         </div>
 
         <div className="grid gap-6 md:grid-cols-3">
@@ -160,10 +156,10 @@ export default function HomePage() {
       <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8">
         <div className="flex items-end justify-between gap-4 pb-8">
           <div>
-            <p className="text-sm font-medium tracking-[0.2em] text-primary uppercase">
+            <p className="text-sm font-medium tracking-label text-primary uppercase">
               Popular causes
             </p>
-            <h2 className="mt-3 font-serif text-3xl font-normal tracking-tight">
+            <h2 className="mt-3 font-serif text-3xl font-normal">
               Opportunities your neighbors care about
             </h2>
           </div>

@@ -18,7 +18,7 @@ export function Footer() {
     <footer className="border-t border-border bg-muted/40">
       <div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 sm:px-6 md:grid-cols-3 lg:px-8">
         <div>
-          <p className="font-wordmark text-3xl tracking-tight text-primary">{APP_NAME}</p>
+          <p className="font-wordmark text-3xl text-primary">{APP_NAME}</p>
           <p className="mt-2 text-muted-foreground">
             {APP_FULL_NAME}. Built for {APP_CLIENT}.
           </p>

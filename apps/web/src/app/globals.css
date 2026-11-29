@@ -1,10 +1,10 @@
 /*
  * LOVE — Design tokens and base styles (Tailwind CSS v4 + shadcn/ui)
  *
- * Look ("calm + immersive", the Round 5 mockup): a calm warm off-white page, near-black ink text
- * and pill buttons, off-white panel cards (no border, no shadow), thin hairline rules in a geometric frame, square
- * corners on photos and cards, and one small blue accent for states like "Saved". Photos and
- * video carry the color. Light mode only (G5).
+ * Look ("calm + immersive", the Round 5 mockup, a little earthier): a warm off-white page, warm
+ * ink text, river-teal pill buttons (never black), off-white panel cards (no border, no shadow),
+ * thin hairline rules in a geometric frame, square corners on photos and cards. Photos and video
+ * carry most of the color. Light mode only (G5).
  *
  * Type: Hedvig Letters Serif for headings and the "love" logo (one weight, upright: it has no
  * italic), Geist for body text, Geist Mono for small labels. Weights 400 and 500 only.
@@ -31,30 +31,31 @@
 
 :root {
   /* Surfaces: calm off-white page, off-white panel for cards and side columns. */
-  --background: #fcfcfb;
-  --foreground: #1c1917; /* ink, 17:1 on background */
-  --card: #f7f6f4; /* panel */
-  --card-foreground: #1c1917;
+  --background: #faf9f6;
+  --foreground: #2a2420; /* warm ink, 14.5:1 on background */
+  --card: #f3f0ea; /* panel */
+  --card-foreground: #2a2420;
   --popover: #ffffff;
-  --popover-foreground: #1c1917;
+  --popover-foreground: #2a2420;
 
-  /* Actions are ink: near-black pills with off-white text (16:1). */
-  --primary: #1c1917;
-  --primary-foreground: #fcfcfb;
-  --secondary: #efeeec; /* chips and quiet fills; ink on it is 15:1 */
-  --secondary-foreground: #1c1917;
-  --muted: #f7f6f4;
-  --muted-foreground: #57534d; /* 7.4:1 on background, 7:1 on panel */
-  --accent: #efeeec; /* hover and selected fills */
-  --accent-foreground: #1c1917;
+  /* Actions are river teal, never black. Off-white text on it is 6.7:1. */
+  --primary: #22625c;
+  --primary-foreground: #faf9f6;
+  --secondary: #eae5dd; /* chips and quiet fills; ink on it is 12:1 */
+  --secondary-foreground: #2a2420;
+  --muted: #f3f0ea;
+  --muted-foreground: #574d45; /* 7.8:1 on background, 7.2:1 on panel */
+  --accent: #eae5dd; /* hover and selected fills */
+  --accent-foreground: #2a2420;
 
   /*
-   * Brand accent: one blue for small states only (Saved, spots-left dots, map markers, focus).
-   * As text it is 5.7:1 on the page and 5.1:1 on --brand-soft. Never a large fill.
+   * Brand accent for small states (Saved, spots-left dots, map markers). Same teal as the
+   * buttons; swap these three for blue (#1f5fcc / #ffffff / #e8effb) if teal ever feels heavy.
+   * As text it is 6.7:1 on the page and 5.6:1 on --brand-soft.
    */
-  --brand: #1f5fcc;
-  --brand-foreground: #ffffff;
-  --brand-soft: #e8effb;
+  --brand: #22625c;
+  --brand-foreground: #faf9f6;
+  --brand-soft: #dce9e6;
 
   --destructive: oklch(0.5112 0.2098 29.2339);
   --destructive-foreground: oklch(1 0 0);
@@ -65,19 +66,19 @@
    * Panel surface for "post" style cards. The name is historical (it was a warm cream);
    * it now matches --card. The border is barely there, so cards read as soft blocks.
    */
-  --card-warm: #f7f6f4;
-  --card-warm-border: #efeeec;
+  --card-warm: #f3f0ea;
+  --card-warm-border: #eae5dd;
 
   /*
    * Lines. --border and --hairline are decorative rules. --control is the soft outline on
    * outline buttons (their text label identifies them). --input outlines form fields, which
    * need a visible edge (4.6:1).
    */
-  --border: #e9e7e4;
-  --hairline: #efeeec; /* the lighter grid line */
-  --control: #d6d3d1;
-  --input: #78716c;
-  --ring: #1f5fcc;
+  --border: #e4ded6;
+  --hairline: #ece7e1; /* the lighter grid line */
+  --control: #cfc7bd;
+  --input: #7a6e64;
+  --ring: #22625c;
 
   /* Glass: only for controls laid over photos and video. Mostly opaque so text stays readable. */
   --glass: rgb(255 255 255 / 0.72);
@@ -85,19 +86,19 @@
   --glass-edge: rgb(255 255 255 / 0.8);
   --glass-blur: blur(14px) saturate(150%);
 
-  --chart-1: #1c1917;
-  --chart-2: #1f5fcc;
-  --chart-3: #78716c;
-  --chart-4: #a8a29e;
-  --chart-5: #d6d3d1;
-  --sidebar: #f7f6f4;
-  --sidebar-foreground: #1c1917;
-  --sidebar-primary: #1c1917;
-  --sidebar-primary-foreground: #fcfcfb;
-  --sidebar-accent: #efeeec;
-  --sidebar-accent-foreground: #1c1917;
-  --sidebar-border: #e9e7e4;
-  --sidebar-ring: #1f5fcc;
+  --chart-1: #22625c;
+  --chart-2: #5c4033;
+  --chart-3: #7a6e64;
+  --chart-4: #9dbdb5;
+  --chart-5: #d8c5b1;
+  --sidebar: #f3f0ea;
+  --sidebar-foreground: #2a2420;
+  --sidebar-primary: #22625c;
+  --sidebar-primary-foreground: #faf9f6;
+  --sidebar-accent: #eae5dd;
+  --sidebar-accent-foreground: #2a2420;
+  --sidebar-border: #e4ded6;
+  --sidebar-ring: #22625c;
 
   --font-sans-default: 'Geist', ui-sans-serif, system-ui, sans-serif;
   --font-serif-default: 'Hedvig Letters Serif', Georgia, serif;
@@ -117,29 +118,35 @@
   --shadow-blur: 2px;
   --shadow-spread: 0px;
   --shadow-opacity: 0.05;
-  --shadow-color: rgb(28 25 23);
-  --shadow-2xs: 0 1px 1px rgb(28 25 23 / 0.03);
-  --shadow-xs: 0 1px 2px rgb(28 25 23 / 0.04);
-  --shadow-sm: 0 1px 2px rgb(28 25 23 / 0.05);
-  --shadow: 0 1px 2px rgb(28 25 23 / 0.05);
-  --shadow-md: 0 1px 2px rgb(28 25 23 / 0.05), 0 6px 16px -8px rgb(28 25 23 / 0.12);
-  --shadow-lg: 0 2px 4px rgb(28 25 23 / 0.05), 0 16px 40px -16px rgb(28 25 23 / 0.18);
-  --shadow-xl: 0 4px 8px rgb(28 25 23 / 0.05), 0 24px 56px -20px rgb(28 25 23 / 0.22);
-  --shadow-2xl: 0 32px 72px -24px rgb(28 25 23 / 0.28);
+  --shadow-color: rgb(42 36 32);
+  --shadow-2xs: 0 1px 1px rgb(42 36 32 / 0.03);
+  --shadow-xs: 0 1px 2px rgb(42 36 32 / 0.04);
+  --shadow-sm: 0 1px 2px rgb(42 36 32 / 0.05);
+  --shadow: 0 1px 2px rgb(42 36 32 / 0.05);
+  --shadow-md: 0 1px 2px rgb(42 36 32 / 0.05), 0 6px 16px -8px rgb(42 36 32 / 0.12);
+  --shadow-lg: 0 2px 4px rgb(42 36 32 / 0.05), 0 16px 40px -16px rgb(42 36 32 / 0.18);
+  --shadow-xl: 0 4px 8px rgb(42 36 32 / 0.05), 0 24px 56px -20px rgb(42 36 32 / 0.22);
+  --shadow-2xl: 0 32px 72px -24px rgb(42 36 32 / 0.28);
   --shadow-glass: var(--shadow-md);
+  /*
+   * Tracking. Serif headings and the logo are set tight (= Tailwind's tracking-tighter) by the
+   * base rule below, so components don't add their own. Body text stays normal: tighter body
+   * text is harder to read. Small uppercase labels use tracking-label.
+   */
   --tracking-normal: 0em;
+  --tracking-heading: -0.05em;
   --spacing: 0.25rem;
 }
 
 /* Stronger text and lines, and no translucency, when the person asks for more contrast. */
 @media (prefers-contrast: more) {
   :root {
-    --muted-foreground: #3f3a36; /* 10.9:1 */
-    --border: #78716c;
-    --hairline: #78716c;
-    --card-warm-border: #78716c;
-    --control: #57534d;
-    --input: #3f3a36;
+    --muted-foreground: #3f3630; /* 11:1 */
+    --border: #7a6e64;
+    --hairline: #7a6e64;
+    --card-warm-border: #7a6e64;
+    --control: #574d45;
+    --input: #3f3630;
     --card: #ffffff;
     --card-warm: #ffffff;
     --popover: #ffffff;
@@ -150,12 +157,12 @@
 }
 
 .high-contrast {
-  --muted-foreground: #3f3a36;
-  --border: #78716c;
-  --hairline: #78716c;
-  --card-warm-border: #78716c;
-  --control: #57534d;
-  --input: #3f3a36;
+  --muted-foreground: #3f3630;
+  --border: #7a6e64;
+  --hairline: #7a6e64;
+  --card-warm-border: #7a6e64;
+  --control: #574d45;
+  --input: #3f3630;
   --card: #ffffff;
   --card-warm: #ffffff;
   --popover: #ffffff;
@@ -269,6 +276,9 @@
   --font-serif: var(--font-serif-default);
   --font-wordmark: var(--font-wordmark-default);
 
+  --tracking-heading: var(--tracking-heading);
+  --tracking-label: 0.15em;
+
   --radius-sm: calc(var(--radius) - 2px);
   --radius-md: var(--radius);
   --radius-lg: var(--radius);
@@ -299,6 +309,20 @@
   strong,
   th {
     font-weight: 500;
+  }
+  /* One tracking for every serif heading and the logo (see --tracking-heading). */
+  .font-serif,
+  .font-wordmark {
+    letter-spacing: var(--tracking-heading);
+  }
+  /*
+   * Lucide icons, tuned to feel less round: thinner lines with square ends and sharp corners.
+   * CSS beats the icons' own stroke attributes, so this applies everywhere at once.
+   */
+  svg.lucide {
+    stroke-width: 1.5;
+    stroke-linecap: square;
+    stroke-linejoin: miter;
   }
 }
 

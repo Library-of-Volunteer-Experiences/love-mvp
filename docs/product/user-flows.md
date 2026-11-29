@@ -28,7 +28,6 @@ Someone opens LOVE for the first time. They see the **Welcome page**:
   - the date
   - the **town** (never the street address)
   - a few cause tags
-  - how many people have ❤️ loved it
 - Another sign-up prompt below the cards.
 - A footer at the bottom.
 
@@ -38,7 +37,7 @@ Someone opens LOVE for the first time. They see the **Welcome page**:
 - Tap **Log in** → the **Log-in screen** (Part 2).
 - Tap an **event card** → the **Event page, preview version** (1.2).
 - Tap a **nonprofit's name** on a card → the **Nonprofit page** (1.3).
-- Tap the **❤️** on a card → a small message: "Sign up to love events," with a Sign up button.
+- Tap the **bookmark** on a card → a small message: "Sign up to save events," with a Sign up button.
 
 ### 1.2 Looking at an event before signing in
 
@@ -189,20 +188,20 @@ card shows:
 - the **location**
 - tags
 - "X spots left"
-- a **❤️ love button with the count**
+- a **bookmark** to save it (private, no count)
 
 **From here they can:**
 
-| Action                             | What happens                                                                                               |
-| ---------------------------------- | ---------------------------------------------------------------------------------------------------------- |
-| Tap the **❤️**                     | It fills in and the count goes up by one. Tap again to undo. The feed learns they like this kind of event. |
-| Tap the **nonprofit name**         | → **Nonprofit page** (Part 7).                                                                             |
-| Tap the **card**                   | → **Event page** (Part 5).                                                                                 |
-| Type in **search** and press Enter | → **Search results** (Part 9).                                                                             |
-| Change **distance or tags**        | The feed updates right away.                                                                               |
-| Tap **+**                          | → **Add a nonprofit** (Part 10).                                                                           |
-| Tap **🔔**                         | → a small dropdown of recent notifications (Part 8).                                                       |
-| Open the **profile menu**          | Settings, the nonprofits they belong to, Log out.                                                          |
+| Action                             | What happens                                                                                     |
+| ---------------------------------- | ------------------------------------------------------------------------------------------------ |
+| Tap the **bookmark**               | It fills in to show it's saved. Tap again to undo. The feed learns they like this kind of event. |
+| Tap the **nonprofit name**         | → **Nonprofit page** (Part 7).                                                                   |
+| Tap the **card**                   | → **Event page** (Part 5).                                                                       |
+| Type in **search** and press Enter | → **Search results** (Part 9).                                                                   |
+| Change **distance or tags**        | The feed updates right away.                                                                     |
+| Tap **+**                          | → **Add a nonprofit** (Part 10).                                                                 |
+| Tap **🔔**                         | → a small dropdown of recent notifications (Part 8).                                             |
+| Open the **profile menu**          | Settings, the nonprofits they belong to, Log out.                                                |
 
 **If no events match the filters:** a friendly message, "No events match your filters," with a
 **Clear filters** button.
@@ -216,7 +215,7 @@ card shows:
 They tapped an event. They see the **Event page (full version)**:
 
 - The photo, name, **nonprofit name** with a **Follow** button, date, the **full address**,
-  description, tags, coordinator contact (if any), and the **❤️ love button**.
+  description, tags, coordinator contact (if any), and the **bookmark** to save it.
 - A **Roles** section with one box per role:
   - the role's name (e.g. "Kitchen helper")
   - a one-line description

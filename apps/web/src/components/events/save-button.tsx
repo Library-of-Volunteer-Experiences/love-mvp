@@ -1,8 +1,10 @@
 'use client';
 
-// SaveButton: bookmark an event for later. Private to the viewer (no public count).
+// SaveButton: a bookmark icon that saves an event for later. Private to the viewer (no count).
 // Used on: event cards, /events/[event]
 // Spec: docs/product/design-inventory.md, "Save button"
+// Icon only, but still a real <button>: a 44px target, an aria-label naming the event, and
+// aria-pressed for the saved state (the filled icon is the visual cue, not color alone).
 // Not saved yet: needs a Convex mutation (caller from ctx, args validator, ownership check).
 
 import { useState } from 'react';
@@ -13,7 +15,7 @@ import { cn } from '@/lib/utils';
 type SaveButtonProps = {
   eventName: string; // gives each button on the feed a distinct accessible name
   initialSaved: boolean;
-  onDark?: boolean; // over a photo or video: light outline and text until saved
+  onDark?: boolean; // over a photo or video: white icon
   className?: string;
 };
 
@@ -33,20 +35,22 @@ export function SaveButton({
   return (
     <Button
       type="button"
-      variant="outline"
+      variant="ghost"
+      size="icon"
       aria-pressed={saved}
+      aria-label={`Save ${eventName}`}
+      title={saved ? 'Saved' : 'Save'}
       onClick={toggle}
       className={cn(
-        saved
-          ? 'border-brand bg-brand-soft text-brand hover:bg-brand-soft hover:text-brand'
-          : onDark &&
-              'border-white/60 bg-transparent text-white hover:bg-white/15 hover:text-white',
+        onDark
+          ? 'text-white hover:bg-white/15 hover:text-white focus-visible:ring-white'
+          : saved
+            ? 'text-brand hover:text-brand'
+            : 'text-foreground',
         className
       )}
     >
-      <Bookmark aria-hidden="true" className={cn(saved && 'fill-current')} />
-      {saved ? 'Saved' : 'Save'}
-      <span className="sr-only"> {eventName}</span>
+      <Bookmark aria-hidden="true" className={cn('size-6', saved && 'fill-current')} />
     </Button>
   );
 }

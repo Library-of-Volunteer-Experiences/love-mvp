@@ -23,7 +23,7 @@ export default function SignUpPage() {
               <HeartHandshake className="size-6" aria-hidden="true" />
             </div>
             <div>
-              <p className="text-sm font-medium tracking-[0.18em] text-primary uppercase">
+              <p className="text-sm font-medium tracking-label text-primary uppercase">
                 {APP_NAME}
               </p>
               <CardTitle className="mt-3 font-serif text-3xl">
