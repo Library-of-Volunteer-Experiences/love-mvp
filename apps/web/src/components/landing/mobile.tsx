@@ -74,7 +74,7 @@ function HomeScreen() {
         <span>Search opportunities</span>
       </div>
 
-      <div className="rounded-2xl border border-border bg-card p-3 shadow-sm">
+      <div className="rounded-lg border border-border bg-card p-3 shadow-sm">
         <div className="flex items-start justify-between gap-2">
           <div>
             <p className="text-[10px] font-medium text-muted-foreground">Featured opportunity</p>
@@ -116,7 +116,7 @@ function DetailScreen() {
   return (
     <div className="space-y-3 px-4 pt-2">
       <ChevronLeft className="size-5 text-muted-foreground" />
-      <div className="flex h-24 items-center justify-center rounded-2xl bg-primary/10">
+      <div className="flex h-24 items-center justify-center rounded-lg bg-primary/10">
         <HeartHandshake className="size-10 text-primary" />
       </div>
       <div>

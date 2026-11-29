@@ -30,7 +30,7 @@ export function EventSidebar({ event, address, coordinator, viewer }: EventSideb
   const firstStart = shifts.map((shift) => shift.start).sort()[0];
 
   return (
-    <div className="space-y-6 rounded-3xl border border-card-warm-border bg-card-warm p-6">
+    <div className="space-y-6 rounded-lg border border-card-warm-border bg-card-warm p-6">
       {firstStart && (
         <section aria-labelledby="when-heading">
           <h2 id="when-heading" className="font-medium text-muted-foreground">

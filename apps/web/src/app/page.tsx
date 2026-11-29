@@ -95,7 +95,7 @@ export default function HomePage() {
           </dl>
         </div>
 
-        <div className="rounded-3xl border border-border bg-card p-6 shadow-sm">
+        <div className="rounded-lg border border-border bg-card p-6 shadow-sm">
           <div className="flex items-center justify-between pb-4">
             <div>
               <p className="text-sm font-medium text-muted-foreground">Featured opportunity</p>
@@ -121,7 +121,7 @@ export default function HomePage() {
             </div>
           </div>
 
-          <div className="mt-6 rounded-2xl bg-secondary p-4">
+          <div className="mt-6 rounded-lg bg-secondary p-4">
             <p className="text-sm text-muted-foreground">Why volunteers choose it</p>
             <p className="mt-2 text-base font-medium">
               Short shifts, friendly team members, and a direct impact on neighbors in need.
