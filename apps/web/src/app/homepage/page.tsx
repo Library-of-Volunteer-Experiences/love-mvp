@@ -2,9 +2,9 @@ import type { Metadata } from 'next';
 import { NonprofitSidebar, type NonprofitLink } from '@/components/feed/nonprofit-sidebar';
 import type { EventCardData } from '@/components/events/event-card';
 import { FeedGreeting } from '@/components/feed/feed-greeting';
-import { FeedList } from '@/components/feed/feed-list';
 import { FeedVideoBand } from '@/components/feed/feed-video-band';
 import { NextShiftCard } from '@/components/feed/next-shift-card';
+import { SearchableFeed } from '@/components/feed/searchable-feed';
 import { FeedRail } from '@/components/feed/feed-rail';
 import { AppNavbar } from '@/components/global/app-navbar';
 import { HOME_GRID_COLUMNS } from '@/components/global/home-grid';
@@ -114,10 +114,13 @@ export default function HomepagePage() {
           {/* Centered in its column; wide enough that the margins beside it stay small.
               One even gap between every block. */}
           <div className="mx-auto flex w-full max-w-4xl flex-col gap-8">
-            <FeedGreeting firstName={viewerFirstName} now={new Date()} />
-            {nextShift && <NextShiftCard event={nextShift} className="xl:hidden" />}
-            <FeedVideoBand />
-            <FeedList events={feedEvents} />
+            <SearchableFeed
+              events={feedEvents}
+              intro={<FeedGreeting firstName={viewerFirstName} now={new Date()} />}
+            >
+              {nextShift && <NextShiftCard event={nextShift} className="xl:hidden" />}
+              <FeedVideoBand />
+            </SearchableFeed>
           </div>
         </main>
 
