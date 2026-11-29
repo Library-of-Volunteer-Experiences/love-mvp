@@ -66,7 +66,7 @@ function HomeScreen() {
     <div className="space-y-4 overflow-hidden px-4 pt-4">
       <div>
         <p className="text-xs text-muted-foreground">Good morning</p>
-        <p className="font-serif text-lg tracking-tight italic">Find a way to help</p>
+        <p className="font-serif text-lg tracking-tight">Find a way to help</p>
       </div>
 
       <div className="flex items-center gap-2 rounded-full border border-border bg-card px-3 py-2 text-xs text-muted-foreground">

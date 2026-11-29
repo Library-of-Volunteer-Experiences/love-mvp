@@ -179,7 +179,7 @@ function BrowserBar() {
 function AppNav() {
   return (
     <div className="flex items-center justify-between border-b border-border px-4 py-2">
-      <span className="font-serif text-sm italic">LOVE</span>
+      <span className="font-wordmark text-sm lowercase">LOVE</span>
       <span className="flex gap-4 text-[10px] text-muted-foreground">
         <span>Explore</span>
         <span>My sign-ups</span>

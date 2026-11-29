@@ -74,7 +74,14 @@ These affect everything below.
   and unpickable); after signing up the popup closes and focus moves to the green "You're signed
   up" box at the top of the Roles section. Events don't have their own video upload yet (fixtures
   borrow `/hero.mp4`).
-- **Type weight:** Anek Latin is used at regular (400) and medium (500) only; no semibold or bold.
+- **Type weight:** regular (400) and medium (500) only; no semibold or bold.
+- **Theme (2026-11-29, replaces G1–G2 and G4 above):** the "calm + immersive" look from the Round 5
+  mockup on the LOVE Blue Directions canvas. Calm off-white page (`#FCFCFB`), near-black ink text
+  and pill buttons, off-white panel cards (`#F7F6F4`) with no visible border, thin hairline rules,
+  mostly square corners on photos and cards, flat (almost no shadows), and one blue (`--brand`,
+  `#1F5FCC`) kept to small states like "Saved". Hedvig Letters Serif for headings and the "love"
+  logo (upright: it has no italic), Geist for body text, Geist Mono for small labels. Events show a
+  photo only when the nonprofit provides one; cards without a photo lead with the date.
 - **Navbar profile button:** labeled "Account", not icon-only.
 - **Follow button:** "Follow" / "Following ✓", with no hover swap to "Unfollow".
 

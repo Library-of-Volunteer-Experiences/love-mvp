@@ -68,7 +68,7 @@ export function EventHero({ event, viewer }: EventHeroProps) {
 
         <h1
           id="event-name"
-          className="max-w-4xl font-serif text-5xl leading-none tracking-tight italic sm:text-6xl lg:text-7xl"
+          className="max-w-4xl font-serif text-5xl leading-none tracking-tight sm:text-6xl lg:text-7xl"
         >
           {event.name}
         </h1>

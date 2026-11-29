@@ -21,7 +21,7 @@ export function AppNavbar({ signedIn = true }: { signedIn?: boolean }) {
       <div className="flex h-full items-center lg:border-r lg:border-border lg:bg-muted/40 lg:px-6">
         <Link
           href={signedIn ? '/homepage' : '/'}
-          className="font-serif text-3xl tracking-tight text-primary italic"
+          className="font-wordmark text-3xl tracking-tight text-primary"
         >
           {APP_NAME}
           <span className="sr-only"> home</span>

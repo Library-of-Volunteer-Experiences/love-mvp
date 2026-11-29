@@ -34,7 +34,7 @@ function HeroHeadline() {
   return (
     <h1 className="space-y-2">
       <span className="block text-5xl">Connecting communities</span>
-      <span className="block font-serif text-6xl italic sm:text-7xl">with love</span>
+      <span className="block font-wordmark text-6xl sm:text-7xl">with love</span>
     </h1>
   );
 }
