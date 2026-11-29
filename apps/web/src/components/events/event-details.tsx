@@ -49,10 +49,13 @@ type CoordinatorContactProps = {
 export function CoordinatorContact({ coordinator }: CoordinatorContactProps) {
   return (
     <section aria-labelledby="coordinator-heading">
-      <h2 id="coordinator-heading" className="font-medium text-muted-foreground">
-        Questions? Contact the coordinator
+      <h2
+        id="coordinator-heading"
+        className="font-mono text-sm tracking-label text-muted-foreground uppercase"
+      >
+        Questions? Ask the coordinator
       </h2>
-      <ul className="mt-1">
+      <ul className="mt-2">
         <li className="flex min-h-11 items-center gap-2">
           <UserRound aria-hidden="true" className="size-5 shrink-0" />
           {coordinator.name}

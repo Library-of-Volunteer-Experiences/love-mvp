@@ -3,6 +3,7 @@ import { NonprofitSidebar, type NonprofitLink } from '@/components/feed/nonprofi
 import type { EventCardData } from '@/components/events/event-card';
 import { FeedGreeting } from '@/components/feed/feed-greeting';
 import { FeedList } from '@/components/feed/feed-list';
+import { FeedVideoBand } from '@/components/feed/feed-video-band';
 import { NextShiftCard } from '@/components/feed/next-shift-card';
 import { FeedRail } from '@/components/feed/feed-rail';
 import { AppNavbar } from '@/components/global/app-navbar';
@@ -56,6 +57,23 @@ const feedEvents: EventCardData[] = [
     ],
     lovedByMe: false,
   },
+  {
+    id: 'senior-lunch',
+    name: 'Community lunch for seniors',
+    summary:
+      'Serve a warm lunch, then sit down and talk with older neighbors. Most people stay for the stories.',
+    nonprofit: { slug: 'example-senior-center', name: 'Example Senior Center', logoUrl: null },
+    // A still from /hero.mp4 (fixtures only), so the photo version of the card shows too.
+    coverUrl: '/fixtures/senior-lunch-hands.jpg',
+    town: 'Testburg',
+    nextShift: { start: '2026-11-12T11:00:00-05:00', end: '2026-11-12T13:00:00-05:00' },
+    moreShiftCount: 0,
+    roles: [
+      { name: 'Server', spotsLeft: 5 },
+      { name: 'Table host', spotsLeft: 2 },
+    ],
+    lovedByMe: false,
+  },
 ];
 
 // Fake NonprofitLink data
@@ -96,6 +114,7 @@ export default function HomepagePage() {
           <div className="mx-auto w-full xl:mx-0">
             <FeedGreeting firstName={viewerFirstName} now={new Date()} />
             {nextShift && <NextShiftCard event={nextShift} className="mb-8 xl:hidden" />}
+            <FeedVideoBand className="mb-8" />
             <FeedList events={feedEvents} />
           </div>
         </main>

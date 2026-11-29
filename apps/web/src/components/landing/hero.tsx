@@ -17,7 +17,7 @@ function HeroVideo() {
       loop
       playsInline
       preload="metadata"
-      //poster="/hero-poster.jpg"
+      poster="/hero-poster.jpg"
       className="absolute inset-0 -z-20 size-full object-cover motion-reduce:hidden"
     >
       <source src="/hero.mp4" type="video/mp4" />

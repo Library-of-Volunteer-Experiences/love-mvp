@@ -227,7 +227,8 @@ const harvestFestival: EventFullData = {
 const seniorLunch: EventFullData = {
   id: 'senior-lunch',
   name: 'Community lunch for seniors',
-  coverUrl: null,
+  // A still from /hero.mp4 (fixtures only). Real covers come from the nonprofit's upload.
+  coverUrl: '/fixtures/senior-lunch-hands.jpg',
   videoUrl: '/hero.mp4',
   nonprofit: { slug: 'example-senior-center', name: 'Example Senior Center', logoUrl: null },
   town: 'Testburg',
@@ -342,6 +343,7 @@ export function loadNearbyEvents(excludeId: string, now: number): EventSuggestio
         id: event.id,
         name: event.name,
         nonprofitName: event.nonprofit.name,
+        coverUrl: event.coverUrl,
         town: event.town,
         start: first.start,
         end: first.end,

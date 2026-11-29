@@ -4,6 +4,7 @@
 // Decided (calm theme): date-first, like the mockup's recommendation cards. The big date and
 // the name are what you scan; the whole card is one link.
 
+import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { dateParts, formatShift, formatTimeRange } from '@/lib/format-shift';
@@ -12,6 +13,7 @@ export type EventSuggestion = {
   id: string;
   name: string;
   nonprofitName: string;
+  coverUrl: string | null; // shown on top when the nonprofit uploaded one
   town: string;
   start: string; // first upcoming shift, ISO 8601 with offset
   end: string;
@@ -21,7 +23,18 @@ export type EventSuggestion = {
 export function EventSuggestionCard({ event }: { event: EventSuggestion }) {
   const date = dateParts(event.start);
   return (
-    <article className="group relative flex h-full flex-col gap-3 rounded-lg bg-card p-6 transition-colors hover:bg-accent/60">
+    <article className="group relative flex h-full flex-col gap-3 overflow-hidden rounded-lg bg-card p-6 transition-colors hover:bg-accent/60">
+      {event.coverUrl && (
+        <div className="relative -mx-6 -mt-6 mb-2 aspect-3/2">
+          <Image
+            src={event.coverUrl}
+            alt=""
+            fill
+            sizes="(min-width: 1024px) 22rem, (min-width: 640px) 50vw, 100vw"
+            className="object-cover"
+          />
+        </div>
+      )}
       <p aria-hidden="true" className="flex flex-col border-b border-border pb-4">
         <span className="font-serif text-6xl leading-none">{date.day}</span>
         <span className="mt-1 font-mono text-sm tracking-label text-muted-foreground uppercase">

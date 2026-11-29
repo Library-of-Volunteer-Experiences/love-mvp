@@ -61,13 +61,14 @@ export default async function EventPage({ params }: PageProps<'/events/[event]'>
             {view.kind === 'volunteer' ? (
               <EventSidebar
                 event={view.event}
+                now={now}
                 address={view.event.address}
                 coordinator={view.event.coordinator}
                 viewer={view.viewer}
               />
             ) : (
               <>
-                <EventSidebar event={event} address={null} viewer={null} />
+                <EventSidebar event={event} now={now} address={null} viewer={null} />
                 <LimitedEventNotice />
               </>
             )}

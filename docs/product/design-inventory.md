@@ -100,6 +100,12 @@ These affect everything below.
     skills, "More about this role"); its shifts on the right as **time tiles** with a row of small
     squares for spots (filled = open). Tapping an open tile opens sign-up with that shift already
     picked. Your own shift shows as "Your shift"; full, started and ended shifts can't be tapped.
+  - **Event sidebar:** one panel read like a ticket. It opens with "When" on the soft accent
+    tint: the day set large in the accent color, the weekday and month, the time, and "N spots
+    open across N times". Then "Where" (address, a small dot-grid tile with one marker, "Open in
+    Google Maps"), a full-width "Choose a time" button (only while the event is open), "Hosted by"
+    with Follow, and the coordinator. Member tools (Edit event, See sign-ups) sit last in a quieter
+    "For <nonprofit> members" section.
   - **Suggestion card** ("More ways to help nearby", bottom of the event page): date-first, like
     the mockup's recommendation cards.
   - **Next shift** card and the **signed-out notice** use the soft accent panel (`bg-brand-soft`).
