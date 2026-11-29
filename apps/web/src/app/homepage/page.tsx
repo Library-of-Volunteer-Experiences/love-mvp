@@ -1,57 +1,59 @@
 import type { Metadata } from 'next';
 import { NonprofitSidebar, type NonprofitLink } from '@/components/feed/nonprofit-sidebar';
 import type { EventCardData } from '@/components/events/event-card';
+import { FeedGreeting } from '@/components/feed/feed-greeting';
 import { FeedList } from '@/components/feed/feed-list';
+import { NextShiftCard } from '@/components/feed/next-shift-card';
 import { FeedRail } from '@/components/feed/feed-rail';
 import { AppNavbar } from '@/components/global/app-navbar';
 import { HOME_GRID_COLUMNS } from '@/components/global/home-grid';
 
-// Fake EventCardData: varied so every card state shows (low spots, full, many roles/tags)
+// Fake EventCardData: varied so every card state shows (few spots left, a full role, more roles
+// than fit, one event vs. several shifts)
 const feedEvents: EventCardData[] = [
   {
     id: 'pantry-restocking',
     name: 'Pantry restocking',
-    nonprofit: { slug: 'example-food-pantry', name: 'Example Food Pantry' },
+    summary:
+      'Unload the delivery truck and stock the shelves so families can shop with dignity. No experience needed.',
+    nonprofit: { slug: 'example-food-pantry', name: 'Example Food Pantry', logoUrl: null },
+    coverUrl: null,
     town: 'Exampleville',
     nextShift: { start: '2026-11-08T09:00:00-05:00', end: '2026-11-08T11:00:00-05:00' },
     moreShiftCount: 3,
     roles: [
-      { name: 'Shelf stocker', skillTags: ['Lifting'] },
-      { name: 'Driver', skillTags: ['Driving'] },
-      { name: 'Greeter', skillTags: ['People skills'] },
+      { name: 'Shelf stocker', spotsLeft: 4 },
+      { name: 'Delivery driver', spotsLeft: 0 },
+      { name: 'Greeter', spotsLeft: 4 },
+      { name: 'Date checker', spotsLeft: 2 },
     ],
-    causeTags: ['Hunger', 'Seniors'],
-    spotsLeft: 3,
-    loveCount: 12,
     lovedByMe: true,
   },
   {
     id: 'book-drive',
     name: 'Book drive',
-    nonprofit: { slug: 'sample-literacy-project', name: 'Sample Literacy Project' },
+    summary: 'Sort and box donated books for school libraries. A sitting job at a table.',
+    nonprofit: { slug: 'sample-literacy-project', name: 'Sample Literacy Project', logoUrl: null },
+    coverUrl: null,
     town: 'Testburg',
     nextShift: { start: '2026-11-09T13:00:00-05:00', end: '2026-11-09T15:30:00-05:00' },
     moreShiftCount: 0,
-    roles: [{ name: 'Book sorter', skillTags: ['Organizing'] }],
-    causeTags: ['Education'],
-    spotsLeft: 14,
-    loveCount: 4,
+    roles: [{ name: 'Book sorter', spotsLeft: 14 }],
     lovedByMe: false,
   },
   {
     id: 'animal-shelter-cleanup',
     name: 'Animal shelter cleanup',
-    nonprofit: { slug: 'test-animal-rescue', name: 'Test Animal Rescue' },
+    summary: 'A deep clean of the kennels and play yard before adoption day, plus a few dog walks.',
+    nonprofit: { slug: 'test-animal-rescue', name: 'Test Animal Rescue', logoUrl: null },
+    coverUrl: null,
     town: 'Sampletown',
     nextShift: { start: '2026-11-10T10:00:00-05:00', end: '2026-11-10T12:00:00-05:00' },
     moreShiftCount: 1,
     roles: [
-      { name: 'Kennel cleaner', skillTags: [] },
-      { name: 'Dog walker', skillTags: ['Animal care'] },
+      { name: 'Kennel cleaner', spotsLeft: 0 },
+      { name: 'Dog walker', spotsLeft: 1 },
     ],
-    causeTags: ['Animals'],
-    spotsLeft: 0,
-    loveCount: 27,
     lovedByMe: false,
   },
 ];
@@ -63,6 +65,14 @@ const volunteeringWith: NonprofitLink[] = [
   { slug: 'sample-literacy-project', name: 'Sample Literacy Project' },
   { slug: 'test-animal-rescue', name: 'Test Animal Rescue' },
 ];
+
+// Fake viewer name until a "current user" Convex query exists
+const viewerFirstName = 'Alex';
+
+// Soonest shift first (fake data: the feed's events stand in for the viewer's sign-ups)
+const nextShift = [...feedEvents].sort((a, b) =>
+  a.nextShift.start.localeCompare(b.nextShift.start)
+)[0];
 
 export const metadata: Metadata = { title: 'Home' };
 
@@ -84,7 +94,8 @@ export default function HomepagePage() {
         {/* Middle: the feed */}
         <main id="main-content" className="px-4 py-8 sm:px-6 lg:px-10">
           <div className="mx-auto w-full xl:mx-0">
-            <h1 className="mb-6 font-serif text-3xl">Your feed</h1>
+            <FeedGreeting firstName={viewerFirstName} now={new Date()} />
+            {nextShift && <NextShiftCard event={nextShift} className="mb-8 xl:hidden" />}
             <FeedList events={feedEvents} />
           </div>
         </main>

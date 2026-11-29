@@ -1,101 +1,184 @@
-// RoleCard: one role on the event page (name, summary, time needed, shifts, skills, actions)
+// RoleCard: one role on the event page, laid out as a "role sheet"
 // Used on: /events/[event]
 // Spec: docs/product/design-inventory.md, "Role block"
-// Decided: shifts are listed right on the block (time + spots left), so people can see
-// when to come without opening a popup. "Learn more" still has the full description.
+// Decided (calm theme): the role on the left (name, what you'll do, time needed, skills), its
+// shifts on the right as time tiles. Each tile shows its spots as a row of small squares (filled =
+// open) plus the same thing in words. Tapping an open tile starts signing up for that exact
+// shift. On the logged-out page the tiles are shown but can't be tapped.
 
-import { Clock } from 'lucide-react';
-import type { RoleData } from '@/components/events/event-types';
-import {
-  EventStatusBadge,
-  shiftBadgeStatus,
-  type EventBadgeStatus,
-} from '@/components/events/event-status-badge';
+import { Check, Clock } from 'lucide-react';
+import type { RoleData, ShiftData } from '@/components/events/event-types';
 import { TagChip } from '@/components/global/tag-chip';
 import { Button } from '@/components/ui/button';
-import { roleHasEnded, roleOpenSpots } from '@/lib/event-status';
-import { formatShift } from '@/lib/format-shift';
+import { hasShiftStarted, isShiftOpen, shiftSpotsLeft } from '@/lib/event-status';
+import { dateParts, formatTimeRange } from '@/lib/format-shift';
 import { skillLabel } from '@/lib/tags';
+import { cn } from '@/lib/utils';
 
 type RoleCardProps = {
   role: RoleData;
+  index: number; // 1-based, for the "Role 01" label
   now: number;
-  signedUpHere?: boolean;
+  signedUpShiftId?: string | null; // the viewer's shift, if it's one of this role's
   onLearnMore?: () => void; // omitted on the logged-out page
-  onSignUp?: () => void; // omitted when signing up for this role isn't possible
+  onPickShift?: (shiftId: string) => void; // omitted when signing up isn't possible
 };
-
-export function roleBadgeStatus(
-  role: RoleData,
-  now: number,
-  signedUpHere: boolean
-): EventBadgeStatus {
-  if (signedUpHere) return { kind: 'signed-up' };
-  if (roleHasEnded(role, now)) return { kind: 'ended' };
-  const spots = roleOpenSpots(role, now);
-  return spots === 0 ? { kind: 'full' } : { kind: 'spots', count: spots };
-}
 
 export function RoleCard({
   role,
+  index,
   now,
-  signedUpHere = false,
+  signedUpShiftId = null,
   onLearnMore,
-  onSignUp,
+  onPickShift,
 }: RoleCardProps) {
   return (
-    <article className="rounded-xl border border-border bg-card p-5 sm:p-6">
-      <div className="flex flex-wrap items-start justify-between gap-3">
-        <div className="min-w-0 space-y-1">
-          <h3 className="font-serif text-xl font-normal">{role.name}</h3>
-          <p>{role.summary}</p>
-        </div>
-        <EventStatusBadge status={roleBadgeStatus(role, now, signedUpHere)} />
+    <article
+      aria-labelledby={`role-${role.id}`}
+      className="grid overflow-hidden rounded-lg bg-card md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]"
+    >
+      <div className="flex flex-col gap-3 border-b border-border p-5 sm:p-6 md:border-r md:border-b-0">
+        <p className="font-mono text-sm tracking-label text-muted-foreground uppercase">
+          Role {String(index).padStart(2, '0')}
+        </p>
+        <h3 id={`role-${role.id}`} className="font-serif text-3xl leading-tight">
+          {role.name}
+        </h3>
+        <p>{role.summary}</p>
+        {role.timeNeeded && (
+          <p className="flex items-center gap-2 text-muted-foreground">
+            <Clock aria-hidden="true" className="size-5 shrink-0" />
+            {role.timeNeeded}
+          </p>
+        )}
+        {role.skillTags.length > 0 && (
+          <ul className="flex flex-wrap gap-2" aria-label={`Helpful skills for ${role.name}`}>
+            {role.skillTags.map((skill) => (
+              <li key={skill}>
+                <TagChip label={skillLabel(skill)} className="bg-background" />
+              </li>
+            ))}
+          </ul>
+        )}
+        {onLearnMore && (
+          <Button variant="link" className="mt-auto h-11 w-fit px-0" onClick={onLearnMore}>
+            More about this role<span className="sr-only">: {role.name}</span>
+          </Button>
+        )}
       </div>
 
-      {role.timeNeeded && (
-        <p className="mt-3 flex items-center gap-2 text-muted-foreground">
-          <Clock aria-hidden="true" className="size-5 shrink-0" />
-          {role.timeNeeded}
+      <div className="flex flex-col gap-3 p-5 sm:p-6">
+        <p className="font-mono text-sm tracking-label text-muted-foreground uppercase">
+          {onPickShift ? 'Pick a time' : 'Times'}
         </p>
-      )}
-
-      <ul
-        className="mt-4 divide-y divide-border border-y border-border"
-        aria-label={`Shifts for ${role.name}`}
-      >
-        {role.shifts.map((shift) => (
-          <li key={shift.id} className="flex flex-wrap items-center justify-between gap-2 py-3">
-            <time dateTime={shift.start}>{formatShift(shift.start, shift.end)}</time>
-            <EventStatusBadge status={shiftBadgeStatus(shift, now)} />
-          </li>
-        ))}
-      </ul>
-
-      {role.skillTags.length > 0 && (
-        <ul className="mt-4 flex flex-wrap gap-2" aria-label={`Skills for ${role.name}`}>
-          {role.skillTags.map((skill) => (
-            <li key={skill}>
-              <TagChip label={skillLabel(skill)} />
+        <ul className="grid gap-2" aria-label={`Times for ${role.name}`}>
+          {role.shifts.map((shift) => (
+            <li key={shift.id}>
+              <ShiftTile
+                shift={shift}
+                roleName={role.name}
+                now={now}
+                mine={shift.id === signedUpShiftId}
+                onPick={
+                  onPickShift && isShiftOpen(shift, now) ? () => onPickShift(shift.id) : undefined
+                }
+              />
             </li>
           ))}
         </ul>
-      )}
-
-      {(onSignUp || onLearnMore) && (
-        <div className="mt-5 flex flex-wrap gap-3">
-          {onSignUp && (
-            <Button onClick={onSignUp}>
-              Sign up<span className="sr-only"> as {role.name}</span>
-            </Button>
-          )}
-          {onLearnMore && (
-            <Button variant="outline" onClick={onLearnMore}>
-              Learn more<span className="sr-only"> about {role.name}</span>
-            </Button>
-          )}
-        </div>
-      )}
+      </div>
     </article>
+  );
+}
+
+function shiftState(shift: ShiftData, now: number) {
+  if (new Date(shift.end).getTime() <= now) return 'Ended';
+  if (hasShiftStarted(shift, now)) return 'Started';
+  const left = shiftSpotsLeft(shift);
+  if (left === 0) return 'Full';
+  return `${left} of ${shift.spotsTotal} ${shift.spotsTotal === 1 ? 'spot' : 'spots'} open`;
+}
+
+function ShiftTile({
+  shift,
+  roleName,
+  now,
+  mine,
+  onPick,
+}: {
+  shift: ShiftData;
+  roleName: string;
+  now: number;
+  mine: boolean;
+  onPick?: () => void;
+}) {
+  const date = dateParts(shift.start);
+  const time = formatTimeRange(shift.start, shift.end);
+  const state = mine ? 'Your shift' : shiftState(shift, now);
+  const unavailable = !mine && !isShiftOpen(shift, now);
+
+  const body = (
+    <>
+      <span className="flex min-w-0 flex-col items-start">
+        <span className="font-mono text-sm tracking-label text-muted-foreground uppercase">
+          {date.weekday.slice(0, 3)}, {date.month} {date.day}
+        </span>
+        <span className="font-serif text-2xl leading-tight">{time}</span>
+      </span>
+      <span className="flex flex-col items-end gap-1.5 text-right">
+        <SpotPips shift={shift} />
+        <span className={cn('inline-flex items-center gap-1.5', mine && 'font-medium text-brand')}>
+          {mine && <Check aria-hidden="true" className="size-4" />}
+          {state}
+        </span>
+      </span>
+    </>
+  );
+
+  const base =
+    'flex w-full items-center justify-between gap-4 rounded-lg border px-4 py-3 text-left';
+
+  if (onPick) {
+    return (
+      <button
+        type="button"
+        onClick={onPick}
+        className={cn(
+          base,
+          'min-h-11 border-control bg-background transition-colors hover:border-brand hover:bg-brand-soft focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:outline-none'
+        )}
+      >
+        <span className="sr-only">Sign up as {roleName}: </span>
+        {body}
+      </button>
+    );
+  }
+
+  return (
+    <div
+      className={cn(
+        base,
+        mine ? 'border-brand bg-brand-soft' : 'border-transparent bg-secondary',
+        unavailable && 'text-muted-foreground'
+      )}
+    >
+      {body}
+    </div>
+  );
+}
+
+// A row of small squares, one per spot: filled = open, outlined = taken. Decoration only:
+// the words next to it say the same thing. Skipped for big shifts, where it would be noise.
+const MAX_PIPS = 12;
+
+function SpotPips({ shift }: { shift: ShiftData }) {
+  if (shift.spotsTotal > MAX_PIPS) return null;
+  const open = shiftSpotsLeft(shift);
+  return (
+    <span aria-hidden="true" className="flex gap-1">
+      {Array.from({ length: shift.spotsTotal }, (_, i) => (
+        <span key={i} className={cn('size-2.5', i < open ? 'bg-brand' : 'border border-control')} />
+      ))}
+    </span>
   );
 }

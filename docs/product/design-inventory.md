@@ -88,6 +88,22 @@ These affect everything below.
   photo only when the nonprofit provides one; cards without a photo lead with the date. Cards have
   no border and no shadow. Outline buttons use a soft `--control` outline (form fields keep the
   stronger `--input`).
+- **Cards (calm theme):** every card is a soft panel (`bg-card`, `rounded-lg`, no border or
+  shadow); tags and badges are pills.
+  - **Feed event card:** two parts. On the left, a "memento" column: the nonprofit's cover photo
+    peeking through if there is one, otherwise a large date set like an illuminated initial (day
+    in Hedvig, in the accent color, on the soft accent tint). On the right: the nonprofit (avatar
+    - name) and the bookmark, the event name, a one- or two-line **summary** (what you'll do and
+      who it helps), the roles in a small hairline grid with spots per role ("Only 2 left", "Full"),
+      and a time line with "See the event →". The whole card is one link.
+  - **Role sheet** (event page): the role on the left (number, name, what you'll do, time needed,
+    skills, "More about this role"); its shifts on the right as **time tiles** with a row of small
+    squares for spots (filled = open). Tapping an open tile opens sign-up with that shift already
+    picked. Your own shift shows as "Your shift"; full, started and ended shifts can't be tapped.
+  - **Suggestion card** ("More ways to help nearby", bottom of the event page): date-first, like
+    the mockup's recommendation cards.
+  - **Next shift** card and the **signed-out notice** use the soft accent panel (`bg-brand-soft`).
+    Dashboard event items are plain panels.
 - **Save, not love (2026-11-29):** the heart "love" button is replaced by a **bookmark icon** button (`components/events/save-button.tsx`). Saving is private: no public count. Saved
   state is a filled bookmark in the brand teal. The data fields are still named `loveCount` / `lovedByMe` until the
   Convex schema is renamed.

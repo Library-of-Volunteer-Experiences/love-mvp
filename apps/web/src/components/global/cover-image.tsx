@@ -22,7 +22,7 @@ export function CoverImage({ src, firstCause, className }: CoverImageProps) {
   return (
     <div
       className={cn(
-        'relative aspect-video w-full overflow-hidden rounded-xl bg-accent sm:aspect-21/9',
+        'relative aspect-video w-full overflow-hidden rounded-lg bg-secondary sm:aspect-21/9',
         className
       )}
     >
@@ -35,7 +35,7 @@ export function CoverImage({ src, firstCause, className }: CoverImageProps) {
           className="object-cover"
         />
       ) : (
-        <div className="flex h-full items-center justify-center text-primary/70">
+        <div className="flex h-full items-center justify-center text-muted-foreground">
           <Icon aria-hidden="true" className="size-16 sm:size-20" strokeWidth={1.5} />
         </div>
       )}

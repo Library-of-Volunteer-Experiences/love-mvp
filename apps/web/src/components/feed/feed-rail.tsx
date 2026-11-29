@@ -1,21 +1,31 @@
+// FeedRail: "Coming up", a short list of the viewer's upcoming shifts beside the feed
+// Used on: /homepage (logged in)
+
+import Link from 'next/link';
 import type { EventCardData } from '@/components/events/event-card';
 import { formatShift } from '@/lib/format-shift';
 
 export function FeedRail({ events }: { events: EventCardData[] }) {
   return (
-    <section>
-      <h2 className="mb-3 font-serif text-3xl xl:mb-6 xl:flex xl:h-9 xl:items-end">
-        Your next shift
+    <section aria-labelledby="coming-up-heading">
+      <h2
+        id="coming-up-heading"
+        className="mb-4 font-serif text-4xl leading-none sm:text-5xl xl:mb-8 xl:flex xl:h-12 xl:items-end"
+      >
+        Coming up
       </h2>
-      <ul className="divide-y divide-border rounded-xl border border-border bg-card">
+      <ul className="divide-y divide-border rounded-lg bg-card">
         {events.map((event) => (
-          <li key={event.id} className="p-4">
-            <p className="font-medium">{event.name}</p>
-            <p className="text-muted-foreground">
-              <time dateTime={event.nextShift.start}>
+          <li key={event.id}>
+            <Link
+              href={`/events/${event.id}`}
+              className="flex min-h-11 flex-col gap-0.5 px-5 py-4 hover:bg-accent"
+            >
+              <span className="font-serif text-xl">{event.name}</span>
+              <time dateTime={event.nextShift.start} className="text-muted-foreground">
                 {formatShift(event.nextShift.start, event.nextShift.end)}
               </time>
-            </p>
+            </Link>
           </li>
         ))}
       </ul>
