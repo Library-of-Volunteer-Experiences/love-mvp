@@ -29,7 +29,7 @@ export function AppNavbar({ signedIn = true }: { signedIn?: boolean }) {
         <>
           {/* Column 2: lines up with the feed */}
           <div className="hidden md:block lg:col-start-2 lg:row-start-1 lg:px-10">
-            <div className="mx-auto w-full max-w-2xl xl:mx-0">
+            <div className="mx-auto w-full max-w-3xl">
               <DesktopNav />
             </div>
           </div>
