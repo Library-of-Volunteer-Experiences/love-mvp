@@ -7,7 +7,7 @@ import { greetingFor } from '@/lib/format-shift';
 export function FeedGreeting({ firstName, now }: { firstName: string; now: Date }) {
   return (
     <header className="border-b border-border pb-6">
-      <h1 className="font-serif text-4xl leading-tight sm:text-5xl">
+      <h1 className="font-serif text-3xl leading-tight sm:text-4xl">
         {greetingFor(now)}, {firstName}
       </h1>
       <p className="mt-2 text-lg text-muted-foreground">

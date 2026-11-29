@@ -112,7 +112,7 @@ export default function HomepagePage() {
         {/* Middle: the feed */}
         <main id="main-content" className="px-4 py-8 sm:px-6 lg:px-10">
           {/* One even gap between every block at the top of the feed. */}
-          <div className="mx-auto flex w-full flex-col gap-8 xl:mx-0">
+          <div className="mx-auto flex w-full max-w-3xl flex-col gap-8 xl:mx-0">
             <FeedGreeting firstName={viewerFirstName} now={new Date()} />
             {nextShift && <NextShiftCard event={nextShift} className="xl:hidden" />}
             <FeedVideoBand />
