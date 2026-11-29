@@ -66,7 +66,7 @@ function HomeScreen() {
     <div className="space-y-4 overflow-hidden px-4 pt-4">
       <div>
         <p className="text-xs text-muted-foreground">Good morning</p>
-        <p className="font-serif text-lg tracking-tight italic">Find a way to help</p>
+        <p className="font-serif text-lg">Find a way to help</p>
       </div>
 
       <div className="flex items-center gap-2 rounded-full border border-border bg-card px-3 py-2 text-xs text-muted-foreground">
@@ -74,7 +74,7 @@ function HomeScreen() {
         <span>Search opportunities</span>
       </div>
 
-      <div className="rounded-2xl border border-border bg-card p-3 shadow-sm">
+      <div className="rounded-lg bg-card p-3">
         <div className="flex items-start justify-between gap-2">
           <div>
             <p className="text-[10px] font-medium text-muted-foreground">Featured opportunity</p>
@@ -116,7 +116,7 @@ function DetailScreen() {
   return (
     <div className="space-y-3 px-4 pt-2">
       <ChevronLeft className="size-5 text-muted-foreground" />
-      <div className="flex h-24 items-center justify-center rounded-2xl bg-primary/10">
+      <div className="flex h-24 items-center justify-center rounded-lg bg-primary/10">
         <HeartHandshake className="size-10 text-primary" />
       </div>
       <div>
@@ -209,7 +209,7 @@ export function MobilePreview() {
 
   return (
     <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
-      <h2 className="text-center text-3xl font-medium tracking-tight md:text-4xl">
+      <h2 className="text-center font-serif text-3xl font-normal md:text-4xl">
         Signing up takes four taps
       </h2>
 
@@ -227,10 +227,10 @@ export function MobilePreview() {
               )}
             >
               <div className="lg:col-start-1 lg:text-right">
-                <p className="text-sm font-medium tracking-[0.2em] text-primary uppercase">
+                <p className="text-sm font-medium tracking-label text-primary uppercase">
                   Step {i + 1}
                 </p>
-                <h3 className="mt-2 text-2xl font-medium">{title}</h3>
+                <h3 className="mt-2 font-serif text-2xl font-normal">{title}</h3>
               </div>
               <p className="mt-3 text-lg text-muted-foreground lg:col-start-3 lg:mt-0">
                 {description}

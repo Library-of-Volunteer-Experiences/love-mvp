@@ -50,7 +50,7 @@ export function DashboardEventList({ events, now, onDelete }: DashboardEventList
             className={`space-y-4 rounded-xl border border-border p-5 ${past ? 'bg-muted' : 'bg-card'}`}
           >
             <div className="flex flex-wrap items-center gap-3">
-              <h3 className="min-w-0 text-xl font-semibold wrap-anywhere">{event.name}</h3>
+              <h3 className="min-w-0 font-serif text-xl font-normal wrap-anywhere">{event.name}</h3>
               <Badge variant="secondary">{past ? 'Past event' : 'Upcoming'}</Badge>
             </div>
             <p className="flex items-start gap-2 text-muted-foreground">

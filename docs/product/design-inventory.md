@@ -36,10 +36,10 @@ These affect everything below.
 
 | #   | Decision                   | Notes                                                                                            |
 | --- | -------------------------- | ------------------------------------------------------------------------------------------------ |
-| G1  | **Colors / brand**         | The repo already has a rose/red primary and neutral greys in `globals.css`. Keep it or redo it?  |
-| G2  | **Fonts**                  | Currently Anek Latin (sans) + Source Serif 4 (serif). Keep?                                      |
+| G1  | **Colors / brand**         | Decided: the calm theme (see "Theme" below).                                                     |
+| G2  | **Fonts**                  | Decided: Hedvig Letters Serif + Geist + Geist Mono (see "Theme" below).                          |
 | G3  | **Base text size**         | Current standard: 18px minimum, for older users. Keep?                                           |
-| G4  | **Logo**                   | Is there a LOVE logo, or just the word "LOVE"? A heart?                                          |
+| G4  | **Logo**                   | Decided: the word "love" in Hedvig Letters Serif.                                                |
 | G5  | **Dark mode**              | Tokens exist. Support it in the MVP or light only?                                               |
 | G6  | **Icons**                  | Lucide icons are installed. Use those everywhere?                                                |
 | G7  | **Overall feel**           | Social-app feel (like Instagram/Facebook cards) vs. clean "civic" feel.                          |
@@ -49,15 +49,16 @@ These affect everything below.
 
 **Decided (2026-11-10):**
 
-- **G1–G3, G6:** keep the rose primary, Anek Latin + Instrument Serif (what `globals.css` loads),
-  18px base text, and Lucide icons everywhere.
-- **G4:** the italic serif "love" wordmark is the logo for now.
-- **G5:** light mode only for the MVP. A green `--success` / `--success-soft` token pair was added
-  for "You're signed up."
+- **G1–G3, G6:** 18px base text and Lucide icons everywhere. (Colors and fonts were later
+  replaced by the calm theme below.)
+- **G4:** the word "love" in Hedvig Letters Serif (upright) is the logo for now.
+- **G5:** light mode only for the MVP. A green `--success` / `--success-soft` token pair still exists
+  but is no longer used for "You're signed up" (see below).
 - **G8:** on phones the signed-in navbar shows a labeled **Menu** button that opens a side sheet of
   large links (`components/global/mobile-menu.tsx`).
-- **G9:** no cover → a soft rose block with the event's first cause icon
-  (`components/global/cover-image.tsx`).
+- **G9:** no cover → a soft block with the event's first cause icon
+  (`components/global/cover-image.tsx`). With the calm theme, cards without a cover lead with the
+  date instead; the block may go away.
 - **G10:** no logo → a circle with the nonprofit's initials
   (`components/global/nonprofit-avatar.tsx`).
 - **Footer:** "Built for Fannin County" line, main page links, and a help email
@@ -71,10 +72,25 @@ These affect everything below.
   phones that card comes right after the hero. "Open in Google Maps" link instead of a map image.
   Shifts are listed on each role block, and "Learn more" opens the full role description. Role and
   sign-up popups are centered dialogs; the shift picker uses large radio cards (full shifts greyed
-  and unpickable); after signing up the popup closes and focus moves to the green "You're signed
+  and unpickable); after signing up the popup closes and focus moves to the "You're signed
   up" box at the top of the Roles section. Events don't have their own video upload yet (fixtures
   borrow `/hero.mp4`).
-- **Type weight:** Anek Latin is used at regular (400) and medium (500) only; no semibold or bold.
+- **Type weight:** regular (400) and medium (500) only; no semibold or bold.
+- **Theme (2026-11-29, replaces G1–G2 and G4 above):** the "calm + immersive" look from the Round 5
+  mockup on the LOVE Blue Directions canvas, made a little earthier. Warm off-white page
+  (`#FAF9F6`), warm ink text (`#2A2420`), river-teal pill buttons (`#22625C`; never black),
+  off-white panel cards (`#F3F0EA`) with no visible border, thin hairline rules, mostly square
+  corners on photos and cards, and flat (almost no shadows). The same teal (`--brand`) marks small
+  states like "Saved". The accent is one switch in `globals.css`: `--brand`, `--brand-hover`
+  and `--brand-soft` point at a named palette (teal, pine, slate, clay or blue), and everything
+  reads `--brand`. `<html data-accent="pine">` previews another palette without editing the file. Hedvig Letters Serif for headings and the "love"
+  logo (upright: it has no italic), Geist for body text, Geist Mono for small labels. Events show a
+  photo only when the nonprofit provides one; cards without a photo lead with the date. Cards have
+  no border and no shadow. Outline buttons use a soft `--control` outline (form fields keep the
+  stronger `--input`).
+- **Save, not love (2026-11-29):** the heart "love" button is replaced by a **bookmark icon** button (`components/events/save-button.tsx`). Saving is private: no public count. Saved
+  state is a filled bookmark in the brand teal. The data fields are still named `loveCount` / `lovedByMe` until the
+  Convex schema is renamed.
 - **Navbar profile button:** labeled "Account", not icon-only.
 - **Follow button:** "Follow" / "Following ✓", with no hover swap to "Unfollow".
 
@@ -288,7 +304,7 @@ Draft versions already exist: `login-05`, `signup-05`.
   - location
   - cause tags
   - spots left
-  - **❤️ love button with count**
+  - **Save button** (bookmark)
 - **Decisions needed:**
   - **Cover photo** size and shape.
   - Is the nonprofit logo shown next to its name?
@@ -300,8 +316,8 @@ Draft versions already exist: `login-05`, `signup-05`.
 ### Event preview card (logged out)
 
 - **Used on:** the landing page.
-- **Contains:** the same as above, but **city only** (no address), and the love count is shown
-  but tapping it prompts sign-up.
+- **Contains:** the same as above, but **city only** (no address), and tapping Save prompts
+  sign-up.
 - **Decisions needed:**
   - Should it look identical to the logged-in card, or simpler?
   - City only, or city + ZIP?
@@ -311,18 +327,17 @@ Draft versions already exist: `login-05`, `signup-05`.
 - **Used on:** nonprofit page (past events), My sign-ups (past).
 - **Decisions needed:** how "greyed out" looks, and whether an "Ended" badge is shown.
 
-### Love button ❤️
+### Save button
 
 - **Used on:** event cards, the event page.
-- **Decisions needed:**
-  - Icon style when loved vs. not.
-  - An animation on tap? (Keep it subtle; respect reduced-motion settings.)
-  - Where the count sits.
+- **Decided:** a bookmark icon (no text, no outline). It is still a real button: 44px target,
+  `aria-label` "Save <event>", and `aria-pressed`. Saved = filled icon in the brand teal. No
+  public count. Signed-out visitors don't see it on the event page.
 
 ### Event page header
 
 - **Used on:** `/events/[event]`.
-- **Contains:** cover photo, name, nonprofit (link + Follow), date, address, love button.
+- **Contains:** cover photo, name, nonprofit (link + Follow), date, address, Save button.
 - **Decisions needed:**
   - Is the cover a full-width banner or a contained image?
   - Should there be a map? (Static map images may cost money, so maybe just an "Open in Google
@@ -366,7 +381,9 @@ Draft versions already exist: `login-05`, `signup-05`.
 
 - **Used on:** the event page.
 - **Contains:** role, shift, **Cancel my sign-up**.
-- **Decisions needed:** color and placement (top of the page? next to the roles?)
+- **Decided:** at the top of the Roles section, as a soft accent panel (`bg-brand-soft`) with a
+  check icon in the accent color and an ink heading. The earlier bright green box felt alarming
+  next to the calm theme. The "You're signed up" badge uses the same soft accent.
 
 ### Status badges
 
@@ -557,7 +574,7 @@ Draft versions already exist: `login-05`, `signup-05`.
 
 - **"Skip this step →"** on onboarding: light grey, at the bottom, with an arrow.
 - **Event cards:** the nonprofit name is at the top and links to the nonprofit page. Each card has
-  a love button with a public count.
+  a Save button (private, no count).
 - **Events** can have a cover photo; **nonprofits** can have a logo.
 - **Past events:** sign-up buttons are greyed out.
-- **Logged-out cards** don't show the exact address, but do show the love count.
+- **Logged-out cards** don't show the exact address.

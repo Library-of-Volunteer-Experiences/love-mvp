@@ -23,10 +23,10 @@ export default function LogInPage() {
               <ShieldCheck className="size-7" aria-hidden="true" />
             </div>
             <div>
-              <p className="text-sm font-medium tracking-[0.18em] text-primary uppercase">
+              <p className="text-sm font-medium tracking-label text-primary uppercase">
                 {APP_NAME}
               </p>
-              <CardTitle className="mt-2 text-3xl">Welcome back</CardTitle>
+              <CardTitle className="mt-2 font-serif text-3xl">Welcome back</CardTitle>
               <CardDescription>
                 Sign in to manage your volunteer matches and opportunities.
               </CardDescription>

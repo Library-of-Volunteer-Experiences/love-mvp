@@ -102,7 +102,7 @@ export function EventSignupSection({
         id="roles-heading"
         ref={headingRef}
         tabIndex={-1}
-        className="scroll-mt-6 text-2xl font-medium outline-none"
+        className="scroll-mt-6 font-serif text-2xl font-normal outline-none"
       >
         Roles
       </h2>

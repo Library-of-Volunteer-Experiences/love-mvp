@@ -47,7 +47,7 @@ export function RoleCard({
     <article className="rounded-xl border border-border bg-card p-5 sm:p-6">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="min-w-0 space-y-1">
-          <h3 className="text-xl font-medium">{role.name}</h3>
+          <h3 className="font-serif text-xl font-normal">{role.name}</h3>
           <p>{role.summary}</p>
         </div>
         <EventStatusBadge status={roleBadgeStatus(role, now, signedUpHere)} />

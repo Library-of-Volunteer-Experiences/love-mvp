@@ -207,9 +207,10 @@ cancel.
 
 ---
 
-### Step 7: Loves + follows
+### Step 7: Saves + follows
 
-**Goal:** a love button with a live public count, a follow button, and the `/following` page.
+**Goal:** a private save (bookmark) button, a follow button, and the `/following` page. (This
+replaced the public ❤️ love count; the schema still uses "love" names until it's renamed.)
 
 **Convex concepts:** toggle mutations, a stored `loveCount`, live updates across browser windows.
 

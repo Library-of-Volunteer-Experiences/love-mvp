@@ -17,7 +17,7 @@ export function EventDetails({ description, causeTags }: EventDetailsProps) {
   return (
     <section aria-labelledby="about-heading" className="space-y-6">
       <div>
-        <h2 id="about-heading" className="text-2xl font-medium">
+        <h2 id="about-heading" className="font-serif text-2xl font-normal">
           About this event
         </h2>
         <p className="mt-3 max-w-prose text-lg leading-relaxed whitespace-pre-line">
