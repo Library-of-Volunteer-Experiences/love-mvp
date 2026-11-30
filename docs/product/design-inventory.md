@@ -111,6 +111,15 @@ These affect everything below.
     the mockup's recommendation cards.
   - **Next shift** card and the **signed-out notice** use the soft accent panel (`bg-brand-soft`).
     Dashboard event items are plain panels.
+- **Feed search and filters (#43):** a pill search bar at the top of the feed filters as you
+  type; a **Filters** button beside it (with a count of active filters) opens a panel from the
+  right. Typing stays in the bar rather than opening the panel, so search never takes over the
+  page. The panel: search at the top, Sort (For you, Soonest, Most saved, Newest), then folding
+  sections for Causes, Skills, Distance, Date, Time of day and Town as pill checkboxes and
+  radios (selected = accent pill with a check), and "Clear filters" / "See N events" at the
+  bottom. Changes apply right away, so the count is live. Escape or Close returns focus to the
+  search bar. Active filters show as removable chips under the bar, with "Clear all". "Most
+  loved" became "Most saved".
 - **Save, not love (2026-11-29):** the heart "love" button is replaced by a **bookmark icon** button (`components/events/save-button.tsx`). Saving is private: no public count. Saved
   state is a filled bookmark in the brand teal. The data fields are still named `loveCount` / `lovedByMe` until the
   Convex schema is renamed.

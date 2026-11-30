@@ -13,6 +13,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
+import type { Cause, Skill } from '@love/shared';
 import { SaveButton } from '@/components/events/save-button';
 import { NonprofitAvatar } from '@/components/global/nonprofit-avatar';
 import { dateParts, formatShift, formatTimeRange } from '@/lib/format-shift';
@@ -31,6 +32,12 @@ export type EventCardData = {
   moreShiftCount: number;
   roles: EventCardRole[]; // best match first
   lovedByMe: boolean; // "saved by me"; the field keeps its old name until the schema is renamed
+  // Not shown on the card; used by the feed's filters and sort (lib/feed-filters.ts).
+  causeTags: Cause[];
+  skillTags: Skill[]; // across all roles
+  distanceMiles: number; // from the viewer
+  saveCount: number;
+  postedAt: string; // ISO 8601, for "Newest"
 };
 
 const MAX_ROLES = 3;
