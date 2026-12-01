@@ -89,6 +89,7 @@ export default defineSchema({
     name: v.string(),
     description: v.string(),
     skills: v.array(v.string()),
+    timeNeeded: v.number(),
   }).index('by_event', ['eventId']),
 
   shifts: defineTable({
