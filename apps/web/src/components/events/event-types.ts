@@ -41,7 +41,6 @@ export type EventPublicData = {
   town: string;
   description: string;
   causeTags: Cause[];
-  loveCount: number;
   roles: RoleData[];
 };
 
@@ -52,7 +51,7 @@ export type EventFullData = EventPublicData & {
 };
 
 export type VolunteerViewer = {
-  lovedByMe: boolean;
+  savedByMe: boolean;
   followingNonprofit: boolean;
   isMember: boolean; // member of this event's nonprofit: sees Edit / See sign-ups
   hasPhone: boolean; // has a phone number saved on their profile

@@ -7,6 +7,7 @@ import {
   DISTANCE_OPTIONS,
   FREE_TIMES,
   SKILLS,
+  TIME_ZONE,
   type Cause,
   type DistanceOption,
   type FreeTime,
@@ -52,7 +53,6 @@ export const DEFAULT_FILTERS: FeedFilters = {
   towns: [],
 };
 
-const TIME_ZONE = 'America/New_York';
 const DAY_MS = 24 * 60 * 60 * 1000;
 
 const partsFormat = new Intl.DateTimeFormat('en-US', {

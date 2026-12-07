@@ -1,4 +1,4 @@
-const TIME_ZONE = 'America/New_York';
+import { TIME_ZONE } from '@love/shared';
 
 const hourFormat = new Intl.DateTimeFormat('en-US', {
   hour: 'numeric',

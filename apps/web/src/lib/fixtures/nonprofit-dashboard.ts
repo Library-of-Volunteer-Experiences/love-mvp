@@ -34,7 +34,7 @@ const ownerDashboard: Omit<NonprofitDashboardData, 'now'> = {
       end: '2026-10-10T12:00:00-04:00',
       spotsTaken: 8,
       spotsTotal: 10,
-      loveCount: 6,
+      saveCount: 6,
     },
     {
       id: 'example-packing-day',
@@ -43,7 +43,7 @@ const ownerDashboard: Omit<NonprofitDashboardData, 'now'> = {
       end: '2027-02-06T12:00:00-05:00',
       spotsTaken: 0,
       spotsTotal: 12,
-      loveCount: 0,
+      saveCount: 0,
     },
     {
       id: 'pantry-restocking',
@@ -52,7 +52,7 @@ const ownerDashboard: Omit<NonprofitDashboardData, 'now'> = {
       end: '2027-01-16T15:00:00-05:00',
       spotsTaken: 12,
       spotsTotal: 20,
-      loveCount: 12,
+      saveCount: 12,
     },
   ],
 };
@@ -77,7 +77,7 @@ const fixtures = new Map<string, DashboardFixture>([
             end: '2027-01-23T15:30:00-05:00',
             spotsTaken: 1,
             spotsTotal: 15,
-            loveCount: 4,
+            saveCount: 4,
           },
         ],
       },

@@ -86,7 +86,7 @@ buttons, few steps, plain language. See
 Each user's feed is ranked by a points formula:
 
 - **Points for:** matching causes, matching skills, fitting the user's usual free times, following
-  the nonprofit, having loved its events before, being nearby, happening soon, and popularity.
+  the nonprofit, having saved its events before, being nearby, happening soon, and popularity.
 - **Excluded first:** events that are past, full, too far away, or already signed up for.
 
 Details are in [mvp-requirements.md §4](mvp-requirements.md#4-feed-and-matching).
@@ -118,7 +118,7 @@ Features planned for after the MVP, roughly grouped. Order is not decided.
 
 - **Posts** from nonprofits (updates, photos, thank-yous), mixed into the feed. Members can see
   who liked them.
-- Loves feeding more strongly into the algorithm (e.g. showing more from nonprofits you love).
+- Saves feeding more strongly into the algorithm (e.g. showing more from nonprofits whose events you save).
 
 **Events**
 

@@ -1,10 +1,11 @@
 import { internalMutation } from './_generated/server';
 import { v } from 'convex/values';
 import type { Id, TableNames } from './_generated/dataModel';
+import { countyTime } from '@love/shared';
 
-function at(date: string, time: string): number {
-  return new Date(`${date}T${time}:00-05:00`).getTime();
-}
+// A county wall-clock time ("2026-10-24", "09:00") as a timestamp, with daylight saving time
+// handled (a fixed -05:00 offset put October events an hour late).
+const at = countyTime;
 
 function pick<T>(ids: T[], index: number, what: string): T {
   const id = ids[index];
@@ -168,7 +169,7 @@ type SeedEvent = {
   town: Town;
   causes: string[];
   coordinator?: { name: string; phone?: string; email?: string };
-  lovedBy: number[];
+  savedBy: number[];
   roles: SeedRole[];
 };
 
@@ -182,7 +183,7 @@ const EVENTS: SeedEvent[] = [
     street: '100 Example Street',
     town: 'Blue Ridge',
     causes: ['food_hunger'],
-    lovedBy: [0, 1, 2],
+    savedBy: [0, 1, 2],
     roles: [
       {
         name: 'Sorter',
@@ -212,7 +213,7 @@ const EVENTS: SeedEvent[] = [
     street: '200 Sample Road',
     town: 'McCaysville',
     causes: ['animals'],
-    lovedBy: [3],
+    savedBy: [3],
     roles: [
       {
         name: 'Dog walker',
@@ -240,7 +241,7 @@ const EVENTS: SeedEvent[] = [
     street: '300 Example Avenue',
     town: 'Morganton',
     causes: ['seniors'],
-    lovedBy: [],
+    savedBy: [],
     roles: [
       {
         name: 'Tech helper',
@@ -271,7 +272,7 @@ const EVENTS: SeedEvent[] = [
     town: 'Blue Ridge',
     causes: ['food_hunger', 'seniors'],
     coordinator: { name: 'Sam Sample', phone: '(706) 555-0150', email: 'pantry@example.org' },
-    lovedBy: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
+    savedBy: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
     roles: [
       {
         name: 'Cook',
@@ -324,7 +325,7 @@ const EVENTS: SeedEvent[] = [
     street: '200 Sample Road',
     town: 'McCaysville',
     causes: ['animals'],
-    lovedBy: [1, 4],
+    savedBy: [1, 4],
     roles: [
       {
         name: 'Kennel cleaner',
@@ -354,7 +355,7 @@ const EVENTS: SeedEvent[] = [
     street: '400 Sample Lane',
     town: 'Mineral Bluff',
     causes: ['outdoors'],
-    lovedBy: [2, 9],
+    savedBy: [2, 9],
     roles: [
       {
         name: 'Litter crew',
@@ -390,7 +391,7 @@ const EVENTS: SeedEvent[] = [
     street: '100 Example Street',
     town: 'Blue Ridge',
     causes: ['community_events'],
-    lovedBy: [7],
+    savedBy: [7],
     roles: [
       {
         name: 'Greeter',
@@ -427,7 +428,7 @@ const EVENTS: SeedEvent[] = [
     street: '300 Example Avenue',
     town: 'Morganton',
     causes: ['seniors', 'community_events'],
-    lovedBy: [5, 6],
+    savedBy: [5, 6],
     roles: [
       {
         name: 'Gift wrapper',
@@ -471,7 +472,7 @@ const EVENTS: SeedEvent[] = [
     town: 'McCaysville',
     causes: ['animals', 'community_events'],
     coordinator: { name: 'Robin Sample', email: 'rescue@example.org' },
-    lovedBy: [0, 3, 6, 8],
+    savedBy: [0, 3, 6, 8],
     roles: [
       {
         name: 'Adoption helper',
@@ -514,7 +515,7 @@ const EVENTS: SeedEvent[] = [
     street: '300 Example Avenue',
     town: 'Morganton',
     causes: ['seniors', 'food_hunger'],
-    lovedBy: [4],
+    savedBy: [4],
     roles: [
       {
         name: 'Lunch buddy',
@@ -548,7 +549,7 @@ const EVENTS: SeedEvent[] = [
     street: '400 Sample Lane',
     town: 'Mineral Bluff',
     causes: ['outdoors', 'housing_repair'],
-    lovedBy: [1, 9],
+    savedBy: [1, 9],
     roles: [
       {
         name: 'Builder',
@@ -586,7 +587,7 @@ const EVENTS: SeedEvent[] = [
     street: '500 Example Court',
     town: 'Epworth',
     causes: ['outdoors', 'kids_education'],
-    lovedBy: [],
+    savedBy: [],
     roles: [
       {
         name: 'Garden planner',
@@ -712,7 +713,7 @@ export const run = internalMutation({
         ...(event.coordinator && { coordinator: event.coordinator }),
         startTime,
         endTime,
-        loveCount: event.lovedBy.length,
+        saveCount: event.savedBy.length,
       });
       eventIds.set(event.slug, eventId);
 
@@ -747,8 +748,8 @@ export const run = internalMutation({
         }
       }
 
-      for (const user of event.lovedBy) {
-        await ctx.db.insert('loves', { userId: pick(userIds, user, 'user'), eventId });
+      for (const user of event.savedBy) {
+        await ctx.db.insert('saves', { userId: pick(userIds, user, 'user'), eventId });
       }
     }
 
@@ -779,7 +780,7 @@ export const run = internalMutation({
 
 const TABLES: TableNames[] = [
   'notifications',
-  'loves',
+  'saves',
   'signups',
   'shifts',
   'roles',

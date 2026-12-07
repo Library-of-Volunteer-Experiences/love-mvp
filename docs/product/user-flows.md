@@ -43,7 +43,7 @@ Someone opens LOVE for the first time. They see the **Welcome page**:
 
 They tapped an event card. They see the **Event page (preview version)**:
 
-- The event's photo, name, nonprofit name, date, **town only**, description, tags, and love count.
+- The event's photo, name, nonprofit name, date, **town only**, description, and tags.
 - The **list of roles** (e.g. "Kitchen helper: 3 spots left," "Greeter: 1 spot left").
 - A clear box: **"Sign up or log in to see the full address and volunteer,"** with **Sign up** and
   **Log in** buttons.
@@ -152,7 +152,7 @@ standing, walking, lifting, outdoors).
 
 **After the last screen:** **Finish** → their **Home feed**.
 
-**If they skip every screen:** that's fine. The feed just shows the soonest and most-loved events.
+**If they skip every screen:** that's fine. The feed just shows the soonest and most-saved events.
 
 They can change all of these answers any time in **Settings**.
 
@@ -393,7 +393,7 @@ From the nonprofit page (**Manage**) or the profile menu, members reach the **No
 dashboard**:
 
 - **Events:** every event, upcoming first. Each shows the date, spots filled ("12 of 20"), the
-  love count, and **Edit**, **See sign-ups**, and **Delete** buttons.
+  save count, and **Edit**, **See sign-ups**, and **Delete** buttons.
 - A **+ New event** button.
 - **Nonprofit info:** edit the description, phone, email, website, and logo.
 - **Members:** everyone in the nonprofit, with the owner marked.
@@ -444,7 +444,6 @@ They tap **See sign-ups**. They see the **Sign-ups page**:
   - **phone number, only if the volunteer agreed to share it** (otherwise "Not shared")
   - their notes
   - when they signed up
-- A **"Loved by"** list showing who loved the event.
 
 ### 11.5 Adding and removing members (owner only)
 
@@ -530,6 +529,6 @@ Home feed ──► Event page ──► Role "Learn more" ──► Sign-up pop
 NONPROFIT MEMBER
 Dashboard ──► + New event ──► Roles ──► Shifts ──► Publish ──► appears in feeds
     ├──► Edit / Delete event ──► volunteers notified
-    ├──► See sign-ups (phone only if shared) + Loved by
+    ├──► See sign-ups (phone only if shared)
     └──► Members (owner): Copy invite link ──► person opens link ──► Join
 ```

@@ -31,7 +31,7 @@ export type EventCardData = {
   nextShift: { start: string; end: string }; // ISO 8601 with offset
   moreShiftCount: number;
   roles: EventCardRole[]; // best match first
-  lovedByMe: boolean; // "saved by me"; the field keeps its old name until the schema is renamed
+  savedByMe: boolean;
   // Not shown on the card; used by the feed's filters and sort (lib/feed-filters.ts).
   causeTags: Cause[];
   skillTags: Skill[]; // across all roles
@@ -91,7 +91,7 @@ export function EventCard({ event }: { event: EventCardData }) {
           </Link>
           <SaveButton
             eventName={event.name}
-            initialSaved={event.lovedByMe}
+            initialSaved={event.savedByMe}
             className="relative z-10 -mr-2 shrink-0"
           />
         </div>
