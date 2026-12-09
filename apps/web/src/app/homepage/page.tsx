@@ -7,7 +7,7 @@ import { SearchableFeed } from '@/components/feed/searchable-feed';
 import { FeedRail } from '@/components/feed/feed-rail';
 import { AppNavbar } from '@/components/global/app-navbar';
 import { HOME_GRID_COLUMNS } from '@/components/global/home-grid';
-import { loadFeed } from '@/lib/fixtures/feed';
+import { loadUpcomingEvents } from '@/lib/upcoming-events';
 
 // Fake NonprofitLink data
 const memberOf: NonprofitLink[] = [{ slug: 'example-food-pantry', name: 'Example Food Pantry' }];
@@ -22,8 +22,8 @@ const viewerFirstName = 'Alex';
 
 export const metadata: Metadata = { title: 'Home' };
 
-export default function HomepagePage() {
-  const { events: feedEvents, now } = loadFeed();
+export default async function HomepagePage() {
+  const { events: feedEvents, now } = await loadUpcomingEvents();
   // Fake: the feed's events stand in for the viewer's sign-ups (soonest first).
   const upcoming = [...feedEvents].sort((a, b) =>
     a.nextShift.start.localeCompare(b.nextShift.start)

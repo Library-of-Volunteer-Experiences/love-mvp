@@ -1,4 +1,4 @@
-import { v } from 'convex/values';
+import { v, type Infer } from 'convex/values';
 import { query } from './_generated/server';
 
 const eventPublicValidator = v.object({
@@ -87,5 +87,86 @@ export const getBySlug = query({
           })),
       })),
     };
+  },
+});
+
+const eventCardValidator = v.object({
+  id: v.string(),
+  name: v.string(),
+  description: v.string(),
+  nonprofit: v.object({
+    slug: v.string(),
+    name: v.string(),
+    logoUrl: v.union(v.string(), v.null()),
+  }),
+  coverUrl: v.union(v.string(), v.null()),
+  town: v.string(),
+  nextShift: v.object({ start: v.string(), end: v.string() }),
+  moreShiftCount: v.number(),
+  roles: v.array(v.object({ name: v.string(), spotsLeft: v.number() })),
+  causeTags: v.array(v.string()),
+  skillTags: v.array(v.string()),
+  loveCount: v.number(),
+  postedAt: v.string(),
+});
+
+export const listUpcoming = query({
+  args: { now: v.number() },
+  returns: v.array(eventCardValidator),
+  handler: async (ctx, { now }) => {
+    const events = await ctx.db
+      .query('events')
+      .withIndex('by_start', (q) => q.gte('startTime', now))
+      .take(50);
+
+    const cards: Infer<typeof eventCardValidator>[] = [];
+
+    for (const event of events) {
+      const nonprofit = await ctx.db.get('nonprofits', event.nonprofitId);
+      if (nonprofit === null) continue;
+
+      const roles = await ctx.db
+        .query('roles')
+        .withIndex('by_event', (q) => q.eq('eventId', event._id))
+        .take(20);
+      const shifts = await ctx.db
+        .query('shifts')
+        .withIndex('by_event', (q) => q.eq('eventId', event._id))
+        .take(200);
+      shifts.sort((a, b) => a.start - b.start);
+
+      const firstShift = shifts[0];
+      if (firstShift === undefined) continue;
+
+      cards.push({
+        id: event.slug,
+        name: event.name,
+        description: event.description,
+        nonprofit: {
+          slug: nonprofit.slug,
+          name: nonprofit.name,
+          logoUrl: nonprofit.logoId ? await ctx.storage.getUrl(nonprofit.logoId) : null,
+        },
+        coverUrl: event.coverId ? await ctx.storage.getUrl(event.coverId) : null,
+        town: event.town,
+        nextShift: {
+          start: new Date(firstShift.start).toISOString(),
+          end: new Date(firstShift.end).toISOString(),
+        },
+        moreShiftCount: shifts.length - 1,
+        roles: roles.map((role) => ({
+          name: role.name,
+          spotsLeft: shifts
+            .filter((shift) => shift.roleId === role._id)
+            .reduce((left, shift) => left + Math.max(0, shift.spots - shift.taken), 0),
+        })),
+        causeTags: event.causes,
+        skillTags: [...new Set(roles.flatMap((role) => role.skills))],
+        loveCount: event.loveCount,
+        postedAt: new Date(event._creationTime).toISOString(),
+      });
+    }
+
+    return cards;
   },
 });
