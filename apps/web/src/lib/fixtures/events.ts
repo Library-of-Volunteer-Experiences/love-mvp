@@ -45,10 +45,9 @@ const pantryRestocking: EventFullData = {
     {
       id: 'shelf-stocker',
       name: 'Shelf stocker',
-      summary: 'Unpack boxes and stock the pantry shelves.',
       description:
         'Unpack donated food, check expiration dates, and put items on the right shelves. You can sit for date-checking if you prefer. Boxes are usually under 20 pounds.',
-      timeNeeded: 'About 2 hours',
+      timeNeeded: 120,
       skillTags: ['setup_lifting', 'happy_to_help'],
       shifts: [
         {
@@ -70,10 +69,9 @@ const pantryRestocking: EventFullData = {
     {
       id: 'driver',
       name: 'Delivery driver',
-      summary: 'Drive food boxes to neighbors who can’t get out.',
       description:
         'Use your own car to deliver about eight boxes to homes nearby. We give you a printed route. You need a valid driver’s license.',
-      timeNeeded: 'About 2 hours',
+      timeNeeded: 120,
       skillTags: ['driving'],
       shifts: [
         {
@@ -88,10 +86,9 @@ const pantryRestocking: EventFullData = {
     {
       id: 'greeter',
       name: 'Greeter',
-      summary: 'Welcome shoppers and help them check in.',
       description:
         'Say hello at the front table, help people sign in, and answer simple questions. A chair is provided. Spanish speakers are especially welcome.',
-      timeNeeded: null,
+      timeNeeded: 120,
       skillTags: ['spanish', 'happy_to_help'],
       shifts: [
         {
@@ -123,9 +120,8 @@ const bookDrive: EventFullData = {
     {
       id: 'book-sorter',
       name: 'Book sorter',
-      summary: 'Sort books by reading level.',
       description: 'Sort and box donated books at a table. This is a sitting job.',
-      timeNeeded: 'About 2½ hours',
+      timeNeeded: 150,
       skillTags: ['teaching', 'happy_to_help'],
       shifts: [
         {
@@ -156,10 +152,9 @@ const animalShelterCleanup: EventFullData = {
     {
       id: 'kennel-cleaner',
       name: 'Kennel cleaner',
-      summary: 'Scrub and refresh the kennels.',
       description:
         'Clean kennels, wash bedding, and refill water bowls. Wear clothes that can get wet.',
-      timeNeeded: 'About 2 hours',
+      timeNeeded: 120,
       skillTags: [],
       shifts: [
         {
@@ -174,9 +169,8 @@ const animalShelterCleanup: EventFullData = {
     {
       id: 'dog-walker',
       name: 'Dog walker',
-      summary: 'Walk the dogs while the kennels are cleaned.',
       description: 'Take one dog at a time on a short walk around the property.',
-      timeNeeded: null,
+      timeNeeded: 120,
       skillTags: ['happy_to_help'],
       shifts: [
         {
@@ -207,9 +201,8 @@ const harvestFestival: EventFullData = {
     {
       id: 'booth-helper',
       name: 'Booth helper',
-      summary: 'Help run the plant swap table.',
       description: 'Label plants and help visitors find what they are looking for.',
-      timeNeeded: 'About 3 hours',
+      timeNeeded: 180,
       skillTags: ['gardening'],
       shifts: [
         {
@@ -242,9 +235,8 @@ const seniorLunch: EventFullData = {
     {
       id: 'server',
       name: 'Lunch server',
-      summary: 'Serve plates and refill drinks.',
       description: 'Carry plates to tables and refill drinks. Light standing work.',
-      timeNeeded: 'About 2 hours',
+      timeNeeded: 120,
       skillTags: ['cooking', 'happy_to_help'],
       shifts: [
         {
@@ -259,9 +251,8 @@ const seniorLunch: EventFullData = {
     {
       id: 'table-host',
       name: 'Table host',
-      summary: 'Sit with guests and keep the conversation going.',
       description: 'Join a table of guests for lunch and conversation. A great fit for anyone.',
-      timeNeeded: null,
+      timeNeeded: 120,
       skillTags: ['happy_to_help'],
       shifts: [
         {

@@ -45,3 +45,11 @@ export const CAUSE_ICONS: Record<Cause, LucideIcon> = {
 
 /** Used by the default cover (G9) when an event has no cause tags. */
 export const DEFAULT_CAUSE_ICON: LucideIcon = HeartHandshake;
+
+export function isCause(value: string): value is Cause {
+  return causeLabels.has(value);
+}
+
+export function isSkill(value: string): value is Skill {
+  return skillLabels.has(value);
+}

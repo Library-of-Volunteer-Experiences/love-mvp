@@ -19,7 +19,7 @@ import {
   DialogTitle,
 } from '@/components/ui/dialog';
 import { isShiftOpen } from '@/lib/event-status';
-import { formatShift } from '@/lib/format-shift';
+import { formatDuration, formatShift } from '@/lib/format-shift';
 import { skillLabel } from '@/lib/tags';
 
 type RoleDetailsDialogProps = {
@@ -52,12 +52,10 @@ export function RoleDetailsDialog({
               <DialogDescription className="text-foreground">{role.description}</DialogDescription>
             </DialogHeader>
 
-            {role.timeNeeded && (
-              <p className="flex items-center gap-2">
-                <Clock aria-hidden="true" className="size-5 shrink-0" />
-                {role.timeNeeded}
-              </p>
-            )}
+            <p className="flex items-center gap-2">
+              <Clock aria-hidden="true" className="size-5 shrink-0" />
+              {formatDuration(role.timeNeeded)}
+            </p>
 
             <div>
               <h3 className="font-medium">Shifts</h3>

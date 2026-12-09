@@ -70,3 +70,12 @@ export function formatEventRange(shifts: readonly { start: string; end: string }
   const ends = shifts.map((shift) => new Date(shift.end).getTime());
   return dateTimeFormat.formatRange(Math.min(...starts), Math.max(...ends));
 }
+
+export function formatDuration(totalMinutes: number) {
+  const hours = Math.floor(totalMinutes / 60);
+  const minutes = totalMinutes % 60;
+  const parts: string[] = [];
+  if (hours > 0) parts.push(`${hours} ${hours === 1 ? 'hour' : 'hours'}`);
+  if (minutes > 0) parts.push(`${minutes} ${minutes === 1 ? 'minute' : 'minutes'}`);
+  return parts.join(' ');
+}

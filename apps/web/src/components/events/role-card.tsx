@@ -11,7 +11,7 @@ import type { RoleData, ShiftData } from '@/components/events/event-types';
 import { TagChip } from '@/components/global/tag-chip';
 import { Button } from '@/components/ui/button';
 import { hasShiftStarted, isShiftOpen, shiftSpotsLeft } from '@/lib/event-status';
-import { dateParts, formatTimeRange } from '@/lib/format-shift';
+import { dateParts, formatTimeRange, formatDuration } from '@/lib/format-shift';
 import { skillLabel } from '@/lib/tags';
 import { cn } from '@/lib/utils';
 
@@ -44,13 +44,11 @@ export function RoleCard({
         <h3 id={`role-${role.id}`} className="font-serif text-3xl leading-tight">
           {role.name}
         </h3>
-        <p>{role.summary}</p>
-        {role.timeNeeded && (
-          <p className="flex items-center gap-2 text-muted-foreground">
-            <Clock aria-hidden="true" className="size-5 shrink-0" />
-            {role.timeNeeded}
-          </p>
-        )}
+        <p>{role.description}</p>
+        <p className="flex items-center gap-2 text-muted-foreground">
+          <Clock aria-hidden="true" className="size-5 shrink-0" />
+          {formatDuration(role.timeNeeded)}
+        </p>
         {role.skillTags.length > 0 && (
           <ul className="flex flex-wrap gap-2" aria-label={`Helpful skills for ${role.name}`}>
             {role.skillTags.map((skill) => (

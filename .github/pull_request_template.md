@@ -34,3 +34,7 @@
 
 - [ ] `npm run lint`, type-check, and `npm run build:web` pass locally
 - [ ] Screenshots / recordings attached for UI changes
+
+## How you tested to make sure that it works, and how reviewers can test it
+
+<!-- Provide a detailed explanation on how you tested your changes, and how reviewers can replicate this test. -->

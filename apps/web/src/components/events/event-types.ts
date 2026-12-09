@@ -14,9 +14,8 @@ export type ShiftData = {
 export type RoleData = {
   id: string;
   name: string;
-  summary: string; // one line, shown on the role block
   description: string; // full text, shown in "Learn more"
-  timeNeeded: string | null; // e.g. "About 2 hours"
+  timeNeeded: number; //mins
   skillTags: Skill[];
   shifts: ShiftData[];
 };
