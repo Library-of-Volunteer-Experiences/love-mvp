@@ -36,10 +36,10 @@ These affect everything below.
 
 | #   | Decision                   | Notes                                                                                            |
 | --- | -------------------------- | ------------------------------------------------------------------------------------------------ |
-| G1  | **Colors / brand**         | The repo already has a rose/red primary and neutral greys in `globals.css`. Keep it or redo it?  |
-| G2  | **Fonts**                  | Currently Anek Latin (sans) + Source Serif 4 (serif). Keep?                                      |
+| G1  | **Colors / brand**         | Decided: the calm theme (see "Theme" below).                                                     |
+| G2  | **Fonts**                  | Decided: Hedvig Letters Serif + Geist + Geist Mono (see "Theme" below).                          |
 | G3  | **Base text size**         | Current standard: 18px minimum, for older users. Keep?                                           |
-| G4  | **Logo**                   | Is there a LOVE logo, or just the word "LOVE"? A heart?                                          |
+| G4  | **Logo**                   | Decided: the word "love" in Hedvig Letters Serif.                                                |
 | G5  | **Dark mode**              | Tokens exist. Support it in the MVP or light only?                                               |
 | G6  | **Icons**                  | Lucide icons are installed. Use those everywhere?                                                |
 | G7  | **Overall feel**           | Social-app feel (like Instagram/Facebook cards) vs. clean "civic" feel.                          |
@@ -49,33 +49,83 @@ These affect everything below.
 
 **Decided (2026-11-10):**
 
-- **G1–G3, G6:** keep the rose primary, Anek Latin + Instrument Serif (what `globals.css` loads),
-  18px base text, and Lucide icons everywhere.
-- **G4:** the italic serif "love" wordmark is the logo for now.
-- **G5:** light mode only for the MVP. A green `--success` / `--success-soft` token pair was added
-  for "You're signed up."
+- **G1–G3, G6:** 18px base text and Lucide icons everywhere. (Colors and fonts were later
+  replaced by the calm theme below.)
+- **G4:** the word "love" in Hedvig Letters Serif (upright) is the logo for now.
+- **G5:** light mode only for the MVP. A green `--success` / `--success-soft` token pair still exists
+  but is no longer used for "You're signed up" (see below).
 - **G8:** on phones the signed-in navbar shows a labeled **Menu** button that opens a side sheet of
   large links (`components/global/mobile-menu.tsx`).
-- **G9:** no cover → a soft rose block with the event's first cause icon
-  (`components/global/cover-image.tsx`).
+- **G9:** no cover → a soft block with the event's first cause icon
+  (`components/global/cover-image.tsx`). With the calm theme, cards without a cover lead with the
+  date instead; the block may go away.
 - **G10:** no logo → a circle with the nonprofit's initials
   (`components/global/nonprofit-avatar.tsx`).
 - **Footer:** "Built for Fannin County" line, main page links, and a help email
   (`SUPPORT_EMAIL` in `@love/shared` is a **placeholder** to replace before launch).
 - **Confirm dialogs:** destructive buttons are red and say exactly what happens ("Yes, cancel");
   the safe choice ("Keep my spot") is focused first.
-- **Event page:** breadcrumb trail (Home › Nonprofit › Event) under the navbar; a full-width
+- **Event page:** no breadcrumb trail (the navbar covers Home, and the hero links the
+  nonprofit, so it was redundant); a full-width
   hero with a muted, looping event video (pause button; hidden with reduced motion), or the cover
   photo, with the name, nonprofit, date and town over a dark gradient. Below it, details sit on the
   left and a sticky "When / Where / Hosted by / coordinator" card on the right on wide screens; on
   phones that card comes right after the hero. "Open in Google Maps" link instead of a map image.
   Shifts are listed on each role block, and "Learn more" opens the full role description. Role and
   sign-up popups are centered dialogs; the shift picker uses large radio cards (full shifts greyed
-  and unpickable); after signing up the popup closes and focus moves to the green "You're signed
+  and unpickable); after signing up the popup closes and focus moves to the "You're signed
   up" box at the top of the Roles section. Events don't have their own video upload yet (fixtures
   borrow `/hero.mp4`).
-- **Type weight:** Anek Latin is used at regular (400) and medium (500) only; no semibold or bold.
+- **Type weight:** regular (400) and medium (500) only; no semibold or bold.
+- **Theme (2026-11-29, replaces G1–G2 and G4 above):** the "calm + immersive" look from the Round 5
+  mockup on the LOVE Blue Directions canvas, made a little earthier. Warm off-white page
+  (`#FAF9F6`), warm ink text (`#2A2420`), river-teal pill buttons (`#22625C`; never black),
+  off-white panel cards (`#F3F0EA`) with no visible border, thin hairline rules, mostly square
+  corners on photos and cards, and flat (almost no shadows). The same teal (`--brand`) marks small
+  states like "Saved". The accent is one switch in `globals.css`: `--brand`, `--brand-hover`
+  and `--brand-soft` point at a named palette (teal, pine, slate, clay or blue), and everything
+  reads `--brand`. `<html data-accent="pine">` previews another palette without editing the file. Hedvig Letters Serif for headings and the "love"
+  logo (upright: it has no italic), Geist for body text, Geist Mono for small labels. Events show a
+  photo only when the nonprofit provides one; cards without a photo lead with the date. Cards have
+  no border and no shadow. Outline buttons use a soft `--control` outline (form fields keep the
+  stronger `--input`).
+- **Cards (calm theme):** every card is a soft panel (`bg-card`, `rounded-lg`, no border or
+  shadow); tags and badges are pills.
+  - **Feed event card:** two parts. On the left, a "memento" column: the nonprofit's cover photo
+    peeking through if there is one, otherwise a large date set like an illuminated initial (day
+    in Hedvig, in the accent color, on the soft accent tint). On the right: the nonprofit (avatar
+    - name) and the bookmark, the event name, a one- or two-line **summary** (what you'll do and
+      who it helps), the roles in a small hairline grid with spots per role ("Only 2 left", "Full"),
+      and a time line with "See the event →". The whole card is one link.
+  - **Role sheet** (event page): the role on the left (number, name, what you'll do, time needed,
+    skills, "More about this role"); its shifts on the right as **time tiles** with a row of small
+    squares for spots (filled = open). Tapping an open tile opens sign-up with that shift already
+    picked. Your own shift shows as "Your shift"; full, started and ended shifts can't be tapped.
+  - **Event sidebar:** one panel read like a ticket. It opens with "When" on the soft accent
+    tint: the day set large in the accent color, the weekday and month, the time, and "N spots
+    open across N times". Then "Where" (address, a small dot-grid tile with one marker, "Open in
+    Google Maps"), a full-width "Choose a time" button (only while the event is open), "Hosted by"
+    with Follow, and the coordinator. Member tools (Edit event, See sign-ups) sit last in a quieter
+    "For <nonprofit> members" section.
+  - **Suggestion card** ("More ways to help nearby", bottom of the event page): date-first, like
+    the mockup's recommendation cards.
+  - **Next shift** card and the **signed-out notice** use the soft accent panel (`bg-brand-soft`).
+    Dashboard event items are plain panels.
+- **Feed search and filters (#43):** a pill search bar at the top of the feed filters as you
+  type; a **Filters** button beside it (with a count of active filters) opens a panel from the
+  right. Typing stays in the bar rather than opening the panel, so search never takes over the
+  page. The panel: search at the top, Sort (For you, Soonest, Most saved, Newest), then folding
+  sections for Causes, Skills, Distance, Date, Time of day and Town as pill checkboxes and
+  radios (selected = accent pill with a check), and "Clear filters" / "See N events" at the
+  bottom. Changes apply right away, so the count is live. Escape or Close returns focus to the
+  search bar. Active filters show as removable chips under the bar, with "Clear all". "Most
+  loved" became "Most saved".
+- **Save, not love (2026-11-29):** the heart "love" button is replaced by a **bookmark icon** button (`components/events/save-button.tsx`). Saving is private: no public count. Saved
+  state is a filled bookmark in the brand teal. The data fields are `saveCount` / `savedByMe`, and the
+  Convex table is `saves`.
 - **Navbar profile button:** labeled "Account", not icon-only.
+- **Navbar logo:** sits on the navbar itself, no tinted box behind it, its left edge lined up with
+  the feed sidebar's text. On the feed, the sidebar, feed and rail share one top line.
 - **Follow button:** "Follow" / "Following ✓", with no hover swap to "Unfollow".
 
 ---
@@ -288,7 +338,7 @@ Draft versions already exist: `login-05`, `signup-05`.
   - location
   - cause tags
   - spots left
-  - **❤️ love button with count**
+  - **Save button** (bookmark)
 - **Decisions needed:**
   - **Cover photo** size and shape.
   - Is the nonprofit logo shown next to its name?
@@ -300,8 +350,8 @@ Draft versions already exist: `login-05`, `signup-05`.
 ### Event preview card (logged out)
 
 - **Used on:** the landing page.
-- **Contains:** the same as above, but **city only** (no address), and the love count is shown
-  but tapping it prompts sign-up.
+- **Contains:** the same as above, but **city only** (no address), and tapping Save prompts
+  sign-up.
 - **Decisions needed:**
   - Should it look identical to the logged-in card, or simpler?
   - City only, or city + ZIP?
@@ -311,18 +361,17 @@ Draft versions already exist: `login-05`, `signup-05`.
 - **Used on:** nonprofit page (past events), My sign-ups (past).
 - **Decisions needed:** how "greyed out" looks, and whether an "Ended" badge is shown.
 
-### Love button ❤️
+### Save button
 
 - **Used on:** event cards, the event page.
-- **Decisions needed:**
-  - Icon style when loved vs. not.
-  - An animation on tap? (Keep it subtle; respect reduced-motion settings.)
-  - Where the count sits.
+- **Decided:** a bookmark icon (no text, no outline). It is still a real button: 44px target,
+  `aria-label` "Save <event>", and `aria-pressed`. Saved = filled icon in the brand teal. No
+  public count. Signed-out visitors don't see it on the event page.
 
 ### Event page header
 
 - **Used on:** `/events/[event]`.
-- **Contains:** cover photo, name, nonprofit (link + Follow), date, address, love button.
+- **Contains:** cover photo, name, nonprofit (link + Follow), date, address, Save button.
 - **Decisions needed:**
   - Is the cover a full-width banner or a contained image?
   - Should there be a map? (Static map images may cost money, so maybe just an "Open in Google
@@ -366,7 +415,9 @@ Draft versions already exist: `login-05`, `signup-05`.
 
 - **Used on:** the event page.
 - **Contains:** role, shift, **Cancel my sign-up**.
-- **Decisions needed:** color and placement (top of the page? next to the roles?)
+- **Decided:** at the top of the Roles section, as a soft accent panel (`bg-brand-soft`) with a
+  check icon in the accent color and an ink heading. The earlier bright green box felt alarming
+  next to the calm theme. The "You're signed up" badge uses the same soft accent.
 
 ### Status badges
 
@@ -411,7 +462,7 @@ Draft versions already exist: `login-05`, `signup-05`.
   - A table or cards?
   - What to show when there's no phone ("Not shared")?
 
-### "Loved by" list (members)
+### ~~"Loved by" list (members)~~: dropped, since saving is private
 
 - **Used on:** the sign-ups page.
 - **Decisions needed:** names only, or with avatars/initials?
@@ -475,7 +526,7 @@ Draft versions already exist: `login-05`, `signup-05`.
 
 - **Used on:** `/nonprofits/[nonprofit]/manage`.
 - **Contains:**
-  - events list (with filled / total spots, love count, Edit, See sign-ups, Delete)
+  - events list (with filled / total spots, save count, Edit, See sign-ups, Delete)
   - edit-info form
   - members section
 - **Decisions needed:**
@@ -544,12 +595,12 @@ Draft versions already exist: `login-05`, `signup-05`.
 | Component                            | Used on                                                             | Decisions needed                                           |
 | ------------------------------------ | ------------------------------------------------------------------- | ---------------------------------------------------------- |
 | **Confirm dialog** ("Are you sure?") | cancel sign-up, delete event, remove member, leave/delete nonprofit | Should destructive buttons be red?                         |
-| **Toast / snackbar**                 | after love, follow, sign-up, save                                   | Position, and how long it stays (older users need longer). |
+| **Toast / snackbar**                 | after save, follow, sign-up                                         | Position, and how long it stays (older users need longer). |
 | **Empty state**                      | feed, My sign-ups, Following, search, notifications                 | Illustration style or icon only.                           |
 | **Error state / 404**                | errors, unknown pages                                               | Wording, illustration.                                     |
 | **Loading spinner / skeletons**      | everywhere data loads                                               | Skeletons vs. spinners.                                    |
 | **Tag chip (display only)**          | cards, event page, nonprofit page                                   | Colors per category, or all the same?                      |
-| **Avatar / initials**                | profile menu, sign-ups, loved-by                                    | Color rules.                                               |
+| **Avatar / initials**                | profile menu, sign-ups                                              | Color rules.                                               |
 
 ---
 
@@ -557,7 +608,7 @@ Draft versions already exist: `login-05`, `signup-05`.
 
 - **"Skip this step →"** on onboarding: light grey, at the bottom, with an arrow.
 - **Event cards:** the nonprofit name is at the top and links to the nonprofit page. Each card has
-  a love button with a public count.
+  a Save button (private, no count).
 - **Events** can have a cover photo; **nonprofits** can have a logo.
 - **Past events:** sign-up buttons are greyed out.
-- **Logged-out cards** don't show the exact address, but do show the love count.
+- **Logged-out cards** don't show the exact address.

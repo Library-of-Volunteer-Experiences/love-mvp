@@ -1,6 +1,6 @@
 # LOVE: Product Vision
 
-> **LOVE (Library of Volunteer Experiences)** is a social platform where volunteers discover, love, and
+> **LOVE (Library of Volunteer Engagement)** is a social platform where volunteers discover, love, and
 > sign up for events posted by verified nonprofits, and where nonprofits find the help they need,
 > including on short notice.
 
@@ -37,7 +37,7 @@ in the first version is defined in [mvp-requirements.md](mvp-requirements.md).
 LOVE works like a **social media app for volunteering**:
 
 - **Volunteers** get a personal **feed** of events that match their **interests and skills**. They can
-  ❤️ love events, follow nonprofits, and sign up for a specific role and shift in a couple of taps.
+  save events, follow nonprofits, and sign up for a specific role and shift in a couple of taps.
 - **Nonprofits** have a public **page** and post **events**. Each event has **roles**, each role has
   **shifts**, and each shift has a number of open spots. Nonprofits see who signed up and how to
   reach them.
@@ -67,7 +67,7 @@ buttons, few steps, plain language. See
 | **Role**       | A job within an event (e.g. "Kitchen helper"), with its own description and tags.                                                                                                                        |
 | **Shift**      | A time block for a role (e.g. 9–11 AM) with its own number of spots.                                                                                                                                     |
 | **Sign-up**    | A volunteer taking a spot in one shift, with optional notes and optional phone sharing.                                                                                                                  |
-| **Love** ❤️    | A public "I like this" on an event. It also teaches the feed what the user likes.                                                                                                                        |
+| **Save**       | A private bookmark on an event (it replaced the public ❤️ "love"). It also teaches the feed what the user likes.                                                                                         |
 | **Follow**     | A volunteer subscribing to a nonprofit. That nonprofit's events rank higher in their feed.                                                                                                               |
 | **Tags**       | One shared list of **causes** (what you care about) and **skills** (what you can do). Volunteers pick tags about themselves; nonprofits tag their events and roles the same way. Matching compares them. |
 
@@ -86,7 +86,7 @@ buttons, few steps, plain language. See
 Each user's feed is ranked by a points formula:
 
 - **Points for:** matching causes, matching skills, fitting the user's usual free times, following
-  the nonprofit, having loved its events before, being nearby, happening soon, and popularity.
+  the nonprofit, having saved its events before, being nearby, happening soon, and popularity.
 - **Excluded first:** events that are past, full, too far away, or already signed up for.
 
 Details are in [mvp-requirements.md §4](mvp-requirements.md#4-feed-and-matching).
@@ -118,7 +118,7 @@ Features planned for after the MVP, roughly grouped. Order is not decided.
 
 - **Posts** from nonprofits (updates, photos, thank-yous), mixed into the feed. Members can see
   who liked them.
-- Loves feeding more strongly into the algorithm (e.g. showing more from nonprofits you love).
+- Saves feeding more strongly into the algorithm (e.g. showing more from nonprofits whose events you save).
 
 **Events**
 

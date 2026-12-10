@@ -22,7 +22,7 @@ export default async function ManageNonprofitPage({
       <main id="main-content" className="mx-auto max-w-4xl px-4 py-8 sm:px-6">
         {loaded.kind === 'no-access' ? (
           <div className="space-y-5">
-            <h1 className="text-3xl font-semibold">You don’t have access.</h1>
+            <h1 className="font-serif text-3xl font-normal">You don’t have access.</h1>
             <p className="text-muted-foreground">
               Only members can manage this nonprofit. Ask its owner for an invite to join.
             </p>

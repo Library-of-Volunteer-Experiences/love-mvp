@@ -56,7 +56,7 @@ branch and one PR. Update the **Status** column as steps finish.
 | 4   | Accounts: sign up / log in                                | `feat/auth`             | Not started     |
 | 5   | Onboarding saves preferences                              | `feat/onboarding`       | Not started     |
 | 6   | Event page + sign up for a shift + cancel + My sign-ups   | `feat/signups`          | Not started     |
-| 7   | Loves + follows + Following page                          | `feat/loves-follows`    | Not started     |
+| 7   | Saves + follows + Following page                          | `feat/saves-follows`    | Not started     |
 | 8   | Feed scoring + filters + "why you're seeing this"         | `feat/feed`             | Not started     |
 | 9   | Create nonprofit (EIN check) + nonprofit page + dashboard | `feat/nonprofits`       | Not started     |
 | 10  | Create/edit event + sign-ups page                         | `feat/event-management` | Not started     |
@@ -107,7 +107,7 @@ branch and one PR. Update the **Status** column as steps finish.
 - `roles`
 - `shifts`
 - `signups`
-- `loves`
+- `saves`
 - `follows`
 - `notifications`
 
@@ -207,11 +207,12 @@ cancel.
 
 ---
 
-### Step 7: Loves + follows
+### Step 7: Saves + follows
 
-**Goal:** a love button with a live public count, a follow button, and the `/following` page.
+**Goal:** a private save (bookmark) button, a follow button, and the `/following` page. (This
+replaced the public ❤️ love count; the schema now uses `saves` and `saveCount`.)
 
-**Convex concepts:** toggle mutations, a stored `loveCount`, live updates across browser windows.
+**Convex concepts:** toggle mutations, a stored `saveCount`, live updates across browser windows.
 
 **Done when:** loving in one window updates the count in another window instantly.
 
@@ -224,7 +225,7 @@ cancel.
 
 **What is built:**
 
-- The scoring query: causes, skills, free times, follows, past loves, distance, soon, popular,
+- The scoring query: causes, skills, free times, follows, past saves, distance, soon, popular,
   variety
 - The filter sidebar: distance, tags, and a search box that filters the feed
 - A "why you're seeing this" line on each card
@@ -310,7 +311,7 @@ These come from `apps/web/convex/_generated/ai/guidelines.md` for our Convex ver
    it reads private data or changes anything. Never take a user ID as an argument for permission
    checks; get it on the server.
 2. **Use `.withIndex()` for lookups,** and `.take(n)` instead of `.collect()` on lists that can grow.
-3. **Never count with `.collect().length`.** Store counters (spots taken, love count) and update them
+3. **Never count with `.collect().length`.** Store counters (spots taken, save count) and update them
    in the same mutation.
 4. **Queries can't read `Date.now()`.** Pass the current time in as an argument.
 5. **Edits name the table:** `ctx.db.patch('events', id, {...})` and
@@ -331,7 +332,7 @@ These are cut for the CAC build and planned for later:
 - Separate `/search` page and nonprofit search
 - Google sign-in
 - Delete event / delete nonprofit / edit nonprofit info
-- "Loved by" list
+- ~~"Loved by" list~~ (dropped: saving is private)
 - Past events and past sign-ups sections
 - Return-to-page after login
 - Coordinator contact

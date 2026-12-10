@@ -104,7 +104,7 @@ export default async function NonprofitPage({
                 Verified nonprofit
               </div>
               <div>
-                <CardTitle className="text-4xl">{nonprofitRecord.name}</CardTitle>
+                <CardTitle className="font-serif text-4xl">{nonprofitRecord.name}</CardTitle>
                 <CardDescription className="mt-2 text-base">
                   {nonprofitRecord.description}
                 </CardDescription>
@@ -121,7 +121,7 @@ export default async function NonprofitPage({
               </div>
 
               <div>
-                <p className="mb-2 text-sm font-medium tracking-[0.15em] text-primary uppercase">
+                <p className="mb-2 text-sm font-medium tracking-label text-primary uppercase">
                   Areas of focus
                 </p>
                 <div className="flex flex-wrap gap-2">
@@ -145,7 +145,7 @@ export default async function NonprofitPage({
             </CardHeader>
             <CardContent className="space-y-4">
               {nonprofitRecord.upcoming.map((item) => (
-                <div key={item.title} className="rounded-2xl border border-border bg-secondary p-4">
+                <div key={item.title} className="rounded-lg border border-border bg-secondary p-4">
                   <p className="text-lg font-medium">{item.title}</p>
                   <div className="mt-3 space-y-2 text-sm text-muted-foreground">
                     <div className="flex items-center gap-2">

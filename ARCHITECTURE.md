@@ -1,6 +1,6 @@
 # LOVE Architecture
 
-LOVE (Library of Volunteer Experiences) connects Fannin County, Georgia volunteers with nonprofit
+LOVE (Library of Volunteer Engagement) connects Fannin County, Georgia volunteers with nonprofit
 organizations. This document explains how the repository is organized and the decisions that will
 keep it maintainable for many years. Deeper dives live in [`docs/architecture/`](docs/architecture/);
 recorded decisions live in [`docs/decisions/`](docs/decisions/).

@@ -3,7 +3,7 @@
 // ─────────────────────────────────────────────────────────────
 
 export const APP_NAME = 'love' as const;
-export const APP_FULL_NAME = 'Library of Volunteer Experiences' as const;
+export const APP_FULL_NAME = 'Library of Volunteer Engagement' as const;
 export const APP_CLIENT = 'Fannin County, Georgia' as const;
 
 /** PLACEHOLDER: replace with the team's real help address before launch. */

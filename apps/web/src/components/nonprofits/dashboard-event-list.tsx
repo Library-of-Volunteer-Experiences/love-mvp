@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { CalendarDays, Heart, Pencil, Trash2, Users } from 'lucide-react';
+import { Bookmark, CalendarDays, Pencil, Trash2, Users } from 'lucide-react';
 import { ConfirmDialog } from '@/components/global/confirm-dialog';
 import { EmptyState } from '@/components/global/empty-state';
 import type { DashboardEvent } from '@/components/nonprofits/dashboard-types';
@@ -47,10 +47,12 @@ export function DashboardEventList({ events, now, onDelete }: DashboardEventList
         return (
           <li
             key={event.id}
-            className={`space-y-4 rounded-xl border border-border p-5 ${past ? 'bg-muted' : 'bg-card'}`}
+            className={`space-y-4 rounded-lg p-5 ${past ? 'bg-muted text-muted-foreground' : 'bg-card'}`}
           >
             <div className="flex flex-wrap items-center gap-3">
-              <h3 className="min-w-0 text-xl font-semibold wrap-anywhere">{event.name}</h3>
+              <h3 className="min-w-0 font-serif text-2xl leading-tight wrap-anywhere text-foreground">
+                {event.name}
+              </h3>
               <Badge variant="secondary">{past ? 'Past event' : 'Upcoming'}</Badge>
             </div>
             <p className="flex items-start gap-2 text-muted-foreground">
@@ -63,8 +65,8 @@ export function DashboardEventList({ events, now, onDelete }: DashboardEventList
                 {event.spotsTaken} of {event.spotsTotal} spots filled
               </p>
               <p className="flex items-center gap-2">
-                <Heart className="size-5 shrink-0 text-primary" aria-hidden="true" />
-                {event.loveCount} {event.loveCount === 1 ? 'love' : 'loves'}
+                <Bookmark className="size-5 shrink-0 text-brand" aria-hidden="true" />
+                {event.saveCount} {event.saveCount === 1 ? 'save' : 'saves'}
               </p>
             </div>
             <div className="flex flex-wrap gap-3">

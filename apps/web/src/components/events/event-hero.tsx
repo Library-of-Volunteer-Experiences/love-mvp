@@ -6,10 +6,10 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { CalendarDays, Heart, MapPin } from 'lucide-react';
+import { CalendarDays, MapPin } from 'lucide-react';
 import type { EventPublicData, VolunteerViewer } from '@/components/events/event-types';
 import { HeroVideo } from '@/components/events/hero-video';
-import { LoveButton } from '@/components/events/love-button';
+import { SaveButton } from '@/components/events/save-button';
 import { NonprofitAvatar } from '@/components/global/nonprofit-avatar';
 import { Button } from '@/components/ui/button';
 import { formatEventRange } from '@/lib/format-shift';
@@ -68,7 +68,7 @@ export function EventHero({ event, viewer }: EventHeroProps) {
 
         <h1
           id="event-name"
-          className="max-w-4xl font-serif text-5xl leading-none tracking-tight italic sm:text-6xl lg:text-7xl"
+          className="max-w-4xl font-serif text-5xl leading-none sm:text-6xl lg:text-7xl"
         >
           {event.name}
         </h1>
@@ -90,18 +90,13 @@ export function EventHero({ event, viewer }: EventHeroProps) {
           <Button asChild size="lg" className="rounded-full">
             <a href="#roles-heading">{viewer ? 'See roles and sign up' : 'See the roles'}</a>
           </Button>
-          {viewer ? (
-            <LoveButton
+          {viewer && (
+            <SaveButton
               eventName={event.name}
-              initialCount={event.loveCount}
-              initialLoved={viewer.lovedByMe}
-              className="h-14 border-2 border-white/60 px-5 text-white hover:bg-white/15 hover:text-white"
+              initialSaved={viewer.savedByMe}
+              onDark
+              className="size-14"
             />
-          ) : (
-            <p className="inline-flex items-center gap-2">
-              <Heart aria-hidden="true" className="size-6" />
-              {event.loveCount} {event.loveCount === 1 ? 'love' : 'loves'}
-            </p>
           )}
         </div>
       </div>

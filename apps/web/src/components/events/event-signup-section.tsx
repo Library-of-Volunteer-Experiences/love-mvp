@@ -46,6 +46,7 @@ export function EventSignupSection({
   const [detailsRoleId, setDetailsRoleId] = useState<string | null>(null);
   const [signupOpen, setSignupOpen] = useState(false);
   const [preselectRoleId, setPreselectRoleId] = useState<string | null>(null);
+  const [preselectShiftId, setPreselectShiftId] = useState<string | null>(null);
 
   const headingRef = useRef<HTMLHeadingElement>(null);
   const bannerRef = useRef<HTMLDivElement>(null);
@@ -71,9 +72,12 @@ export function EventSignupSection({
         ? 'You’re already signed up for this event.'
         : null;
 
-  function openSignup(roleId: string | null) {
+  // From a time tile (role + shift), a role's "Sign up" in its popup (role only), or the
+  // general Sign up button (neither).
+  function openSignup(roleId: string | null, shiftId: string | null = null) {
     setDetailsRoleId(null);
     setPreselectRoleId(roleId);
+    setPreselectShiftId(shiftId);
     setSignupOpen(true);
   }
 
@@ -102,9 +106,9 @@ export function EventSignupSection({
         id="roles-heading"
         ref={headingRef}
         tabIndex={-1}
-        className="scroll-mt-6 text-2xl font-medium outline-none"
+        className="scroll-mt-6 font-serif text-4xl leading-tight outline-none"
       >
-        Roles
+        Pick a role and a time
       </h2>
 
       {signedUp && (
@@ -118,17 +122,16 @@ export function EventSignupSection({
       )}
 
       <ul className="space-y-4">
-        {roles.map((role) => (
+        {roles.map((role, index) => (
           <li key={role.id}>
             <RoleCard
               role={role}
+              index={index + 1}
               now={now}
-              signedUpHere={signedUp?.role.id === role.id}
+              signedUpShiftId={signup?.shiftId ?? null}
               onLearnMore={() => setDetailsRoleId(role.id)}
-              onSignUp={
-                blockedReason === null && role.shifts.some((shift) => isShiftOpen(shift, now))
-                  ? () => openSignup(role.id)
-                  : undefined
+              onPickShift={
+                blockedReason === null ? (shiftId) => openSignup(role.id, shiftId) : undefined
               }
             />
           </li>
@@ -159,6 +162,7 @@ export function EventSignupSection({
         roles={roles}
         now={now}
         preselectRoleId={preselectRoleId}
+        preselectShiftId={preselectShiftId}
         nonprofitName={nonprofitName}
         hasPhone={viewer.hasPhone}
         onConfirm={handleConfirm}

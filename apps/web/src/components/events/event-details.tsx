@@ -17,7 +17,7 @@ export function EventDetails({ description, causeTags }: EventDetailsProps) {
   return (
     <section aria-labelledby="about-heading" className="space-y-6">
       <div>
-        <h2 id="about-heading" className="text-2xl font-medium">
+        <h2 id="about-heading" className="font-serif text-2xl font-normal">
           About this event
         </h2>
         <p className="mt-3 max-w-prose text-lg leading-relaxed whitespace-pre-line">
@@ -49,10 +49,13 @@ type CoordinatorContactProps = {
 export function CoordinatorContact({ coordinator }: CoordinatorContactProps) {
   return (
     <section aria-labelledby="coordinator-heading">
-      <h2 id="coordinator-heading" className="font-medium text-muted-foreground">
-        Questions? Contact the coordinator
+      <h2
+        id="coordinator-heading"
+        className="font-mono text-sm tracking-label text-muted-foreground uppercase"
+      >
+        Questions? Ask the coordinator
       </h2>
-      <ul className="mt-1">
+      <ul className="mt-2">
         <li className="flex min-h-11 items-center gap-2">
           <UserRound aria-hidden="true" className="size-5 shrink-0" />
           {coordinator.name}

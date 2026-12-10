@@ -5,7 +5,7 @@ export type DashboardEvent = {
   end: string;
   spotsTaken: number;
   spotsTotal: number;
-  loveCount: number;
+  saveCount: number;
 };
 
 export type NonprofitMember = {

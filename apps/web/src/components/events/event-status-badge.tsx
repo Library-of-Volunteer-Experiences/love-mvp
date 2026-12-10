@@ -55,7 +55,7 @@ export function EventStatusBadge({ status }: { status: EventBadgeStatus }) {
       return (
         <Badge
           variant="outline"
-          className={cn(base, 'border-success bg-success-soft text-success')}
+          className={cn(base, 'border-transparent bg-brand-soft text-brand')}
         >
           <CircleCheck aria-hidden="true" />
           You’re signed up

@@ -10,14 +10,11 @@ import { Button } from '@/components/ui/button';
 
 export function LimitedEventNotice() {
   return (
-    <section
-      aria-labelledby="limited-notice-heading"
-      className="rounded-xl border-2 border-primary/30 bg-accent p-6"
-    >
+    <section aria-labelledby="limited-notice-heading" className="rounded-lg bg-brand-soft p-6">
       <div className="flex items-start gap-3">
-        <LockKeyhole aria-hidden="true" className="mt-1 size-6 shrink-0 text-primary" />
+        <LockKeyhole aria-hidden="true" className="mt-1 size-6 shrink-0 text-brand" />
         <div>
-          <h2 id="limited-notice-heading" className="text-xl font-medium">
+          <h2 id="limited-notice-heading" className="font-serif text-xl font-normal">
             Want to help?
           </h2>
           <p className="mt-1">Sign up or log in to see the full address and volunteer.</p>

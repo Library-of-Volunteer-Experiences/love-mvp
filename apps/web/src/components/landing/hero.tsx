@@ -17,7 +17,7 @@ function HeroVideo() {
       loop
       playsInline
       preload="metadata"
-      //poster="/hero-poster.jpg"
+      poster="/hero-poster.jpg"
       className="absolute inset-0 -z-20 size-full object-cover motion-reduce:hidden"
     >
       <source src="/hero.mp4" type="video/mp4" />
@@ -33,8 +33,8 @@ function HeroHeadline() {
   // One h1 so screen readers announce the full headline once.
   return (
     <h1 className="space-y-2">
-      <span className="block text-5xl">Connecting communities</span>
-      <span className="block font-serif text-6xl italic sm:text-7xl">with love</span>
+      <span className="block font-serif text-5xl">Connecting communities</span>
+      <span className="block font-wordmark text-6xl sm:text-7xl">with love</span>
     </h1>
   );
 }

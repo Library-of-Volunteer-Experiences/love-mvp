@@ -12,11 +12,11 @@ import { EventDetails } from '@/components/events/event-details';
 import { EventHero } from '@/components/events/event-hero';
 import { EventSidebar } from '@/components/events/event-sidebar';
 import { EventSignupSection } from '@/components/events/event-signup-section';
+import { EventSuggestionCard } from '@/components/events/event-suggestion-card';
 import { LimitedEventNotice } from '@/components/events/limited-event-notice';
 import { RoleCard } from '@/components/events/role-card';
 import { AppNavbar } from '@/components/global/app-navbar';
-import { Breadcrumbs } from '@/components/global/breadcrumbs';
-import { loadEventPage } from '@/lib/fixtures/events';
+import { loadEventPage, loadNearbyEvents } from '@/lib/fixtures/events';
 
 export async function generateMetadata({
   params,
@@ -34,19 +34,11 @@ export default async function EventPage({ params }: PageProps<'/events/[event]'>
   const { view, now } = loaded;
   const { event } = view;
   const signedIn = view.kind === 'volunteer';
+  const nearby = loadNearbyEvents(event.id, now);
 
   return (
     <>
       <AppNavbar signedIn={signedIn} />
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <Breadcrumbs
-          items={[
-            { label: 'Home', href: signedIn ? '/homepage' : '/' },
-            { label: event.nonprofit.name, href: `/nonprofits/${event.nonprofit.slug}` },
-            { label: event.name },
-          ]}
-        />
-      </div>
 
       <main id="main-content">
         <EventHero event={event} viewer={signedIn ? view.viewer : null} />
@@ -59,13 +51,14 @@ export default async function EventPage({ params }: PageProps<'/events/[event]'>
             {view.kind === 'volunteer' ? (
               <EventSidebar
                 event={view.event}
+                now={now}
                 address={view.event.address}
                 coordinator={view.event.coordinator}
                 viewer={view.viewer}
               />
             ) : (
               <>
-                <EventSidebar event={event} address={null} viewer={null} />
+                <EventSidebar event={event} now={now} address={null} viewer={null} />
                 <LimitedEventNotice />
               </>
             )}
@@ -83,13 +76,13 @@ export default async function EventPage({ params }: PageProps<'/events/[event]'>
               />
             ) : (
               <section aria-labelledby="roles-heading" className="space-y-4">
-                <h2 id="roles-heading" className="scroll-mt-6 text-2xl font-medium">
-                  Roles
+                <h2 id="roles-heading" className="scroll-mt-6 font-serif text-4xl leading-tight">
+                  Roles and times
                 </h2>
                 <ul className="space-y-4">
-                  {event.roles.map((role) => (
+                  {event.roles.map((role, index) => (
                     <li key={role.id}>
-                      <RoleCard role={role} now={now} />
+                      <RoleCard role={role} index={index + 1} now={now} />
                     </li>
                   ))}
                 </ul>
@@ -97,6 +90,31 @@ export default async function EventPage({ params }: PageProps<'/events/[event]'>
             )}
           </div>
         </div>
+
+        {nearby.length > 0 && (
+          <section
+            aria-labelledby="nearby-heading"
+            className="border-t border-border bg-background"
+          >
+            <div className="mx-auto max-w-6xl space-y-8 px-4 py-14 sm:px-6 lg:px-8">
+              <div className="space-y-2">
+                <p className="font-mono text-sm tracking-label text-muted-foreground uppercase">
+                  Nearby
+                </p>
+                <h2 id="nearby-heading" className="font-serif text-4xl leading-tight">
+                  More ways to help nearby
+                </h2>
+              </div>
+              <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                {nearby.map((item) => (
+                  <li key={item.id}>
+                    <EventSuggestionCard event={item} />
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </section>
+        )}
       </main>
     </>
   );

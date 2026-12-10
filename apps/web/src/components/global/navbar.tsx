@@ -11,7 +11,7 @@ export default function Navbar() {
   return (
     <div className="relative w-full px-4 py-6">
       <div className="mx-auto flex max-w-6xl items-center justify-between sm:px-6 lg:px-8">
-        <Link href="/homepage" className="font-serif text-3xl tracking-tight text-primary italic">
+        <Link href="/homepage" className="font-wordmark text-3xl text-primary">
           {APP_NAME}
         </Link>
         <div className="flex items-center gap-3">

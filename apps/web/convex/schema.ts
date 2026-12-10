@@ -77,7 +77,7 @@ export default defineSchema({
     ),
     startTime: v.number(),
     endTime: v.number(),
-    loveCount: v.number(),
+    saveCount: v.number(), // how many people saved it; only the nonprofit's team sees this
   })
     .index('by_slug', ['slug'])
     .index('by_start', ['startTime']) // upcoming events
@@ -89,6 +89,7 @@ export default defineSchema({
     name: v.string(),
     description: v.string(),
     skills: v.array(v.string()),
+    timeNeeded: v.number(),
   }).index('by_event', ['eventId']),
 
   shifts: defineTable({
@@ -114,7 +115,8 @@ export default defineSchema({
     .index('by_event', ['eventId'])
     .index('by_user_and_event', ['userId', 'eventId']), // "one shift per event" rule
 
-  loves: defineTable({
+  saves: defineTable({
+    // private bookmarks (this replaced the public "love")
     userId: v.id('users'),
     eventId: v.id('events'),
   })

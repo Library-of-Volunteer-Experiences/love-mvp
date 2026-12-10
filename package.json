@@ -2,7 +2,7 @@
   "name": "love-app",
   "version": "0.1.0",
   "private": true,
-  "description": "LOVE - Library of Volunteer Experiences | Fannin County, Georgia",
+  "description": "LOVE - Library of Volunteer Engagement | Fannin County, Georgia",
   "license": "UNLICENSED",
   "workspaces": [
     "apps/*",
@@ -18,9 +18,10 @@
     "lint": "turbo run lint --concurrency=1",
     "lint:fix": "turbo run lint --concurrency=1 -- --fix",
     "type-check": "turbo run type-check",
+    "test": "turbo run test",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "verify": "npm run format:check && npm run lint && npm run type-check && npm run build",
+    "verify": "npm run format:check && npm run lint && npm run type-check && npm run test && npm run build",
     "audit:prod": "npm audit --omit=dev --audit-level=high",
     "clean": "turbo run clean",
     "prepare": "husky"
@@ -45,7 +46,10 @@
   },
   "overrides": {
     "react": "19.2.3",
-    "react-dom": "19.2.3"
+    "react-dom": "19.2.3",
+    "convex": {
+      "ws": "^8.23.1"
+    }
   },
   "lint-staged": {
     "*.{ts,tsx,js,jsx,mjs,cjs}": [

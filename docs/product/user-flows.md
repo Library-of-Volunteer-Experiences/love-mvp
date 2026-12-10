@@ -28,7 +28,6 @@ Someone opens LOVE for the first time. They see the **Welcome page**:
   - the date
   - the **town** (never the street address)
   - a few cause tags
-  - how many people have ❤️ loved it
 - Another sign-up prompt below the cards.
 - A footer at the bottom.
 
@@ -38,13 +37,13 @@ Someone opens LOVE for the first time. They see the **Welcome page**:
 - Tap **Log in** → the **Log-in screen** (Part 2).
 - Tap an **event card** → the **Event page, preview version** (1.2).
 - Tap a **nonprofit's name** on a card → the **Nonprofit page** (1.3).
-- Tap the **❤️** on a card → a small message: "Sign up to love events," with a Sign up button.
+- Tap the **bookmark** on a card → a small message: "Sign up to save events," with a Sign up button.
 
 ### 1.2 Looking at an event before signing in
 
 They tapped an event card. They see the **Event page (preview version)**:
 
-- The event's photo, name, nonprofit name, date, **town only**, description, tags, and love count.
+- The event's photo, name, nonprofit name, date, **town only**, description, and tags.
 - The **list of roles** (e.g. "Kitchen helper: 3 spots left," "Greeter: 1 spot left").
 - A clear box: **"Sign up or log in to see the full address and volunteer,"** with **Sign up** and
   **Log in** buttons.
@@ -153,7 +152,7 @@ standing, walking, lifting, outdoors).
 
 **After the last screen:** **Finish** → their **Home feed**.
 
-**If they skip every screen:** that's fine. The feed just shows the soonest and most-loved events.
+**If they skip every screen:** that's fine. The feed just shows the soonest and most-saved events.
 
 They can change all of these answers any time in **Settings**.
 
@@ -189,20 +188,20 @@ card shows:
 - the **location**
 - tags
 - "X spots left"
-- a **❤️ love button with the count**
+- a **bookmark** to save it (private, no count)
 
 **From here they can:**
 
-| Action                             | What happens                                                                                               |
-| ---------------------------------- | ---------------------------------------------------------------------------------------------------------- |
-| Tap the **❤️**                     | It fills in and the count goes up by one. Tap again to undo. The feed learns they like this kind of event. |
-| Tap the **nonprofit name**         | → **Nonprofit page** (Part 7).                                                                             |
-| Tap the **card**                   | → **Event page** (Part 5).                                                                                 |
-| Type in **search** and press Enter | → **Search results** (Part 9).                                                                             |
-| Change **distance or tags**        | The feed updates right away.                                                                               |
-| Tap **+**                          | → **Add a nonprofit** (Part 10).                                                                           |
-| Tap **🔔**                         | → a small dropdown of recent notifications (Part 8).                                                       |
-| Open the **profile menu**          | Settings, the nonprofits they belong to, Log out.                                                          |
+| Action                             | What happens                                                                                     |
+| ---------------------------------- | ------------------------------------------------------------------------------------------------ |
+| Tap the **bookmark**               | It fills in to show it's saved. Tap again to undo. The feed learns they like this kind of event. |
+| Tap the **nonprofit name**         | → **Nonprofit page** (Part 7).                                                                   |
+| Tap the **card**                   | → **Event page** (Part 5).                                                                       |
+| Type in **search** and press Enter | → **Search results** (Part 9).                                                                   |
+| Change **distance or tags**        | The feed updates right away.                                                                     |
+| Tap **+**                          | → **Add a nonprofit** (Part 10).                                                                 |
+| Tap **🔔**                         | → a small dropdown of recent notifications (Part 8).                                             |
+| Open the **profile menu**          | Settings, the nonprofits they belong to, Log out.                                                |
 
 **If no events match the filters:** a friendly message, "No events match your filters," with a
 **Clear filters** button.
@@ -216,7 +215,7 @@ card shows:
 They tapped an event. They see the **Event page (full version)**:
 
 - The photo, name, **nonprofit name** with a **Follow** button, date, the **full address**,
-  description, tags, coordinator contact (if any), and the **❤️ love button**.
+  description, tags, coordinator contact (if any), and the **bookmark** to save it.
 - A **Roles** section with one box per role:
   - the role's name (e.g. "Kitchen helper")
   - a one-line description
@@ -394,7 +393,7 @@ From the nonprofit page (**Manage**) or the profile menu, members reach the **No
 dashboard**:
 
 - **Events:** every event, upcoming first. Each shows the date, spots filled ("12 of 20"), the
-  love count, and **Edit**, **See sign-ups**, and **Delete** buttons.
+  save count, and **Edit**, **See sign-ups**, and **Delete** buttons.
 - A **+ New event** button.
 - **Nonprofit info:** edit the description, phone, email, website, and logo.
 - **Members:** everyone in the nonprofit, with the owner marked.
@@ -445,7 +444,6 @@ They tap **See sign-ups**. They see the **Sign-ups page**:
   - **phone number, only if the volunteer agreed to share it** (otherwise "Not shared")
   - their notes
   - when they signed up
-- A **"Loved by"** list showing who loved the event.
 
 ### 11.5 Adding and removing members (owner only)
 
@@ -531,6 +529,6 @@ Home feed ──► Event page ──► Role "Learn more" ──► Sign-up pop
 NONPROFIT MEMBER
 Dashboard ──► + New event ──► Roles ──► Shifts ──► Publish ──► appears in feeds
     ├──► Edit / Delete event ──► volunteers notified
-    ├──► See sign-ups (phone only if shared) + Loved by
+    ├──► See sign-ups (phone only if shared)
     └──► Members (owner): Copy invite link ──► person opens link ──► Join
 ```

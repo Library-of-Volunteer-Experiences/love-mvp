@@ -28,7 +28,7 @@ clicks something.
 | `/nonprofits/[nonprofit]/manage`     | Nonprofit dashboard                                      | Members only                       |
 | `/nonprofits/[nonprofit]/events/new` | Create event                                             | Members only                       |
 | `/events/[event]/edit`               | Edit event                                               | Members of that nonprofit          |
-| `/events/[event]/signups`            | Who signed up + who loved it                             | Members of that nonprofit          |
+| `/events/[event]/signups`            | Who signed up                                            | Members of that nonprofit          |
 | `/invite/[token]`                    | Accept an invite to join a nonprofit                     | Anyone with the link (must log in) |
 | `/my-signups`                        | My sign-ups                                              | Logged in                          |
 | `/following`                         | Nonprofits I follow                                      | Logged in                          |
@@ -60,7 +60,7 @@ clicks something.
    - date
    - **city** (no street address)
    - cause tags
-   - love count
+   - (no count: saving is private)
 5. A **repeat of the sign-up prompt** below the cards.
 6. **Footer.**
 
@@ -71,7 +71,7 @@ clicks something.
 | Log in / Sign up (navbar or hero) | Go to `/login` or `/signup`                    |
 | A preview card                    | Open `/events/[event]` in its **limited** form |
 | The nonprofit name on a card      | Open `/nonprofits/[nonprofit]`                 |
-| The ❤️ on a card                  | Prompt: "Sign up to love events"               |
+| **Save** on a card                | Prompt: "Sign up to save events"               |
 
 ---
 
@@ -100,7 +100,7 @@ clicks something.
    - city / address
    - cause tags
    - "X spots left"
-   - **❤️ love button with count**
+   - **Save button** (bookmark; private, no count)
 4. **Empty state** if nothing matches, e.g. "No events match your filters," with a way to clear
    the filters.
 5. **Footer.**
@@ -111,7 +111,7 @@ clicks something.
 | ------------------------ | --------------------------------------------------------------------------------------------- |
 | Nonprofit name on a card | `/nonprofits/[nonprofit]`                                                                     |
 | The card itself          | `/events/[event]` (full version)                                                              |
-| ❤️                       | Toggles love: count +1/−1 instantly, and the feed learns from it                              |
+| **Save**                 | Toggles saved (turns blue, reads "Saved"), and the feed learns from it                        |
 | Sidebar search (Enter)   | `/search?q=…`                                                                                 |
 | Distance / tag filters   | Feed updates in place                                                                         |
 | **+**                    | `/nonprofits/new`                                                                             |
@@ -191,7 +191,7 @@ Everything can be changed later in `/settings`.
 **What they see:**
 
 - Cover photo, event name, nonprofit name (links to its page), date, **city only**, description,
-  cause tags, love count
+  cause tags
 - The **list of roles**: names, plus how many spots are left per role
 - A clear box: **"Sign up or log in to see the full address and volunteer,"** with buttons
 
@@ -216,7 +216,7 @@ Everything can be changed later in `/settings`.
 
 1. Cover photo, event name, **nonprofit name** (link) with a **Follow** button.
 2. Date(s), **full address**, description, cause tags, coordinator contact (if given).
-3. **❤️ love button with count.**
+3. **Save button** (bookmark; private, no count).
 4. **Roles section:** one block per role with its name, a short line of description, skill tags,
    and spots left. Each role has a **"Learn more"** button.
 5. Further down, a **"Sign up"** button.
@@ -233,7 +233,7 @@ Everything can be changed later in `/settings`.
 | ---------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
 | **Learn more** on a role                             | **Role popup:** full role description, the time needed, every shift with times and spots left, skill tags |
 | **Sign up** (from the page or inside the role popup) | **Sign-up popup** (below)                                                                                 |
-| ❤️                                                   | Toggles love                                                                                              |
+| **Save**                                             | Toggles saved                                                                                             |
 | Follow / Following                                   | Toggles follow on the nonprofit                                                                           |
 | Cancel my sign-up                                    | Confirmation ("Are you sure?") → cancels, frees the spot, and notifies the nonprofit's members            |
 | Edit event / See sign-ups (members only)             | `/events/[event]/edit` or `/events/[event]/signups`                                                       |
@@ -314,7 +314,7 @@ Everything can be changed later in `/settings`.
 
 1. **Events** tab or section:
    - all the nonprofit's events (upcoming first, then past)
-   - for each event: date, total spots filled ("12 / 20"), love count
+   - for each event: date, total spots filled ("12 / 20")
    - buttons: **Edit**, **See sign-ups**, **Delete**
 2. **+ New event** button.
 3. **Nonprofit info:** edit description, phone, email, website, logo. The name and address come
@@ -360,7 +360,7 @@ Everything can be changed later in `/settings`.
 
 **Plus:**
 
-- A **"Loved by"** list showing who loved the event.
+- ~~A "Loved by" list~~: dropped, since saving is private (it was also a proposed CAC cut).
 - **Export/print** is not in the MVP (could be a later add).
 
 ---
