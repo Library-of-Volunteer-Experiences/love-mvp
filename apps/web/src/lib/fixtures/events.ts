@@ -39,7 +39,6 @@ const pantryRestocking: EventFullData = {
   description:
     'Help us get ready for the busiest week of the month. Volunteers unload the delivery truck, check dates, and stock the shelves so families can shop with dignity. No experience needed; we will show you everything when you arrive.',
   causeTags: ['food_hunger', 'seniors'],
-  loveCount: 12,
   coordinator: fakeCoordinator,
   roles: [
     {
@@ -117,7 +116,6 @@ const bookDrive: EventFullData = {
   description:
     'Sort donated children’s books by reading level so they can go home with kids at the spring reading fair.',
   causeTags: ['kids_education'],
-  loveCount: 4,
   coordinator: null,
   roles: [
     {
@@ -150,7 +148,6 @@ const animalShelterCleanup: EventFullData = {
   address: '300 Test Road, Sampletown, GA',
   description: 'A deep clean of the kennels and play yard before adoption day.',
   causeTags: ['animals'],
-  loveCount: 27,
   coordinator: fakeCoordinator,
   roles: [
     {
@@ -201,7 +198,6 @@ const harvestFestival: EventFullData = {
   address: '400 Example Park Road, Exampleville, GA',
   description: 'Our yearly festival with a plant swap, music, and pie contest.',
   causeTags: ['community_events', 'outdoors'],
-  loveCount: 41,
   coordinator: null,
   roles: [
     {
@@ -236,7 +232,6 @@ const seniorLunch: EventFullData = {
   description:
     'Serve a warm lunch and share a conversation with older neighbors at our monthly community meal.',
   causeTags: ['seniors', 'food_hunger'],
-  loveCount: 9,
   coordinator: fakeCoordinator,
   roles: [
     {
@@ -278,7 +273,7 @@ const seniorLunch: EventFullData = {
 
 function volunteer(overrides: Partial<VolunteerViewer> = {}): VolunteerViewer {
   return {
-    lovedByMe: false,
+    savedByMe: false,
     followingNonprofit: false,
     isMember: false,
     hasPhone: true,
@@ -302,7 +297,7 @@ const views: Record<string, EventPageView> = {
     kind: 'volunteer',
     event: bookDrive,
     viewer: volunteer({
-      lovedByMe: true,
+      savedByMe: true,
       followingNonprofit: true,
       signup: { shiftId: 'sorter-pm' },
     }),
@@ -315,7 +310,7 @@ const views: Record<string, EventPageView> = {
   'harvest-festival': {
     kind: 'volunteer',
     event: harvestFestival,
-    viewer: volunteer({ lovedByMe: true }),
+    viewer: volunteer({ savedByMe: true }),
   },
   'senior-lunch': { kind: 'guest', event: toPublic(seniorLunch) },
 };

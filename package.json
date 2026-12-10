@@ -18,9 +18,10 @@
     "lint": "turbo run lint --concurrency=1",
     "lint:fix": "turbo run lint --concurrency=1 -- --fix",
     "type-check": "turbo run type-check",
+    "test": "turbo run test",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "verify": "npm run format:check && npm run lint && npm run type-check && npm run build",
+    "verify": "npm run format:check && npm run lint && npm run type-check && npm run test && npm run build",
     "audit:prod": "npm audit --omit=dev --audit-level=high",
     "clean": "turbo run clean",
     "prepare": "husky"

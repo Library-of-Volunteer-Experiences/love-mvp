@@ -27,20 +27,20 @@ This file has five parts:
 
 ## 2. Nonprofits (organizations)
 
-| #   | Requirement                                                                                                                                                                                                                                     |
-| --- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| N1  | Any signed-in user can create a nonprofit with the **+** button in the navbar.                                                                                                                                                                  |
-| N2  | **Only registered 501(c)(3) nonprofits, with no exceptions.**                                                                                                                                                                                   |
-| N3  | **Automatic EIN verification.** The user enters an EIN and the server looks it up in ProPublica's free Nonprofit Explorer data (built from IRS records). It must exist and be a 501(c)(3). No human review.                                     |
-| N4  | The nonprofit's **name and address come from the IRS record** (official name). The creator adds a description, phone, email, website, and logo.                                                                                                 |
-| N5  | If the EIN is already registered on LOVE, show **"This nonprofit already exists"** (with a link to its page).                                                                                                                                   |
-| N6  | Unverified nonprofits **cannot exist**: no draft or pending state.                                                                                                                                                                              |
-| N7  | The **creator is the owner**. Ownership **cannot be transferred** in the MVP.                                                                                                                                                                   |
-| N8  | **Only the owner** can add members (via an invite link; see §10) and remove members.                                                                                                                                                            |
-| N9  | Members can **leave** a nonprofit themselves. A person can belong to many nonprofits.                                                                                                                                                           |
-| N10 | **Every member has full powers** except member management and deleting the nonprofit: create, edit, and delete events; see sign-ups and volunteer contact info; see who loved their events. There are no "admin" or "member" labels in the MVP. |
-| N11 | Only the owner can **delete** the nonprofit.                                                                                                                                                                                                    |
-| N12 | Every nonprofit has a **public page** (§6, [pages.md](pages.md)) showing its info and events. Past events are shown greyed out.                                                                                                                 |
+| #   | Requirement                                                                                                                                                                                                                                                 |
+| --- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| N1  | Any signed-in user can create a nonprofit with the **+** button in the navbar.                                                                                                                                                                              |
+| N2  | **Only registered 501(c)(3) nonprofits, with no exceptions.**                                                                                                                                                                                               |
+| N3  | **Automatic EIN verification.** The user enters an EIN and the server looks it up in ProPublica's free Nonprofit Explorer data (built from IRS records). It must exist and be a 501(c)(3). No human review.                                                 |
+| N4  | The nonprofit's **name and address come from the IRS record** (official name). The creator adds a description, phone, email, website, and logo.                                                                                                             |
+| N5  | If the EIN is already registered on LOVE, show **"This nonprofit already exists"** (with a link to its page).                                                                                                                                               |
+| N6  | Unverified nonprofits **cannot exist**: no draft or pending state.                                                                                                                                                                                          |
+| N7  | The **creator is the owner**. Ownership **cannot be transferred** in the MVP.                                                                                                                                                                               |
+| N8  | **Only the owner** can add members (via an invite link; see §10) and remove members.                                                                                                                                                                        |
+| N9  | Members can **leave** a nonprofit themselves. A person can belong to many nonprofits.                                                                                                                                                                       |
+| N10 | **Every member has full powers** except member management and deleting the nonprofit: create, edit, and delete events; see sign-ups and volunteer contact info; see how many people saved their events. There are no "admin" or "member" labels in the MVP. |
+| N11 | Only the owner can **delete** the nonprofit.                                                                                                                                                                                                                |
+| N12 | Every nonprofit has a **public page** (§6, [pages.md](pages.md)) showing its info and events. Past events are shown greyed out.                                                                                                                             |
 
 ## 3. Onboarding
 
@@ -67,11 +67,11 @@ This file has five parts:
 |     | +2 per matching skill tag (compared against the event's roles)                                                                                                          |
 |     | +2 if a shift falls in the user's usual free times                                                                                                                      |
 |     | +2 if the user follows the nonprofit                                                                                                                                    |
-|     | +1 if the user has loved this nonprofit's events before                                                                                                                 |
+|     | +1 if the user has saved this nonprofit's events before                                                                                                                 |
 |     | +1 if within the user's distance                                                                                                                                        |
-|     | small bonus for happening soon, and for popularity (love count)                                                                                                         |
+|     | small bonus for happening soon, and for popularity (save count)                                                                                                         |
 | F4  | **Variety:** avoid showing many events from the same nonprofit in a row.                                                                                                |
-| F5  | **No onboarding data** (skipped): show the soonest and most-loved events.                                                                                               |
+| F5  | **No onboarding data** (skipped): show the soonest and most-saved events.                                                                                               |
 | F6  | **No AI and no free-text matching** in the MVP.                                                                                                                         |
 | F7  | A **sidebar** lets users **search** (events and nonprofits), set **distance**, and filter by **tags**.                                                                  |
 
@@ -88,14 +88,14 @@ This file has five parts:
 | E7  | After an event has passed, its sign-up buttons are **greyed out**.                                                                                              |
 | E8  | Volunteers can **cancel** their sign-up. The nonprofit's members get an in-app notification.                                                                    |
 | E9  | When a nonprofit **edits or cancels** an event, everyone signed up gets an in-app notification.                                                                 |
-| E10 | **Loves:** every event shows a **public love count**. Loving boosts the feed (§4). Nonprofit members can see **who** loved their events.                        |
+| E10 | **Saves:** a private bookmark. No public count. Saving boosts the feed (§4). Nonprofit members see how many saved, not who.                                     |
 | E11 | Volunteers can **follow** nonprofits.                                                                                                                           |
 
 ## 6. Visibility and privacy
 
 | #   | Requirement                                                                                                                 |
 | --- | --------------------------------------------------------------------------------------------------------------------------- |
-| V1  | **Logged-out visitors** see the landing page with **preview cards**: no exact address, but they do show the love count.     |
+| V1  | **Logged-out visitors** see the landing page with **preview cards**: no exact address and no save count.                    |
 | V2  | Clicking a preview card opens a **limited event page** with a clear prompt to sign up / log in.                             |
 | V3  | **Signed-in users** see the full event page, **including the address**. Signing up for the event is not required to see it. |
 | V4  | A volunteer's profile is visible **only to members of nonprofits they signed up with**, and **never to other volunteers**.  |
@@ -160,39 +160,40 @@ These are deliberately excluded. Several are planned for later; see [vision.md �
 
 ## 9. Decisions log
 
-| Date       | Decision                                                                                                                                                      |
-| ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 2026-10-17 | One account type. Nonprofits are GitHub-org-like entities that people create and join.                                                                        |
-| 2026-10-17 | Web first. The mobile folder is kept because it doesn't interfere; mobile is built later.                                                                     |
-| 2026-10-17 | Onboarding uses a **shared fixed tag list** (tap to pick); no free-text/AI in the MVP.                                                                        |
-| 2026-10-17 | Matching uses **both interests (causes) and skills**.                                                                                                         |
-| 2026-10-17 | No posts in the MVP (definitely later). No comments.                                                                                                          |
-| 2026-10-17 | Loves: public count + feed boost.                                                                                                                             |
-| 2026-10-17 | Volunteer profiles are visible only to nonprofits they signed up with. The sign-up popup asks for notes and phone-sharing consent.                            |
-| 2026-10-17 | Logged out: preview cards only. Logged in: address visible without signing up.                                                                                |
-| 2026-10-17 | Events have roles → shifts. One shift per event per volunteer.                                                                                                |
-| 2026-10-17 | No waitlist, no recurring events, no urgent flag in the MVP.                                                                                                  |
-| 2026-10-17 | Edits/cancellations notify sign-ups. Volunteers can cancel.                                                                                                   |
-| 2026-10-17 | Address is optional. With no address there's no distance filtering.                                                                                           |
-| 2026-10-17 | 18+ only. No hours tracking in the MVP.                                                                                                                       |
-| 2026-10-18 | Onboarding is skippable via a light-grey "Skip this step →".                                                                                                  |
-| 2026-10-18 | Choosing a shift replaces "how long are you staying"; extra notes stay.                                                                                       |
-| 2026-10-18 | No paid notifications → **in-app notifications only**. The admin is notified when a volunteer cancels.                                                        |
-| 2026-10-18 | "I am 18 or older" checkbox instead of a date of birth.                                                                                                       |
-| 2026-10-18 | Logged-out card → **limited event page** (dynamic route) with a sign-up prompt. Cards show the love count.                                                    |
-| 2026-10-18 | Pages include **My sign-ups** and **Following**.                                                                                                              |
-| 2026-10-18 | **Only 501(c)(3) nonprofits, no exceptions.** **Automatic** EIN verification; no manual/superadmin review.                                                    |
-| 2026-10-18 | The nonprofit uses its **official IRS name**. No location restriction on nonprofits.                                                                          |
-| 2026-10-18 | MVP: only the **owner** adds/removes members. Members can leave. No ownership transfer. Owner can delete the nonprofit.                                       |
-| 2026-10-18 | MVP: **no admin/member split.** Every member has full powers (unlabeled). Members see who loved their events.                                                 |
-| 2026-10-18 | Sidebar has search, distance, and tag filters.                                                                                                                |
-| 2026-10-18 | Events can have a cover photo; nonprofits can have a logo.                                                                                                    |
-| 2026-10-18 | Login: **email + password and Google sign-in.** **No Resend / no email service** in the MVP.                                                                  |
-| 2026-10-18 | Backend: **Convex**. Hosting: **Vercel** (the project owner's account).                                                                                       |
-| 2026-10-18 | Repo: private `Apurva-26/love-mvp`, separate from upstream `KirillMcQ/love-app`, to be merged back eventually.                                                |
-| 2026-10-18 | Workflow: collaborators + branches + PRs (no forks). `main` is protected: PR required, 0 approvals, automatic Copilot review.                                 |
-| 2026-10-18 | Git hooks: keep `pre-commit` (auto-format). Drop `pre-push` and commit-message rules (commitlint). Remove the paid-only CodeQL and dependency-review CI jobs. |
-| 2026-10-18 | Web structure follows the AP-Students repo: a single `apps/web/src/components` folder (`ui/`, `auth/`, `global/`, per-feature folders).                       |
+| Date       | Decision                                                                                                                                                           |
+| ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| 2026-10-17 | One account type. Nonprofits are GitHub-org-like entities that people create and join.                                                                             |
+| 2026-10-17 | Web first. The mobile folder is kept because it doesn't interfere; mobile is built later.                                                                          |
+| 2026-10-17 | Onboarding uses a **shared fixed tag list** (tap to pick); no free-text/AI in the MVP.                                                                             |
+| 2026-10-17 | Matching uses **both interests (causes) and skills**.                                                                                                              |
+| 2026-10-17 | No posts in the MVP (definitely later). No comments.                                                                                                               |
+| 2026-10-17 | Loves: public count + feed boost.                                                                                                                                  |
+| 2026-10-17 | Volunteer profiles are visible only to nonprofits they signed up with. The sign-up popup asks for notes and phone-sharing consent.                                 |
+| 2026-10-17 | Logged out: preview cards only. Logged in: address visible without signing up.                                                                                     |
+| 2026-10-17 | Events have roles → shifts. One shift per event per volunteer.                                                                                                     |
+| 2026-10-17 | No waitlist, no recurring events, no urgent flag in the MVP.                                                                                                       |
+| 2026-10-17 | Edits/cancellations notify sign-ups. Volunteers can cancel.                                                                                                        |
+| 2026-10-17 | Address is optional. With no address there's no distance filtering.                                                                                                |
+| 2026-10-17 | 18+ only. No hours tracking in the MVP.                                                                                                                            |
+| 2026-10-18 | Onboarding is skippable via a light-grey "Skip this step →".                                                                                                       |
+| 2026-10-18 | Choosing a shift replaces "how long are you staying"; extra notes stay.                                                                                            |
+| 2026-10-18 | No paid notifications → **in-app notifications only**. The admin is notified when a volunteer cancels.                                                             |
+| 2026-10-18 | "I am 18 or older" checkbox instead of a date of birth.                                                                                                            |
+| 2026-10-18 | Logged-out card → **limited event page** (dynamic route) with a sign-up prompt. Cards show the love count.                                                         |
+| 2026-10-18 | Pages include **My sign-ups** and **Following**.                                                                                                                   |
+| 2026-10-18 | **Only 501(c)(3) nonprofits, no exceptions.** **Automatic** EIN verification; no manual/superadmin review.                                                         |
+| 2026-10-18 | The nonprofit uses its **official IRS name**. No location restriction on nonprofits.                                                                               |
+| 2026-10-18 | MVP: only the **owner** adds/removes members. Members can leave. No ownership transfer. Owner can delete the nonprofit.                                            |
+| 2026-10-18 | MVP: **no admin/member split.** Every member has full powers (unlabeled). Members see who loved their events.                                                      |
+| 2026-10-18 | Sidebar has search, distance, and tag filters.                                                                                                                     |
+| 2026-10-18 | Events can have a cover photo; nonprofits can have a logo.                                                                                                         |
+| 2026-10-18 | Login: **email + password and Google sign-in.** **No Resend / no email service** in the MVP.                                                                       |
+| 2026-10-18 | Backend: **Convex**. Hosting: **Vercel** (the project owner's account).                                                                                            |
+| 2026-10-18 | Repo: private `Apurva-26/love-mvp`, separate from upstream `KirillMcQ/love-app`, to be merged back eventually.                                                     |
+| 2026-10-18 | Workflow: collaborators + branches + PRs (no forks). `main` is protected: PR required, 0 approvals, automatic Copilot review.                                      |
+| 2026-10-18 | Git hooks: keep `pre-commit` (auto-format). Drop `pre-push` and commit-message rules (commitlint). Remove the paid-only CodeQL and dependency-review CI jobs.      |
+| 2026-10-18 | Web structure follows the AP-Students repo: a single `apps/web/src/components` folder (`ui/`, `auth/`, `global/`, per-feature folders).                            |
+| 2026-11-29 | **Save, not love.** The public ❤️ love count became a private bookmark. Members see how many saved, not who. Schema renamed to `saves` / `saveCount` (2026-12-03). |
 
 ## 10. Open questions
 
@@ -202,7 +203,7 @@ Product details are raised when the feature is being built.
 | --- | -------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Q1  | Should onboarding ask **"what kinds of tasks are you comfortable with?"**                                            | Proposed multi-select: 🪑 Sitting tasks · 🧍 Standing for a while · 🚶 Walking around · 📦 Lifting and carrying · 🌳 Outdoor work. Roles would be tagged the same way. |
 | Q2  | **How does the owner invite members** without email?                                                                 | Proposed: the owner copies an **invite link** and sends it however they like (text, their own email). The person opens it, logs in, and joins.                         |
-| Q3  | Is there a **"Loved events"** page in the MVP?                                                                       | Not yet decided.                                                                                                                                                       |
+| Q3  | Is there a **"Saved events"** page in the MVP?                                                                       | Not yet decided.                                                                                                                                                       |
 | Q4  | **First-time tutorial**, **about page**, **2FA**: MVP or later?                                                      | From the client notes. Currently assumed later.                                                                                                                        |
 | Q5  | **Dependabot:** pause it (set `open-pull-requests-limit: 0`) or keep it?                                             |                                                                                                                                                                        |
 | Q6  | **Route names:** rename `/sign_up` → `/signup`, `/log_in` → `/login`, and make `/homepage` the real `/`?             | [pages.md](pages.md) uses the proposed names.                                                                                                                          |

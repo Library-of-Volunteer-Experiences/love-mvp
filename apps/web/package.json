@@ -8,6 +8,7 @@
     "start": "next start",
     "lint": "eslint .",
     "type-check": "next typegen && tsc --noEmit",
+    "test": "vitest run",
     "clean": "rimraf .next .turbo"
   },
   "dependencies": {
@@ -33,11 +34,14 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@edge-runtime/vm": "^5.0.0",
     "@tailwindcss/postcss": "^4.3.3",
     "@types/node": "^22.20.5",
     "@types/react": "~19.2.18",
     "@types/react-dom": "~19.2.7",
+    "convex-test": "^0.0.75",
     "tailwindcss": "^4.3.3",
-    "typescript": "~6.0.3"
+    "typescript": "~6.0.3",
+    "vitest": "^5.1.2"
   }
 }

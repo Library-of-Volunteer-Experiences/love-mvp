@@ -66,7 +66,7 @@ export function DashboardEventList({ events, now, onDelete }: DashboardEventList
               </p>
               <p className="flex items-center gap-2">
                 <Bookmark className="size-5 shrink-0 text-brand" aria-hidden="true" />
-                {event.loveCount} {event.loveCount === 1 ? 'save' : 'saves'}
+                {event.saveCount} {event.saveCount === 1 ? 'save' : 'saves'}
               </p>
             </div>
             <div className="flex flex-wrap gap-3">

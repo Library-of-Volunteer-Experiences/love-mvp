@@ -121,8 +121,8 @@ These affect everything below.
   search bar. Active filters show as removable chips under the bar, with "Clear all". "Most
   loved" became "Most saved".
 - **Save, not love (2026-11-29):** the heart "love" button is replaced by a **bookmark icon** button (`components/events/save-button.tsx`). Saving is private: no public count. Saved
-  state is a filled bookmark in the brand teal. The data fields are still named `loveCount` / `lovedByMe` until the
-  Convex schema is renamed.
+  state is a filled bookmark in the brand teal. The data fields are `saveCount` / `savedByMe`, and the
+  Convex table is `saves`.
 - **Navbar profile button:** labeled "Account", not icon-only.
 - **Navbar logo:** sits on the navbar itself, no tinted box behind it, its left edge lined up with
   the feed sidebar's text. On the feed, the sidebar, feed and rail share one top line.
@@ -462,7 +462,7 @@ Draft versions already exist: `login-05`, `signup-05`.
   - A table or cards?
   - What to show when there's no phone ("Not shared")?
 
-### "Loved by" list (members)
+### ~~"Loved by" list (members)~~: dropped, since saving is private
 
 - **Used on:** the sign-ups page.
 - **Decisions needed:** names only, or with avatars/initials?
@@ -526,7 +526,7 @@ Draft versions already exist: `login-05`, `signup-05`.
 
 - **Used on:** `/nonprofits/[nonprofit]/manage`.
 - **Contains:**
-  - events list (with filled / total spots, love count, Edit, See sign-ups, Delete)
+  - events list (with filled / total spots, save count, Edit, See sign-ups, Delete)
   - edit-info form
   - members section
 - **Decisions needed:**
@@ -595,12 +595,12 @@ Draft versions already exist: `login-05`, `signup-05`.
 | Component                            | Used on                                                             | Decisions needed                                           |
 | ------------------------------------ | ------------------------------------------------------------------- | ---------------------------------------------------------- |
 | **Confirm dialog** ("Are you sure?") | cancel sign-up, delete event, remove member, leave/delete nonprofit | Should destructive buttons be red?                         |
-| **Toast / snackbar**                 | after love, follow, sign-up, save                                   | Position, and how long it stays (older users need longer). |
+| **Toast / snackbar**                 | after save, follow, sign-up                                         | Position, and how long it stays (older users need longer). |
 | **Empty state**                      | feed, My sign-ups, Following, search, notifications                 | Illustration style or icon only.                           |
 | **Error state / 404**                | errors, unknown pages                                               | Wording, illustration.                                     |
 | **Loading spinner / skeletons**      | everywhere data loads                                               | Skeletons vs. spinners.                                    |
 | **Tag chip (display only)**          | cards, event page, nonprofit page                                   | Colors per category, or all the same?                      |
-| **Avatar / initials**                | profile menu, sign-ups, loved-by                                    | Color rules.                                               |
+| **Avatar / initials**                | profile menu, sign-ups                                              | Color rules.                                               |
 
 ---
 

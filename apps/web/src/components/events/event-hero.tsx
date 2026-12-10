@@ -93,7 +93,7 @@ export function EventHero({ event, viewer }: EventHeroProps) {
           {viewer && (
             <SaveButton
               eventName={event.name}
-              initialSaved={viewer.lovedByMe}
+              initialSaved={viewer.savedByMe}
               onDark
               className="size-14"
             />
